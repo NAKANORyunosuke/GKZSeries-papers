@@ -1,0 +1,1011 @@
+% !TeX program = pdflatex
+\documentclass[a4paper,11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1em}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{fact}[theorem]{Fact}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varnothing}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\fA}{\mathfrak A}
+\newcommand{\w}{\textstyle\bigwedge}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Csf}{\mathsf C}
+\newcommand{\Wsf}{\mathsf W}
+\newcommand{\Osf}{\mathsf O}
+\newcommand{\Fsf}{\mathsf F}
+\newcommand{\Ctot}{C_{\mathrm{tot}}}
+\newcommand{\sll}{\mathfrak{sl}_d}
+\hypersetup{pdftitle={Partitions of the columns in the Koszul complexes for logarithmic series solutions of homogeneous A-hypergeometric systems},pdfauthor={Ryunosuke Nakano}}
+\title{Partitions of the columns in the Koszul complexes for logarithmic series solutions of homogeneous \(A\)-hypergeometric systems}
+\author{Ryunosuke Nakano\\
+	\small Department of Mathematics, Graduate School of Science, Hokkaido University\\
+	\small Sapporo 060-0810, Japan\\
+	\small \href{mailto:nakano.ryunosuke.i3@elms.hokudai.ac.jp}{nakano.ryunosuke.i3@elms.hokudai.ac.jp}}
+\date{December 18, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+	We study the full logarithmic degrees of the formal series solutions of a homogeneous \(A\)-hypergeometric system in the direction of a weight with a monomial initial ideal.
+	In the Koszul homology giving the distribution of these degrees, we replace the columns of \(A\) by those of a complex matrix with the remaining combinatorial data fixed, and obtain a function \(P\), not a deformation of the system.
+	We find the finest partition of the columns such that \(P\) takes the same value at any two matrices in its domain whenever their columns in each block differ by one invertible matrix up to nonzero scalars.
+	We bound this partition from above by a partition obtained directly from the combinatorial data, and, for matrices with at least two rows, we characterize the unions of blocks of the finest partition by polynomial systems along lines.
+	By using this characterization, we compute the finest partition from the combinatorial data by finitely many ideal membership tests over the rational numbers.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Let \(A=(a_1,\ldots,a_n)\) be an integral \(d\times n\) matrix of rank \(d\) whose columns lie on an affine hyperplane off the origin, and let \(\beta\in\C^d\).
+Let \(w\in\R^n\) be a weight for which the initial ideal of the toric ideal of \(A\) is a monomial ideal.
+Let \(P(t)\) be the distribution of the full logarithmic degrees of the formal series solutions of the \(A\)-hypergeometric system with parameter \(\beta\) in the direction of \(w\).
+In \cite[Theorem~1.1]{hg}, \(P(t)\) is expressed by Koszul homology.
+For each exponent lattice \(\Lambda\) supporting a nonzero solution, the expression uses the Stanley--Reisner module \(N_\Lambda\) of a relative simplicial complex \((\Delta_\Lambda,\Gamma_\Lambda)\) and the filtration of \(N_\Lambda\) by the submodules \(N_r\) generated in degrees at most \(r\).
+It also uses linear forms whose coefficients are the images of the columns of \(A\) modulo the span of the columns indexed by the nonintegral coordinates of the elements of \(\Lambda\).
+
+As in \cite{ii}, we keep the combinatorial data \(\Delta_\Lambda\), \(\Gamma_\Lambda\) and the filtrations fixed, and we let the columns vary.
+We take a complex matrix \(X\in\C^{d\times n}\) whose columns indexed by every face of the regular triangulation \(\Delta_w\) of \(A\) determined by \(w\) are linearly independent.
+We replace the columns of \(A\) by those of \(X\) in the linear forms, and we denote the polynomial given by the formula of \cite[Theorem~1.1]{hg} by \(P(X)\).
+The set of these matrices is a Zariski open subset \(\cU\) of \(\C^{d\times n}\).
+Thus \(P(A)=P(t)\), but for \(X\ne A\) we do not regard \(P(X)\) as an invariant of a hypergeometric system.
+All our results concern the function \(X\mapsto P(X)\) on \(\cU\) with the combinatorial data fixed; we do not consider deformations of the hypergeometric system.
+By \cite[Theorem~5.1]{ii}, ideals of minors of the Koszul differentials determine the changes of \(P(X)\) under specialization of the columns.
+However, \cite{ii} does not treat the question of which partitions of the columns into blocks leave \(P\) invariant.
+In this paper, we answer this question.
+
+Let the group \(G=\GL_d(\C)^n\) act on \(\C^{d\times n}\) by \((gX)_j=g_jx_j\), where \(x_j\) is the \(j\)th column of \(X\).
+For a partition \(\cQ\) of \([n]=\{1,\ldots,n\}\), let \(G_\cQ\) be the subgroup of the elements \(g\) such that \(g_j\in\C^\times g_k\) whenever \(j\) and \(k\) lie in one block of \(\cQ\).
+A function \(f\) on \(\cU\) is called invariant under a subgroup \(K\subseteq G\) if \(f(gX)=f(X)\) whenever \(g\in K\) and \(X,gX\in\cU\).
+By Lemma~\ref{basic}~(2), \(P\) is invariant under the diagonal copy of \(\GL_d(\C)\) and under the center \(Z(G)\), consisting of the elements \(g\) with \(g_j\in\C^\times1_d\) for all \(j\).
+For \(d\ge2\), the groups \(G_\cQ\) are exactly the subgroups of \(G\) that are closed in the Euclidean topology and contain these two subgroups (Lemma~\ref{lie}), and hence we describe the invariance of \(P\) by partitions.
+In Theorem~\ref{blocks}, we show that there is a unique partition \(\cB\) of \([n]\) such that \(P\) is invariant under \(G_\cB\) and every partition \(\cQ\) for which \(P\) is invariant under \(G_\cQ\) is coarser than \(\cB\).
+On the matrices whose entries are all nonzero, we also consider invariance under subgroups of the group of the elements of \(G\) whose components are diagonal.
+To describe this invariance, we study the subgroups \(\Xi\subseteq\Z^{d\times n}\) such that, on the matrices in \(\cU\) whose entries are all nonzero, \(P(X)\) depends only on the values \(\prod_{i,j}x_{ij}^{\mu_{ij}}\) for \(\mu\in\Xi\), where \(x_{ij}\) is the \((i,j)\) entry of \(X\).
+We show in Theorem~\ref{blocks}~(2) that this property holds for the subgroup generated by the exponents of \(x_{ij}x_{kl}/(x_{il}x_{kj})\) for \(i\ne k\) and for \(j\) and \(l\) in one block of \(\cB\).
+Moreover, we show that this subgroup is contained in every subgroup with this property.
+The partition \(\cB\) is defined by the stabilizers in \(G\) of the closures of the sets where a function determined by \(P\) is at least a given integer (Section~\ref{sec:stab}).
+The proof of the existence of \(\cB\) applies the argument of Nikolayevsky and Nikonorov \cite[Lemma~6]{nn} to the complex Lie algebra \(\sll\) (Lemma~\ref{lie}).
+
+The terms of the complexes \(\cC^D\) of \cite[Theorem~3.3]{ii} are built from the relative cohomology of pairs of links of faces.
+The definition of \(\cB\) involves closures of sets of matrices.
+In Proposition~\ref{incidence}, we use the terms of the complexes \(\cC^D\) to bound \(\cB\) from above by a partition obtained directly from the combinatorial data, namely from the faces with nonzero cohomology and the faces of \(\Delta_w\).
+We also express \(\cB\) in Proposition~\ref{incidence}~(1) as the finest partition coarser than all the partitions attached to the connected components of a graph on the faces with nonzero cohomology.
+Example~\ref{ex:strict} shows that the bound can be strict.
+To determine \(\cB\) exactly, we use lines in \(\C^{d\times n}\).
+In Theorem~\ref{cuts}, we characterize the matrices \(X\in\cU\) at which \(P(X)\) differs from its generic value, and the unions of blocks of \(\cB\), by the solvability of systems of polynomial equations along lines \(X+uY\) with \(Y\in\C^{d\times n}\).
+For a line, Proposition~\ref{line} expresses the positive exponents of the nonzero invariant factors of the Koszul differentials over \(\C[[u]]\) in terms of an increasing sequence of subspaces.
+In Proposition~\ref{procedure}, we deduce that, given the combinatorial data, \(\cB\) can be computed by finitely many tests of whether \(1\) lies in an ideal of a polynomial ring over \(\Q\).
+
+Since we do not regard \(P(X)\) as an invariant of a hypergeometric system for \(X\ne A\), we also restrict \(P\) to integral matrices in Section~\ref{sec:integral}.
+Let \(\fA\) be the set of the integral matrices \(A'\) of rank \(d\) whose columns lie on an affine hyperplane off the origin and which, with some parameter and weight, have the same combinatorial data as \(A\).
+For \(A'\in\fA\), \(P(A')\) is the distribution of the full logarithmic degrees for \(A'\).
+We show in Proposition~\ref{finite} that the matrices in \(\fA\) have finitely many rational row spaces.
+Example~\ref{ex} shows that \(\cB\) need not be the finest partition \(\cQ\) such that \(P(A')=P(A'')\) whenever \(A',A''\in\fA\) are projectively equivalent on every block of \(\cQ\).
+By the rescaling argument for representations of matroids, Lemma~\ref{minimal} shows that projective equivalence on a set of columns follows from projective equivalence on its subsets with at most \(d+2\) elements.
+We refer to Baker and Lorscheid \cite[Theorems~4.2 and~4.5]{bl} for the rescaling classes of representations of matroids.
+
+The ingredients of the proofs are standard: Schur's lemma, the Smith normal form, Hilbert's Nullstellensatz and Gr\"obner bases, and the rescaling of representations of matroids.
+We do not claim priority for them.
+
+\section{Preliminaries}\label{sec:prelim}
+In this section, we recall the function \(P\) and the results of \cite{ii} that we use, and we prove Lemma~\ref{basic}.
+
+\subsection{The function \texorpdfstring{\(P\)}{P}}\label{sec:P}
+We use the notation of \cite[Section~2]{ii}, which we recall briefly.
+Let \(\Delta_w\) be the regular triangulation of \(A\) determined by \(w\), and let \(V_w\) be the set of its vertices.
+For each exponent lattice \(\Lambda\) supporting a nonzero solution, \(U\subseteq[n]\) is the set of the indices of the nonintegral coordinates of the elements of \(\Lambda\), \(V=[n]\setminus U\) and \(e=d-|U|\).
+Moreover, \(\Delta=\Delta_\Lambda\) and \(\Gamma=\Gamma_\Lambda\) are simplicial complexes on \(V\), \(N=\C[\Delta,\Gamma]\), and \(N_r\subseteq N\) is the submodule generated by the elements of degree at most \(r\).
+There are finitely many such lattices \cite[Section~2.1]{ii}, and \(U\in\Delta_w\) \cite[Section~2.2]{ii}.
+For \(-1\le r\le e\), the set \(\Sigma_r\) is the subcomplex of \(\Delta\) with \(N/N_r=\C[\Sigma_r,\Gamma]\) and \(N_{r'}/N_r=\C[\Sigma_r,\Sigma_{r'}]\) for \(r\le r'\) \cite[Lemma~2.1]{ii}.
+The set \(\cU\subseteq\C^{d\times n}\) consists of the matrices \(X=(x_1,\ldots,x_n)\) such that the columns \(x_j\) with \(j\in\sigma\) are linearly independent for every face \(\sigma\) of \(\Delta_w\).
+It is the complement of the zero set of the product of the determinants of the submatrices \(X_\sigma\) for the faces \(\sigma\) with \(|\sigma|=d\) \cite[Lemma~2.1]{hg}, and hence it is an irreducible affine variety.
+For \(X\in\cU\), \(\Theta(X)\) are the linear forms \(\sum_{v\in V}a'_v(X)s_v\), where \(a'_v(X)\) is the coordinate vector of the image of \(x_v\) in \(\C^d/\C X_U\) with respect to a basis.
+For \(D\ge0\), \(p\ge0\) and \(-1\le r\le r'\le e\), we set
+\[
+	c_p(r,r';D)(X)=\dim_\C H_p(\Theta(X);N_{r'}/N_r)_D,\qquad
+	h_r(D)(X)=c_0(r,e;D)(X),
+\]
+and \(C_q(X)\) and \(P(X)\) are defined by \cite[(2.1)]{ii}:
+\[
+	C_q(X)=\sum_\Lambda\sum_{D=0}^eh_{D-q-1}(D)(X),\qquad
+	P(X)=\sum_\Lambda\sum_{0\le r\le D\le e}\bigl(h_{r-1}(D)(X)-h_r(D)(X)\bigr)t^{D-r},
+\]
+with \(h_r(D)=h_{-1}(D)\) for \(r<-1\).
+Since \(h_D(D)=0\) by \cite[proof of Theorem~5.1~(1)]{ii}, we have \(P(X)=\sum_{q\ge0}(C_q(X)-C_{q-1}(X))t^q\) with \(C_{-1}=0\), and hence \(P(X)\) and the sequence \((C_q(X))_{q\ge0}\) determine each other.
+For \(X=A\), the numbers \(h_r(D)(A)\) and \(C_q(A)\) and the polynomial \(P(A)\) are those of \cite[Theorem~1.1]{hg}.
+
+In Section~\ref{sec:blocks}, we use the following integer-valued function in place of \(P\).
+We set
+\begin{equation}\label{tot}
+	\Ctot(X)=\sum_{q=0}^dC_q(X)=\sum_\Lambda\Bigl((d+1)h_{-1}(0)(X)+\sum_{D=1}^e\Bigl((d-D+1)h_{-1}(D)(X)+\sum_{r=0}^{D-1}h_r(D)(X)\Bigr)\Bigr).
+\end{equation}
+The second equality holds since \(e\le d\), \(h_r(D)=0\) for \(r\ge D\), and \(h_{D-q-1}(D)=h_{-1}(D)\) for \(q\ge D\).
+All the coefficients in \eqref{tot} are positive, and \(h_{-1}(0)(X)=\dim N_{(0)}\) does not depend on \(X\), where \(N_{(0)}\) is the component of \(N\) of degree \(0\).
+Since \(P(X)\) determines the numbers \(C_q(X)\), \(P(X)=P(X')\) implies \(\Ctot(X)=\Ctot(X')\).
+
+We prepare a lemma on the functions \(c_p(r,r';D)\).
+
+\begin{lemma}\label{basic}
+	Let \(\Lambda\), \(D\) and \(-1\le r\le r'\le e\) be as in Section~\ref{sec:P}, and let \(p\ge0\).
+	\begin{enumerate}
+		\item For every integer \(a\), the set \(\{X\in\cU:c_p(r,r';D)(X)\ge a\}\) is closed in \(\cU\).
+		\item The function \(c_p(r,r';D)\) on \(\cU\) depends only on the columns \(x_j\) with \(j\in V_w\), and it is invariant under \(X\mapsto gX\) for \(g\) in the diagonal copy of \(\GL_d(\C)\) in \(G\) and under \(X\mapsto X\operatorname{diag}(c)\) for \(c\in(\C^\times)^n\).
+		\item Let \(\cY\) be an irreducible topological space, and let \(f_1,\ldots,f_m\) be integer-valued functions on \(\cY\), each with finitely many values, such that \(\{y:f_i(y)\ge a\}\) is closed for every \(i\) and every integer \(a\).
+		      Let \(\gamma_1,\ldots,\gamma_m\) be positive numbers.
+		      If \(\sum_i\gamma_if_i\) is constant on \(\cY\), then every \(f_i\) is constant on \(\cY\).
+	\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+	Assertion (1) is the upper semicontinuity in \cite[Section~5]{ii} for the affine variety \(Z=\cU\), with \(E=R^d/RX_U\) over its coordinate ring \(R\).
+	For (2), the action of the forms \(\Theta(X)\) on \(N\) involves only the columns \(x_v\) with \(v\in U\) or \(\{v\}\in\Delta\), since \(s_v=0\) in \(N\) if \(\{v\}\notin\Delta\).
+	These indices lie in \(V_w\), since \(F\cup U\in\Delta_w\) for \(F\in\Delta\) by the definition of \(\Delta\) \cite[Section~1]{hg}.
+	The conditions defining \(\cU\) involve only the columns \(x_j\) with \(j\in V_w\).
+	An element \(g\) of the diagonal copy of \(\GL_d(\C)\) induces an isomorphism \(\C^d/\C X_U\to\C^d/\C gX_U\), and hence \(\Theta(gX)\) is the image of \(\Theta(X)\) under an element of \(\GL_e(\C)\), which does not change the Koszul homology \cite[Section~2.2]{ii}.
+	For \(c\in(\C^\times)^n\), we have \(a'_v(X\operatorname{diag}(c))=c_va'_v(X)\) in the same basis, and the graded automorphism \(s_v\mapsto c_vs_v\) of \(\C[s_V]\) preserves the monomial modules \(N_{r'}/N_r\) and maps the forms \(\Theta(X)\) to \(\Theta(X\operatorname{diag}(c))\).
+	For (3), the subsets \(\{y:f_i(y)\le\min f_i\}\) are nonempty and open.
+	Since \(\cY\) is irreducible, their intersection is nonempty, and at a point of it, every \(f_i\) takes its minimum.
+	Since \(\sum_i\gamma_if_i\) is constant and \(\gamma_i>0\), every \(f_i\) takes its minimum everywhere.
+\end{proof}
+
+\subsection{Results of \texorpdfstring{\cite{ii}}{[II]}}\label{sec:recall}
+In Sections~\ref{sec:incidence} and~\ref{sec:cuts}, we compute the numbers \(h_r(D)(X)\) through the following complexes of \cite{ii}.
+Let \(\Sigma\) be a simplicial complex on \(V\) and \(\Upsilon\) a subcomplex, and set \(M=\C[\Sigma,\Upsilon]\).
+In our applications, \((\Sigma,\Upsilon)=(\Sigma_r,\Sigma_{r'})\) and \(M=N_{r'}/N_r\).
+Let \(R\) be a commutative \(\C\)-algebra, let \(E\) be a finitely generated projective \(R\)-module of rank \(e\), and let \(a'_v\in E\) be elements satisfying the condition \cite[(3.1)]{ii}.
+We use the following objects of \cite[Section~3]{ii}.
+For \(F\in\Sigma\), \(Y_F\) is a complex of vector spaces, and \(E_F^\perp\subseteq E^*\) is the annihilator of the elements \(a'_v\) with \(v\in F\).
+For \(F',F\in\Sigma\), the maps \(\mathsf T^z_{F'F}:H^z(Y_F)\to H^{z+1}(Y_{F'})\) of \cite[(3.5)]{ii}, denoted by \(\mathsf T^z_{GF}\) there, do not depend on \(R\), \(E\) or \(a'_v\).
+The complex \(\cC^D\) has the terms and differentials
+\[
+	\cC^D_z=\bigoplus_{F\in\Sigma}H^z(Y_F)\otimes_\C\w^DE_F^\perp,\qquad
+	d^z_{F'F}=\mathsf T^z_{F'F}\otimes\bigl(\w^DE_F^\perp\hookrightarrow\w^DE_{F'}^\perp\bigr)\quad(F'\subsetneq F).
+\]
+We set \(M_R=R\otimes_\C M\).
+Let \(\Theta\) be the linear forms \(\sum_{v\in V}a'_vs_v\) \cite[Section~3]{ii}.
+If \(R\) is a field, we set \(b_z=\dim\cC^D_z\) and \(k_z=\dim\ker d^z\).
+We use the following fact.
+
+\begin{fact}[{\cite[Theorem~3.3 and Corollary~3.4]{ii}}]
+	The complex \(\cC^D\) is chain homotopy equivalent to the Koszul complex in degree \(D\) regarded as a cochain complex, with \(\delta:K_{p+1}(\Theta;M_R)_D\to K_p(\Theta;M_R)_D\) in degree \(z=D-p-1\).
+	If \(R\) is a field, then
+	\begin{equation}\label{counts}
+		\dim_RH_p(\Theta;M_R)_D=k_{D-p}+k_{D-p-1}-b_{D-p-1},\qquad
+		k_D=\sum_{z\ge D}(-1)^{z-D}b_z .
+	\end{equation}
+\end{fact}
+
+In particular, for \((\Sigma,\Upsilon)=(\Sigma_r,\Gamma)\) and \(a'_v=a'_v(X)\), we have \(h_r(D)(X)=k_D+k_{D-1}(X)-b_{D-1}\), where only \(k_{D-1}\) depends on \(X\).
+We set \(\mathsf Z=\ker\mathsf T^z\subseteq\bigoplus_{F\in\Sigma}H^z(Y_F)\) and \(\mathsf Z(V')=\mathsf Z\cap\bigoplus_{F\subseteq V'}H^z(Y_F)\) for \(V'\subseteq V\), where \(\mathsf T^z\) is the map with the components \(\mathsf T^z_{F'F}\).
+We use the description in \cite[Lemma~4.1]{ii} of \(\ker(d^z\otimes_RW)\) for \(R\)-modules \(W\).
+The complexes \(Y_F\) and their differentials \(d_Y\) are defined over \(\Q\), and we choose the maps of \cite[(3.3)]{ii} so that they are defined over \(\Q\), as the construction after \cite[(3.3)]{ii} allows.
+Then the maps \(\mathsf T^z_{F'F}\) and the spaces \(\mathsf Z\) and \(\mathsf Z(V')\) are defined over \(\Q\).
+
+If a function on \(\cU\) is constant on a dense open subset of \(\cU\), then its value there is called its generic value.
+The function \(P\) has a generic value since all the functions \(c_p(r,r';D)\) are constant on one dense open subset \cite[Section~5]{ii}.
+We also use the following fact.
+
+\begin{fact}[{\cite[Theorem~5.1~(1) and Remark~5.2]{ii}}]
+	The numbers \(h_r(D)(X)\) are at least their generic values, and \(P(X)\) differs from its generic value if and only if \(h_r(D)(X)\) exceeds its generic value for some \(\Lambda\), \(1\le D\le e\) and \(-1\le r<D\).
+\end{fact}
+
+\section{Stabilizers of closures}\label{sec:stab}
+In this section, we attach a partition of \([n]\) to an upper semicontinuous function on \(\cU\) by the stabilizers of the closures of the superlevel sets of the function.
+The set \(\cU\) need not be stable under \(G\), but these stabilizers are closed subgroups of \(G\), and Lemma~\ref{stab} identifies their intersection with a group \(G_\cQ\) under the assumptions of that lemma.
+
+For partitions \(\cQ\) and \(\cQ'\) of \([n]\), \(\cQ\) is called coarser than \(\cQ'\) if every block of \(\cQ'\) is contained in a block of \(\cQ\).
+If \(d\ge2\), then \(G_\cQ\subseteq G_{\cQ'}\) if and only if \(\cQ\) is coarser than \(\cQ'\).
+If \(\cQ\) is coarser than \(\cQ'\), then \(G_\cQ\subseteq G_{\cQ'}\) by the definition of \(G_\cQ\).
+Conversely, if \(\cQ\) is not coarser than \(\cQ'\), then there are \(j\) and \(k\) in one block of \(\cQ'\) but in different blocks of \(\cQ\).
+Let \(B\) be the block of \(\cQ\) containing \(k\).
+Let \(g\in G\) be the element with \(g_l=1_d+E_{12}\) for \(l\in B\) and \(g_l=1_d\) for \(l\notin B\), where \(E_{12}\) is the matrix unit with the entry \(1\) at \((1,2)\).
+Then \(g\in G_\cQ\setminus G_{\cQ'}\).
+The group \(G_\cQ\) is closed in \(G\) in the Zariski topology, and it is irreducible as the image of the morphism \((\C^\times)^n\times\GL_d(\C)^\cQ\to G\), \((c,(h_B)_B)\mapsto(c_jh_{B(j)})_j\), where \(B(j)\) is the block containing \(j\).
+The center \(Z(G)\) of \(G\) is the subgroup of the elements \(g\) with \(g_j\in\C^\times1_d\) for all \(j\), and the diagonal copy of \(\GL_d(\C)\) is contained in every \(G_\cQ\).
+
+For a function \(f:\cU\to\Z\) and \(a\in\Z\), we set \(\cY_a(f)=\{X\in\cU:f(X)\ge a\}\), and we denote the closure of \(\cY_a(f)\) in \(\C^{d\times n}\) by \(\overline{\cY_a(f)}\).
+We set
+\[
+	G_f=\bigl\{g\in G:g\overline{\cY_a(f)}=\overline{\cY_a(f)}\text{ for all }a\in\Z\bigr\}.
+\]
+The set \(G_f\) is a subgroup of \(G\).
+It is closed in the Zariski topology, since for a closed set \(\cY\), the set \(\{g:g\cY\subseteq\cY\}=\bigcap_{y\in\cY}\{g:gy\in\cY\}\) is closed and inversion is a homeomorphism.
+
+The following lemma relates the invariance of a function to the group \(G_f\).
+
+\begin{lemma}\label{density}
+	Let \(f:\cU\to\Z\) be a function such that \(\cY_a(f)\) is closed in \(\cU\) for every \(a\in\Z\), and let \(K\subseteq G\) be a subgroup which is irreducible in the Zariski topology.
+	If \(f\) is invariant under \(K\), then \(K\subseteq G_f\).
+\end{lemma}
+
+\begin{proof}
+	We fix \(a\) and set \(\cY=\cY_a(f)\).
+	Since \(\cY\subseteq\cU\) and \(\cY\) is closed in \(\cU\), we have \(\overline\cY\cap\cU=\cY\).
+	Every irreducible component \(Z\) of \(\overline\cY\) meets \(\cU\), since otherwise \(\cY\) would lie in the union of the other components.
+	For each component \(Z\), we take \(X_Z\in Z\cap\cU\).
+	Let \(K'\) be the set of the elements \(g\in K\) with \(gX_Z\in\cU\) for all components \(Z\).
+	Then \(K'\) is open in \(K\) and contains \(1\).
+
+	First, we show that \(gZ\subseteq\overline\cY\) for \(g\in K'\) and every component \(Z\).
+	The set \(Z\cap\cU\cap g^{-1}\cU\) is open in \(Z\) and contains \(X_Z\), and hence it is dense in \(Z\).
+	For \(X\) in this set, we have \(X\in\overline\cY\cap\cU=\cY\), and \(gX\in\cU\), and hence \(f(gX)=f(X)\ge a\) and \(gX\in\cY\).
+	Hence \(g(Z\cap\cU\cap g^{-1}\cU)\subseteq\cY\), and taking closures gives \(gZ\subseteq\overline\cY\).
+
+	Next, the set \(\{g\in K:g\overline\cY\subseteq\overline\cY\}\) is closed in \(K\) and contains the nonempty open subset \(K'\) of the irreducible space \(K\), and hence it is \(K\).
+	Since \(K\) is a group, \(g\overline\cY=\overline\cY\) for \(g\in K\), which yields the claim.
+\end{proof}
+
+The following lemma is the analogue of \cite[Lemma~6]{nn} for the complex Lie algebra \(\sll\).
+That lemma is stated for a compact simple real Lie algebra and for the Lie subalgebras containing the diagonal in direct sums of copies of it.
+The proof of that lemma uses a lemma of Schur type and the closedness of a space of coefficient vectors under coordinatewise products, and it applies to \(\sll\) as well.
+We give the argument together with the passage between a group and its Lie algebra.
+
+\begin{lemma}\label{lie}
+	Let \(d\ge2\), and let \(H\subseteq G\) be a subgroup which is closed in the Euclidean topology and contains the diagonal copy of \(\GL_d(\C)\) and the center \(Z(G)\).
+	Then there is a unique partition \(\cQ\) of \([n]\) with \(H=G_\cQ\).
+\end{lemma}
+
+\begin{proof}
+	The uniqueness follows from the second paragraph of Section~\ref{sec:stab}.
+	We regard \(G\) as the group of block diagonal matrices in \(\GL_{dn}(\C)\), with the Lie algebra \(\mathfrak g=\mathfrak{gl}_d(\C)^n\), and we set \(\mathfrak h=\{Y\in\mathfrak g:\exp(tY)\in H\text{ for all }t\in\C\}\).
+
+	\emph{Step 1: \(\mathfrak h\) is a complex Lie subalgebra of \(\mathfrak g\) with \(\Ad(h)\mathfrak h=\mathfrak h\) for \(h\in H\).}
+	It is closed under multiplication by complex numbers, and it is closed in \(\mathfrak g\), since \(H\) is closed.
+	Let \(Y,Y'\in\mathfrak h\).
+	Since the logarithm is an inverse of \(\exp\) near \(1\), we have \(\exp(sY)\exp(sY')=\exp(s(Y+Y')+s^2R(s))\) for small \(s\) with \(R(s)\) bounded, and hence
+	\[
+		\exp(t(Y+Y'))=\lim_{m\to\infty}\bigl(\exp(tY/m)\exp(tY'/m)\bigr)^m\in H .
+	\]
+	Thus \(\mathfrak h\) is a closed subspace.
+	For \(h\in H\), we have \(\exp(t\Ad(h)Y)=h\exp(tY)h^{-1}\in H\), and hence \(\Ad(h)\mathfrak h\subseteq\mathfrak h\), with equality by applying this inclusion to \(h^{-1}\).
+	Therefore, \(\Ad(\exp(sY))Y'\in\mathfrak h\) for all \(s\), and \([Y,Y']=\lim_{s\to0}(\Ad(\exp(sY))Y'-Y')/s\in\mathfrak h\).
+
+	\emph{Step 2: the structure of \(\mathfrak h\).}
+	The space \(\mathfrak h\) contains the diagonal copy of \(\mathfrak{gl}_d(\C)\) and the space \(1_d\otimes\C^n\) of the elements \((c_j1_d)_j\), since \(H\) contains the diagonal copy of \(\GL_d(\C)\) and \(Z(G)\).
+	We identify \(\sll\otimes\C^n\) with the elements \((Y_j)_j\) of \(\mathfrak g\) with \(\operatorname{tr}Y_j=0\) for all \(j\), and we set \(\mathfrak m=\mathfrak h\cap(\sll\otimes\C^n)\).
+	Then \(\mathfrak h=\mathfrak m\oplus(1_d\otimes\C^n)\), and \(\mathfrak m\) is stable under the adjoint action of the diagonal copy of \(\sll\), which acts on \(\sll\otimes\C^n\) as on the direct sum of \(n\) copies of the adjoint representation.
+	The adjoint representation of \(\sll\) is irreducible, since \(\sll\) is a simple Lie algebra for \(d\ge2\).
+	Hence \(\mathfrak m\) is a submodule of a semisimple module, and it is the sum of its simple submodules.
+	For a simple submodule \(\mathfrak s\subseteq\mathfrak m\) and \(k\in[n]\), let \(\operatorname{pr}_k:\mathfrak s\to\sll\) be the \(k\)th coordinate projection.
+	Some \(\operatorname{pr}_j\) is nonzero since \(\mathfrak s\ne0\), and by Schur's lemma, \(\operatorname{pr}_j\) is an isomorphism and \(\operatorname{pr}_k\circ\operatorname{pr}_j^{-1}\) is a scalar for every \(k\in[n]\).
+	Hence \(\mathfrak s=\sll\otimes b\) for some \(b\in\C^n\), and \(\mathfrak m=\sll\otimes\mathfrak b\) for the subspace \(\mathfrak b\) of the vectors \(b\) with \(\sll\otimes b\subseteq\mathfrak m\).
+	Since \(\mathfrak h\) is a Lie subalgebra and \([Y\otimes b,Y'\otimes b']=[Y,Y']\otimes bb'\) with the coordinatewise product \(bb'\), and since \([\sll,\sll]=\sll\), the subspace \(\mathfrak b\) is closed under coordinatewise products.
+	It contains \((1,\ldots,1)\), since \(\mathfrak m\) contains the diagonal copy of \(\sll\).
+	Let \(\cQ\) be the partition into the classes of the relation \(j\sim k\) defined by \(b_j=b_k\) for all \(b\in\mathfrak b\).
+	For a block \(B\) and \(k\notin B\), we choose \(b^{(k)}\in\mathfrak b\) with \(b^{(k)}_j\ne b^{(k)}_k\) for \(j\in B\).
+	Then the indicator vector \(1_B\) of \(B\) is the product of the vectors \((b^{(k)}-b^{(k)}_k(1,\ldots,1))/(b^{(k)}_j-b^{(k)}_k)\) over a set of representatives \(k\) of the other blocks, where \(j\in B\).
+	Hence \(\mathfrak b\) is the space of the vectors that are constant on the blocks of \(\cQ\).
+
+	\emph{Step 3: \(H=G_\cQ\).}
+	For a block \(B\) and distinct \(i,i'\in[d]\), let \(E_{ii'}\in\C^{d\times d}\) be the matrix unit with the entry \(1\) at \((i,i')\).
+	Then \(E_{ii'}\otimes1_B\in\mathfrak h\), and hence \(H\) contains the elements \(\exp(tE_{ii'}\otimes1_B)\), whose components are \(1_d+tE_{ii'}\) at the indices in \(B\) and \(1_d\) elsewhere.
+	Since the elementary matrices \(1_d+tE_{ii'}\) generate \(\SL_d(\C)\), the group \(H\) contains the elements whose components are one element of \(\SL_d(\C)\) at the indices in \(B\) and \(1_d\) elsewhere.
+	Every \(g\in G_\cQ\) is the product of an element of \(Z(G)\) and such elements for the blocks of \(\cQ\), since \(g_j=c_jh_B\) for \(j\in B\) with \(c_j\in\C^\times\) and \(h_B\in\GL_d(\C)\), and \(h_B\) is a scalar multiple of an element of \(\SL_d(\C)\).
+	Hence \(G_\cQ\subseteq H\).
+	Conversely, let \(h\in H\), let \(B\) be a block, and let \(Y\in\sll\).
+	The component of \(\Ad(h)(Y\otimes1_B)\) at \(j\) is \(h_jYh_j^{-1}\) for \(j\in B\) and \(0\) otherwise.
+	Since \(\Ad(h)\) preserves \(\mathfrak h\) and \(\sll\otimes\C^n\), it preserves \(\mathfrak m=\sll\otimes\mathfrak b\), and hence the element \(\Ad(h)(Y\otimes1_B)\) is constant on \(B\).
+	Hence, for \(j,k\in B\), the matrix \(h_k^{-1}h_j\) commutes with \(\sll\) and with \(1_d\), hence with all of \(\mathfrak{gl}_d(\C)\), and it is a scalar.
+	Hence \(H\subseteq G_\cQ\).
+\end{proof}
+
+By Lemmas~\ref{density} and~\ref{lie}, we obtain the following.
+
+\begin{lemma}\label{stab}
+	Let \(f:\cU\to\Z\) be a function such that \(\cY_a(f)\) is closed in \(\cU\) for every \(a\in\Z\), and suppose that \(f\) is invariant under the diagonal copy of \(\GL_d(\C)\) and under \(Z(G)\).
+	If \(d\ge2\), then there is a unique partition \(\cB_f\) of \([n]\) with \(G_f=G_{\cB_f}\).
+	If \(d=1\), we let \(\cB_f\) be the partition into singletons, and then \(G_f=G=G_{\cB_f}\).
+	In both cases, \(f\) is invariant under \(G_{\cB_f}\), and every partition \(\cQ\) such that \(f\) is invariant under \(G_\cQ\) is coarser than \(\cB_f\).
+\end{lemma}
+
+\begin{proof}
+	Since \(\cU\) is stable under the diagonal copy of \(\GL_d(\C)\) and under \(Z(G)\), and since \(f\) is invariant under these subgroups, these subgroups map \(\cY_a(f)\) onto itself and lie in \(G_f\).
+	For \(d\ge2\), Lemma~\ref{lie} applies to \(G_f\), which is closed in the Zariski topology and hence in the Euclidean topology.
+	For \(d=1\), we have \(G=Z(G)\subseteq G_f\).
+	Let \(g\in G_f\) and \(X,gX\in\cU\).
+	Then \(gX\in g\overline{\cY_{f(X)}(f)}\cap\cU=\overline{\cY_{f(X)}(f)}\cap\cU=\cY_{f(X)}(f)\), and hence \(f(gX)\ge f(X)\).
+	By applying this inequality to \(g^{-1}\) and \(gX\), we obtain \(f(gX)=f(X)\).
+	If \(f\) is invariant under \(G_\cQ\), then \(G_\cQ\subseteq G_f=G_{\cB_f}\) by Lemma~\ref{density}, since \(G_\cQ\) is irreducible, and hence, if \(d\ge2\), \(\cQ\) is coarser than \(\cB_f\) by the second paragraph of Section~\ref{sec:stab}.
+	If \(d=1\), every partition is coarser than \(\cB_f\).
+\end{proof}
+
+\section{The partition \texorpdfstring{\(\cB\)}{B}}\label{sec:blocks}
+In this section, we define the partition \(\cB\) by applying Lemma~\ref{stab} to \(\Ctot\), and we show in Theorem~\ref{blocks} that \(\cB\) describes the invariance of \(P\).
+By Lemma~\ref{basic} and \eqref{tot}, the function \(\Ctot\) satisfies the assumptions of Lemma~\ref{stab}, since a sum of functions with closed superlevel sets has closed superlevel sets.
+We set \(\cB=\cB_{\Ctot}\).
+
+To state Theorem~\ref{blocks}~(2), we use monomials in the entries of matrices to express the invariance under the elements of \(G\) whose components are diagonal.
+Let \(\cU^\times\) be the set of the matrices in \(\cU\) whose entries are all nonzero, let \(T\subseteq G\) be the subgroup of the elements \(g\) whose components \(g_j\) are diagonal, and let \(g_{ij}\) be the \(i\)th diagonal entry of \(g_j\).
+For \(\mu\in\Z^{d\times n}\), we set \(X^\mu=\prod_{i,j}x_{ij}^{\mu_{ij}}\) for \(X\in\cU^\times\) and \(g^\mu=\prod_{i,j}g_{ij}^{\mu_{ij}}\) for \(g\in T\), where \(x_{ij}\) is the \((i,j)\) entry of \(X\).
+Then \((gX)^\mu=g^\mu X^\mu\).
+For a subgroup \(\Xi\subseteq\Z^{d\times n}\), we set \(T_\Xi=\{g\in T:g^\mu=1\text{ for all }\mu\in\Xi\}\).
+For \(X,X'\in\cU^\times\), we have \(X^\mu=X'^\mu\) for all \(\mu\in\Xi\) if and only if \(X'=gX\) for some \(g\in T_\Xi\), namely \(g_{ij}=x'_{ij}/x_{ij}\).
+Hence a function \(f\) on \(\cU^\times\) satisfies \(f(X)=f(X')\) whenever \(X^\mu=X'^\mu\) for all \(\mu\in\Xi\) if and only if \(f(gX)=f(X)\) whenever \(g\in T_\Xi\) and \(X,gX\in\cU^\times\).
+In this case, \(f\) is called invariant under \(T_\Xi\) on \(\cU^\times\).
+Let \(\mathbf e_{ij}\) be the matrix units of \(\Z^{d\times n}\).
+For a partition \(\cQ\), let \(\Xi_\cQ\) be the subgroup generated by the elements
+\[
+	\mathbf e_{ij}+\mathbf e_{kl}-\mathbf e_{il}-\mathbf e_{kj}\qquad(i\ne k,\ j\text{ and }l\text{ in one block of }\cQ),
+\]
+which are the exponents of \(x_{ij}x_{kl}/(x_{il}x_{kj})\).
+Then \(T_{\Xi_\cQ}=T\cap G_\cQ\), since an element \(g\in T\) lies in \(G_\cQ\) if and only if \(g_{ij}/g_{il}\) does not depend on \(i\) whenever \(j\) and \(l\) lie in one block.
+
+The following theorem is the main result of this paper.
+
+\begin{theorem}\label{blocks}
+	\begin{enumerate}
+		\item The functions \(h_r(D)\) for all \(\Lambda\), \(r\) and \(D\), and the function \(P\), are invariant under \(G_\cB\).
+		      Every partition \(\cQ\) such that \(P\) is invariant under \(G_\cQ\) is coarser than \(\cB\).
+		\item Let \(\Xi\subseteq\Z^{d\times n}\) be a subgroup.
+		      Then \(P\) is invariant under \(T_\Xi\) on \(\cU^\times\) if and only if \(\Xi_\cB\subseteq\Xi\).
+		      The same holds for \(\Ctot\) in place of \(P\).
+		\item The subgroup \(\Xi_\cB\) is a direct summand of \(\Z^{d\times n}\) of rank \((d-1)(n-|\cB|)\), where \(|\cB|\) is the number of blocks.
+		      For \(d=1\), \(\cB\) is the partition into singletons and \(\Xi_\cB=0\).
+	\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+	First, we show (1).
+	By Lemma~\ref{stab}, \(\Ctot\) is invariant under \(G_\cB\).
+	For \(X\in\cU\), the set \(\{g\in G_\cB:gX\in\cU\}\) is a nonempty open subset of the irreducible group \(G_\cB\), and the image \(\cY\) of this set under \(g\mapsto gX\) is irreducible.
+	The function \(\Ctot\) is constant on \(\cY\), and by Lemma~\ref{basic}~(1), \eqref{tot} and Lemma~\ref{basic}~(3), every \(h_r(D)\) occurring in \eqref{tot} is constant on \(\cY\).
+	The functions \(h_r(D)\) are constant on \(\cU\) for \(D=0\), \(D>e\) or \(r\ge D\) by \cite[proof of Theorem~5.1~(1)]{ii}, and the other functions \(h_r(D)\) occur in \eqref{tot} with positive coefficients.
+	Hence the functions \(h_r(D)\) and \(P\) are invariant under \(G_\cB\).
+	If \(P\) is invariant under \(G_\cQ\), then so is \(\Ctot\), and \(\cQ\) is coarser than \(\cB\) by Lemma~\ref{stab}.
+
+	Next, we show (2).
+	If \(\Xi_\cB\subseteq\Xi\), then \(T_\Xi\subseteq T_{\Xi_\cB}\subseteq G_\cB\), and \(P\) and \(\Ctot\) are invariant under \(T_\Xi\) by (1).
+	Conversely, suppose that \(\Ctot\) is invariant under \(T_\Xi\) on \(\cU^\times\), which holds if \(P\) is.
+	Let \(g\in T_\Xi\).
+	We show that \(g\) lies in \(G_{\Ctot}=G_\cB\).
+	We fix \(a\in\Z\), and we set \(\cY=\cY_a(\Ctot)\).
+	By Lemma~\ref{basic}~(2), \(\cY\) is the product of a subset of \(\C^{d\times V_w}\) and \(\C^{d\times([n]\setminus V_w)}\), and hence so are \(\overline\cY\) and its irreducible components.
+	Let \(Z\) be an irreducible component of \(\overline\cY\).
+	The connected group \(\GL_d(\C)\), acting diagonally, preserves \(\overline\cY\) by Lemma~\ref{basic}~(2), and hence it preserves each of the finitely many irreducible components of \(\overline\cY\).
+	Let \(Z^\circ\) be the set of the matrices \(X\in Z\cap\cU\) whose columns are all nonzero.
+	The set \(Z^\circ\) is open in \(Z\).
+	It is nonempty, since \(Z\) meets \(\cU\) as in the proof of Lemma~\ref{density}, the columns \(x_j\) with \(j\in V_w\) of a matrix in \(\cU\) are nonzero, and the other columns can be chosen freely.
+	Hence \(Z^\circ\) is dense in \(Z\).
+	Let \(X\in Z^\circ\), and let \(\sigma\) be a face of \(\Delta_w\) with \(|\sigma|=d\).
+	For \(h\in\GL_d(\C)\), the determinant of the submatrix \((ghX)_\sigma\) is a polynomial in the entries of \(h\).
+	This polynomial is not identically zero, since for a matrix \(h\) mapping the columns \(x_j\) with \(j\in\sigma\) to distinct standard basis vectors, \((ghX)_\sigma\) is a monomial matrix whose nonzero entries are diagonal entries of the components of \(g\).
+	The entries of \(hX\) are linear forms in the entries of \(h\), and they are not identically zero since the columns of \(X\) are nonzero.
+	Hence, for \(h\) in a nonempty open subset of \(\GL_d(\C)\), we have \(hX\in Z\cap\cU^\times\) and \(ghX\in\cU^\times\), and then \(\Ctot(ghX)=\Ctot(hX)\ge a\), since \(hX\in Z\cap\cU\subseteq\overline\cY\cap\cU=\cY\).
+	Thus \(ghX\in\overline\cY\) for \(h\) in a nonempty open subset of \(\GL_d(\C)\), hence for all \(h\in\GL_d(\C)\), since \(\{h\in\GL_d(\C):ghX\in\overline\cY\}\) is closed in the irreducible group \(\GL_d(\C)\), and in particular \(gX\in\overline\cY\).
+	Since \(Z^\circ\) is dense in \(Z\), we obtain \(gZ\subseteq\overline\cY\), and hence \(g\overline\cY\subseteq\overline\cY\).
+	The same argument for \(g^{-1}\in T_\Xi\) gives \(g\overline\cY=\overline\cY\).
+	Hence \(T_\Xi\subseteq T\cap G_\cB=T_{\Xi_\cB}\).
+	Let \(\mu\in\Xi_\cB\), and suppose that \(\mu\notin\Xi\).
+	The image of \(\mu\) is nonzero in the finitely generated abelian group \(\Z^{d\times n}/\Xi\).
+	Hence, for a decomposition of \(\Z^{d\times n}/\Xi\) into cyclic groups, this image has a nonzero coordinate in a summand \(\Z/m\Z\) with \(m=0\) or \(m\ge2\).
+	Let \(\chi:\Z^{d\times n}/\Xi\to\C^\times\) be the homomorphism which maps a generator of this summand to \(2\) if \(m=0\) and to \(e^{2\pi\sqrt{-1}/m}\) otherwise and is trivial on the other summands.
+	Then \(\chi(\mu)\ne1\).
+	The element \(g\in T\) with \(g_{ij}=\chi(\mathbf e_{ij})\) lies in \(T_\Xi\) and satisfies \(g^\mu=\chi(\mu)\ne1\), which contradicts \(T_\Xi\subseteq T_{\Xi_\cB}\).
+	Hence \(\Xi_\cB\subseteq\Xi\).
+
+	Finally, we show (3).
+	For a block \(B\) and a fixed \(j_0\in B\), we set \(\xi_{ij}=\mathbf e_{ij}+\mathbf e_{1j_0}-\mathbf e_{1j}-\mathbf e_{ij_0}\) for \(2\le i\le d\) and \(j\in B\setminus\{j_0\}\).
+	For \(i\ne k\) and \(j,l\in B\), the generator \(\mathbf e_{ij}+\mathbf e_{kl}-\mathbf e_{il}-\mathbf e_{kj}\) is \(\xi_{ij}+\xi_{kl}-\xi_{il}-\xi_{kj}\), where we set \(\xi_{1j}=\xi_{ij_0}=0\).
+	Hence the elements \(\xi_{ij}\) for all blocks generate \(\Xi_\cB\).
+	The elements \(\xi_{ij}\), \(\mathbf e_{1j}\) \((j\in[n])\) and \(\mathbf e_{ij_0}\) \((2\le i\le d,\ B\in\cB)\) form a basis of \(\Z^{d\times n}\), since \(\mathbf e_{ij}\) with \(i\ge2\) and \(j\ne j_0\) occurs with coefficient one in \(\xi_{ij}\) and in no other of these elements.
+	Hence \(\Xi_\cB\) is a direct summand of rank \(\sum_B(d-1)(|B|-1)=(d-1)(n-|\cB|)\).
+	For \(d=1\), \(\cB\) consists of singletons by Lemma~\ref{stab}, and there are no generators.
+\end{proof}
+
+We determine which elements of the form \(\mathbf e_{ij}+\mathbf e_{kl}-\mathbf e_{il}-\mathbf e_{kj}\) lie in \(\Xi_\cB\).
+
+\begin{remark}\label{blocks:pairs}
+	For distinct \(j,l\) and distinct \(i,k\), the element \(\mathbf e_{ij}+\mathbf e_{kl}-\mathbf e_{il}-\mathbf e_{kj}\) lies in \(\Xi_\cB\) if and only if \(j\) and \(l\) lie in one block of \(\cB\).
+	In fact, for every row and every block, every generator of \(\Xi_\cB\) has the sum \(0\) over its entries in this row and in the columns of this block.
+	If \(j\) and \(l\) lie in different blocks, the element has the sum \(1\) over its entries in the row \(i\) and in the columns of the block of \(j\).
+\end{remark}
+
+\section{Faces with nonzero cohomology}\label{sec:incidence}
+In this section, we bound \(\cB\) from above by a partition determined by the faces of \(\Delta_w\) and the faces \(F\) with \(H^z(Y_F)\ne0\) for some \(z\).
+We obtain this partition directly from the combinatorial data, without determining the stabilizers of the closures of sets of matrices.
+We also express \(\cB\) through the components of a graph on the faces with nonzero cohomology.
+
+We fix \(\Lambda\), \(1\le D\le e\) and \(-1\le r<D\), and we take \((\Sigma,\Upsilon)=(\Sigma_r,\Gamma)\), \(M=N/N_r\) and \(z=D-1\).
+The kernel of \(d^{D-1}\) splits along the connected components of the following graph (Lemma~\ref{components}~(1)).
+We define a graph whose vertices are the faces \(F\in\Sigma\) with \(|F|\le e-D\) and \(H^{D-1}(Y_F)\ne0\), and in which two vertices are joined by an edge if they have a common proper subset \(F'\in\Sigma\) with \(H^D(Y_{F'})\ne0\).
+For a connected component \(\cD\) of this graph, we set \(S_\cD=U\cup\bigcup_{F\in\cD}F\), and for \(X\in\cU\), we let \(k_\cD(X)\) be the dimension of the kernel of the restriction of \(d^{D-1}\) to \(\bigoplus_{F\in\cD}H^{D-1}(Y_F)\otimes\w^DE_F^\perp\), where \(E=\C^d/\C X_U\) and \(a'_v\) is the image of \(x_v\).
+If \(S_\cD\ne\eps\), let \(\cQ_\cD\) be the partition of \([n]\) whose blocks are \(S_\cD\) and the singletons \(\{j\}\) with \(j\notin S_\cD\), and if \(S_\cD=\eps\), let \(\cQ_\cD\) be the partition into singletons.
+
+We prepare a lemma on the functions \(k_\cD\).
+
+\begin{lemma}\label{components}
+	\begin{enumerate}
+		\item For \(X\in\cU\), we have \(k_{D-1}(X)=\sum_\cD k_\cD(X)\), where \(\cD\) runs over the components of the graph.
+		\item The function \(k_\cD\) satisfies the assumptions of Lemma~\ref{stab}, and it is invariant under \(G_{\cQ_\cD}\).
+		      Hence \(\cQ_\cD\) is coarser than \(\cB_\cD=\cB_{k_\cD}\).
+		\item If \(\cD\) has only one vertex, or if \(S_\cD\) is contained in a face of \(\Delta_w\), then \(k_\cD\) is constant on \(\cU\), and \(\cB_\cD\) is the partition into singletons.
+		\item There are a constant \(\gamma_0\) and positive integers \(\gamma\), one for each \((\Lambda,D,r,\cD)\), such that \(\Ctot=\gamma_0+\sum\gamma k_\cD\), where the sum runs over all \(\Lambda\), \(1\le D\le e\), \(-1\le r<D\) and components \(\cD\).
+	\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+	For (1), the summand of \(F\) in \(\cC^D_{D-1}\) vanishes unless \(F\) is a vertex of the graph, since \(\w^DE_F^\perp=0\) for \(|F|>e-D\).
+	For a vertex \(F\), the component \(d^{D-1}_{F'F}\) is zero unless \(F'\subsetneq F\) and \(H^D(Y_{F'})\ne0\).
+	If \(d^{D-1}_{F'F_1}\) and \(d^{D-1}_{F'F_2}\) are nonzero for distinct vertices \(F_1\) and \(F_2\), then \(F_1\) and \(F_2\) are joined by an edge.
+	Hence, for the connected components \(\cD\), the restrictions of \(d^{D-1}\) to the sums \(\bigoplus_{F\in\cD}H^{D-1}(Y_F)\otimes\w^DE_F^\perp\) map to disjoint sets of summands.
+	Thus \(d^{D-1}\) is the direct sum of these restrictions, which gives (1).
+
+	For (2), by the inclusion of \(\w^DE_F^\perp\) in \(\w^DE^*\) and the description of \(\w^DE_F^\perp\) in \cite[(3.2)]{ii}, \(k_\cD(X)\) is the dimension of the space of the elements
+	\[
+		\omega=(\omega_F)_F\in\bigoplus_{F\in\cD}H^{D-1}(Y_F)\otimes\w^DE^*
+	\]
+	with \(\iota_{a'_v}\omega_F=0\) for \(v\in F\) and \((\mathsf T^{D-1}\otimes1)\omega=0\).
+	By \cite[(3.2)]{ii} for \(\C^d\) and the elements \(x_u\) \((u\in U)\), we identify \(E^*\) with the annihilator of \(X_U\) in \((\C^d)^*\), and \(\w^DE^*\) with the space of the elements \(\omega\in\w^D(\C^d)^*\) with \(\iota_{x_u}\omega=0\) for \(u\in U\).
+	Under this identification, \(\iota_{a'_v}\) is the restriction of \(\iota_{x_v}\).
+	Thus \(k_\cD(X)\) is the dimension of the kernel of a linear map on \(\bigl(\bigoplus_{F\in\cD}H^{D-1}(Y_F)\bigr)\otimes\w^D(\C^d)^*\) whose matrix has polynomial entries of degree at most one in the entries of the columns \(x_v\) with \(v\in S_\cD\).
+	Hence the sets \(\cY_a(k_\cD)\) are closed in \(\cU\).
+	For \(h\in\GL_d(\C)\), let \(h^\top\) be the automorphism of \(\w(\C^d)^*\) induced by \(\omega\mapsto\omega\circ h\).
+	Then \(\iota_x(h^\top\omega)=h^\top(\iota_{hx}\omega)\) for \(x\in\C^d\), and \(1\otimes h^\top\) commutes with \(\mathsf T^{D-1}\otimes1\).
+	Hence \(1\otimes h^\top\) maps the kernel for the columns \(hx_v\) onto the kernel for the columns \(x_v\), and multiplying \(x_v\) by a nonzero scalar does not change the conditions.
+	Thus \(k_\cD\) is invariant under the elements \(g\in G\) with arbitrary \(g_v\) for \(v\notin S_\cD\) and with \(g_v=c_vh\) for \(v\in S_\cD\), where \(h\in\GL_d(\C)\) and \(c_v\in\C^\times\); these elements form \(G_{\cQ_\cD}\).
+	In particular, \(k_\cD\) is invariant under the diagonal copy of \(\GL_d(\C)\) and under \(Z(G)\), and Lemma~\ref{stab} gives the rest of (2).
+
+	For (3), suppose first that \(\cD=\{F\}\).
+	The restriction of \(d^{D-1}\) to the summand of \(F\) is the map with the components \(\mathsf T^{D-1}_{F'F}\otimes\jmath_{F'F}\) for the injective inclusions \(\jmath_{F'F}:\w^DE_F^\perp\to\w^DE_{F'}^\perp\), and hence its kernel is \(\bigl(\bigcap_{F'}\ker\mathsf T^{D-1}_{F'F}\bigr)\otimes\w^DE_F^\perp\), of dimension \(\dim\bigl(\bigcap_{F'}\ker\mathsf T^{D-1}_{F'F}\bigr)\binom{e-|F|}D\).
+	Suppose next that \(S_\cD\) is contained in a face of \(\Delta_w\).
+	For \(X,X'\in\cU\), the columns \(x_v\) with \(v\in S_\cD\) are linearly independent, and so are the columns \(x'_v\), and hence there is \(h\in\GL_d(\C)\) with \(hx_v=x'_v\) for \(v\in S_\cD\).
+	By the proof of (2), \(k_\cD(X)=k_\cD(hX)=k_\cD(X')\), since \(hX\in\cU\) and \(k_\cD\) depends only on the columns \(x_v\) with \(v\in S_\cD\).
+	In both cases, \(k_\cD\) is constant, and hence \(\overline{\cY_a(k_\cD)}\) is \(\C^{d\times n}\) or empty for every \(a\), and \(G_{k_\cD}=G\).
+	If \(d\ge2\), \(G\) is \(G_\cQ\) only for the partition \(\cQ\) into singletons, and if \(d=1\), \(\cB_\cD\) is the partition into singletons by definition.
+
+	For (4), by \eqref{counts}, \(h_r(D)(X)=k_D+k_{D-1}(X)-b_{D-1}\) for \((\Sigma_r,\Gamma)\), where \(k_D\) and \(b_{D-1}\) do not depend on \(X\).
+	Since the coefficients of \(h_r(D)\) with \(1\le D\le e\) and \(-1\le r<D\) in \eqref{tot} are positive and the other terms of \eqref{tot} are constant, assertion (1) gives (4).
+\end{proof}
+
+Let \(\cQ_{\mathrm{inc}}\) be the finest partition of \([n]\) which is coarser than \(\cQ_\cD\) for all \(\Lambda\), \(D\), \(r\) and all components \(\cD\) with at least two vertices such that \(S_\cD\) is not contained in a face of \(\Delta_w\).
+The blocks of \(\cQ_{\mathrm{inc}}\) are the classes of the equivalence relation generated by the relations \(j\sim k\) for \(j,k\in S_\cD\) with these \(\Lambda\), \(D\), \(r\) and \(\cD\).
+
+Then we have the following proposition.
+
+\begin{proposition}\label{incidence}
+	\begin{enumerate}
+		\item The partition \(\cB\) is the finest partition which is coarser than \(\cB_\cD\) for all \(\Lambda\), \(1\le D\le e\), \(-1\le r<D\) and all components \(\cD\).
+		\item The partition \(\cQ_{\mathrm{inc}}\) is coarser than \(\cB\).
+	\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+	Let \(\cB^*\) be the finest partition which is coarser than all the partitions \(\cB_\cD\).
+	Then \(G_{\cB^*}\subseteq G_{\cB_\cD}\) for all \(\cD\), and every \(k_\cD\) is invariant under \(G_{\cB^*}\) by Lemma~\ref{stab}.
+	By Lemma~\ref{components}~(4), \(\Ctot\) is invariant under \(G_{\cB^*}\), and hence \(\cB^*\) is coarser than \(\cB\) by Lemma~\ref{stab}.
+	Conversely, for \(X\in\cU\), the function \(\Ctot\) is constant on the irreducible set \(\{gX:g\in G_\cB\}\cap\cU\) by Theorem~\ref{blocks}~(1).
+	By Lemma~\ref{components}~(2), (4) and Lemma~\ref{basic}~(3), every \(k_\cD\) is also constant on this set.
+	Hence \(k_\cD\) is invariant under \(G_\cB\), and \(\cB\) is coarser than \(\cB_\cD\) by Lemma~\ref{stab}.
+	Thus \(\cB\) is coarser than \(\cB^*\), which gives (1).
+	By Lemma~\ref{components}~(2) and (3), \(\cB_\cD\) is the partition into singletons if \(\cD\) has only one vertex or \(S_\cD\) is contained in a face of \(\Delta_w\), and \(\cQ_\cD\) is coarser than \(\cB_\cD\) in all cases.
+	Hence \(\cQ_{\mathrm{inc}}\) is coarser than all the partitions \(\cB_\cD\), and (1) gives (2).
+\end{proof}
+
+Unlike \(\cQ_{\mathrm{inc}}\), the partitions \(\cB_\cD\) depend on the ranks of the restrictions of \(d^{D-1}\).
+Example~\ref{ex:strict} shows that \(\cQ_{\mathrm{inc}}\) need not be equal to \(\cB\).
+
+\section{Jumps along lines and unions of blocks}\label{sec:cuts}
+In this section, we characterize, by systems of polynomial equations along lines, the matrices at which \(P\) differs from its generic value and the unions of blocks of \(\cB\).
+Theorem~\ref{cuts}~(2) determines \(\cB\) exactly for \(d\ge2\), but Proposition~\ref{incidence}~(2) only bounds it from above.
+
+We fix \(\Lambda\), \(-1\le r\le r'\le e\), \(1\le D\le e\) and \(0\le p<D\), and we take \((\Sigma,\Upsilon)=(\Sigma_r,\Sigma_{r'})\), \(M=N_{r'}/N_r\) and \(z=D-p-1\).
+To make the dependence on \(X\) explicit, we express the kernel of \(d^z\) as the kernel of a map whose matrix has entries linear in the entries of \(X\) (Lemma~\ref{forms}).
+For \(v\in[n]\), we set \(\mathsf Z_v=0\) if \(v\in U\) and \(\mathsf Z_v=\mathsf Z(V\setminus\{v\})\) if \(v\in V\), and we let \(\mathsf p_v:\mathsf Z\to\mathsf Z/\mathsf Z_v\) be the quotient map.
+We set
+\[
+	\Wsf_0=\mathsf Z\otimes_\C\w^D(\C^d)^*,\qquad
+	\Wsf_v=(\mathsf Z/\mathsf Z_v)\otimes_\C\w^{D-1}(\C^d)^*,\qquad
+	\Wsf_+=\bigoplus_{v=1}^n\Wsf_v .
+\]
+For a commutative \(\C\)-algebra \(R\) and \(X\in R^{d\times n}\), we define an \(R\)-linear map \(\Csf(X):\Wsf_0\otimes_\C R\to\Wsf_+\otimes_\C R\) by \(\Csf(X)\omega=((\mathsf p_v\otimes\iota_{x_v})\omega)_v\), where \(\iota_{x_v}\) is the contraction of \(\w(R^d)^*\) by \(x_v\).
+In bases defined over \(\Q\), the entries of the matrix of \(\Csf(X)\) are linear forms with rational coefficients in the entries of \(X\).
+
+We prepare a lemma.
+
+\begin{lemma}\label{forms}
+	Let \(R\) be a commutative \(\C\)-algebra, and let \(X\in R^{d\times n}\) be a matrix such that \(\det X_\sigma\) is a unit for every face \(\sigma\) of \(\Delta_w\) with \(|\sigma|=d\).
+	Set \(E=R^d/RX_U\), and let \(a'_v\) be the image of \(x_v\).
+	Then \cite[(3.1)]{ii} holds for \(\Sigma\), and for every \(R\)-module \(W\), we have an isomorphism natural in \(W\)
+	\[
+		\ker(d^z\otimes_RW)\simeq\ker(\Csf(X)\otimes_RW).
+	\]
+	In particular, \(k_z(X)=\dim\ker\Csf(X)\) for \(R=\C\) and \(X\in\cU\).
+\end{lemma}
+
+\begin{proof}
+	For \(F\in\Sigma\), the set \(F\cup U\) is contained in a face \(\sigma\) of \(\Delta_w\) with \(|\sigma|=d\) \cite[Lemma~2.1]{hg}, and the columns of \(X_\sigma\) form a basis of \(R^d\).
+	Hence \(E\) is free with a basis consisting of the images of \(x_v\) for \(v\in\sigma\setminus U\), and \cite[(3.1)]{ii} holds.
+	By \cite[(3.2)]{ii} for \(R^d\) and the elements \(x_u\) \((u\in U)\), the module \(E^*\) is the annihilator of \(X_U\) in \((R^d)^*\), and it is a direct summand.
+	By the same result, \(\w^DE^*\otimes_RW\) is the submodule of the elements \(\omega\in\w^D(R^d)^*\otimes_RW\) with \(\iota_{x_u}\omega=0\) for \(u\in U\), and on this submodule, \(\iota_{a'_v}\) is the restriction of \(\iota_{x_v}\).
+	By \cite[Lemma~4.1]{ii}, \(\ker(d^z\otimes_RW)\) is isomorphic, naturally in \(W\), to the module of the elements \(\omega\in\mathsf Z\otimes\w^DE^*\otimes_RW\) with \(\iota_{a'_v}\omega\in\mathsf Z(V\setminus\{v\})\otimes\w^{D-1}E^*\otimes_RW\) for every vertex \(v\) of \(\Sigma\).
+	For \(\omega\in\mathsf Z\otimes\w^DE^*\otimes_RW\), the element \(\iota_{x_v}\omega\) lies in \(\mathsf Z\otimes\w^{D-1}E^*\otimes_RW\), since \(\iota_{x_u}\iota_{x_v}=-\iota_{x_v}\iota_{x_u}\).
+	Since \(\w^{D-1}E^*\) is a direct summand of \(\w^{D-1}(R^d)^*\), we have
+	\[
+		\bigl(\mathsf Z(V\setminus\{v\})\otimes\w^{D-1}(R^d)^*\otimes_RW\bigr)\cap\bigl(\mathsf Z\otimes\w^{D-1}E^*\otimes_RW\bigr)=\mathsf Z(V\setminus\{v\})\otimes\w^{D-1}E^*\otimes_RW,
+	\]
+	and the condition at \(v\) is \((\mathsf p_v\otimes\iota_{x_v})\omega=0\).
+	For \(v\in V\) that is not a vertex of \(\Sigma\), we have \(\mathsf Z_v=\mathsf Z\), and the condition is empty.
+	For \(u\in U\), the condition \((\mathsf p_u\otimes\iota_{x_u})\omega=0\) is \(\iota_{x_u}\omega=0\).
+	Hence the module is \(\ker(\Csf(X)\otimes_RW)\).
+\end{proof}
+
+To detect by polynomial equations whether the rank of \(\Csf(X)\) is smaller than its maximum, we compare \(\Csf(X)\) with \(\Csf(X+uY)\) over \(\C[[u]]\).
+We fix \(X\in\cU\) and \(Y\in\C^{d\times n}\), and we set \(\Csf=\Csf(X)\) and \(\Csf'=\Csf(Y)\).
+Then we have \(\Csf(X+uY)=\Csf+u\Csf'\) over \(R=\C[[u]]\).
+For \(j\ge0\), we define a system of linear equations in \(\omega_0,\ldots,\omega_j\in\Wsf_0\) by
+\begin{equation}\label{chain}
+	\Csf\omega_0=0,\qquad
+	\Csf\omega_a+\Csf'\omega_{a-1}=0\quad(1\le a\le j).
+\end{equation}
+We set \(\Osf_{-1}=0\) and \(\Osf_j=\Csf'\{\omega\in\Wsf_0:\Csf\omega\in\Osf_{j-1}\}\) for \(j\ge0\), and we let \(\varpi:\Wsf_+\to\Wsf_+/\Csf\Wsf_0\) be the quotient map.
+We set \(J_0=\max\{\dim\Wsf_0-1,0\}\).
+Through the solutions of \eqref{chain}, the spaces \(\Osf_j\) express the difference between the rank of \(\Csf+u\Csf'\) over \(\C((u))\) and the rank of \(\Csf\) (Proposition~\ref{line}~(1) and (2)).
+Over \(R\), the determinants \(\det(X+uY)_\sigma\) are units, since their constant terms \(\det X_\sigma\) are nonzero, and hence Lemma~\ref{forms} applies to \(X+uY\).
+Let \(\Theta_u\) be the linear forms given by the images of the columns of \(X+uY\) in \(E=R^d/R(X+uY)_U\).
+
+Then we have the following proposition.
+
+\begin{proposition}\label{line}
+	Let \(X\in\cU\) and \(Y\in\C^{d\times n}\), and let \(u^{a_1},\ldots,u^{a_m}\) with \(a_k\ge1\) be the invariant factors of \(\Csf+u\Csf'\) over \(R=\C[[u]]\) that are neither units nor zero.
+	\begin{enumerate}
+		\item We have \(\Osf_{j-1}\subseteq\Osf_j\) for \(j\ge0\), and \(\Osf_j=\Osf_{J_0}\) for \(j\ge J_0\).
+		      The space \(\Osf_j\) is the set of the elements \(\Csf'\omega_j\) for the solutions \((\omega_0,\ldots,\omega_j)\) of \eqref{chain}.
+		\item For \(j\ge0\), we have \(\#\{k:a_k=j+1\}=\dim\varpi\Osf_j-\dim\varpi\Osf_{j-1}\).
+		      In particular, \(m=\dim\varpi\Osf_{J_0}\), and \(m\) is the rank of \(\Csf+u\Csf'\) over \(\C((u))\) minus the rank of \(\Csf\).
+		\item The numbers \(a_1,\ldots,a_m\) are also the exponents of the invariant factors of the Koszul differential \(\delta:K_{p+1}(\Theta_u;M_R)_D\to K_p(\Theta_u;M_R)_D\) over \(R\) that are neither units nor zero.
+	\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+	For (1), we show the description of \(\Osf_j\) by induction on \(j\), the case \(j=0\) being the definition.
+	For \(j\ge1\), an element \(\omega\) satisfies \(\Csf\omega\in\Osf_{j-1}\) if and only if \(\Csf\omega=\Csf'\omega_{j-1}\) for a solution \((\omega_0,\ldots,\omega_{j-1})\) of \eqref{chain}, and hence if and only if \((-\omega_0,\ldots,-\omega_{j-1},\omega)\) is a solution of \eqref{chain} for \(j\).
+	If \((\omega_0,\ldots,\omega_j)\) is a solution, then so is \((0,\omega_0,\ldots,\omega_j)\) for \(j+1\), and hence \(\Osf_j\subseteq\Osf_{j+1}\).
+	If \(\Osf_j=\Osf_{j+1}\), then \(\Osf_{j+2}=\Osf_{j+1}\) by the definition, and since \(\dim\Osf_j\le\dim\Wsf_0\), the increasing sequence becomes stationary at some \(j\le J_0\).
+
+	For (2), let \(\Fsf_j\subseteq\Wsf_0\) be the set of the elements \(\omega_0\) for which there is a solution \((\omega_0,\ldots,\omega_j)\) of \eqref{chain}.
+	A solution is the same as an element \(\sum_{a\le j}\omega_au^a\) of the kernel of \(\Csf+u\Csf'\) modulo \(u^{j+1}\).
+	By the Smith normal form, there are invertible matrices \(Q_1,Q_2\) over \(R\) such that the \((k,k)\) entry of \(Q_1(\Csf+u\Csf')Q_2\) is the \(k\)th invariant factor for \(k\le\min\{\dim\Wsf_+,\dim\Wsf_0\}\) and all the other entries vanish.
+	We regard the columns with \(k>\dim\Wsf_+\) as columns whose diagonal entry is zero.
+	Then \(\Fsf_j\) is the image under \(Q_2(0)\) of the span of the standard basis vectors at the positions \(k\) of the columns whose diagonal entry vanishes modulo \(u^{j+1}\), and hence \(\dim\Fsf_j-\dim\Fsf_{j+1}=\#\{k:a_k=j+1\}\).
+	We define a map \(\phi_j:\Fsf_j\to\varpi\Osf_j/\varpi\Osf_{j-1}\) by \(\phi_j(\omega_0)=\varpi\Csf'\omega_j\bmod\varpi\Osf_{j-1}\) for a solution \((\omega_0,\ldots,\omega_j)\).
+	For \(j=0\), we have \(\Fsf_0=\ker\Csf\) and \(\phi_0(\omega_0)=\varpi\Csf'\omega_0\), the map \(\phi_0\) is well defined and surjective, and its kernel is the set of the elements \(\omega_0\in\ker\Csf\) with \(\Csf'\omega_0\in\Csf\Wsf_0\), which is \(\Fsf_1\).
+	Let \(j\ge1\).
+	Two solutions with the same \(\omega_0\) differ by a solution \((0,\eta_1,\ldots,\eta_j)\), and \((\eta_1,\ldots,\eta_j)\) is a solution for \(j-1\).
+	Hence \(\Csf'\eta_j\in\Osf_{j-1}\) by (1).
+	Hence \(\phi_j\) is well defined, and it is linear and surjective by (1).
+	If \(\omega_0\in\Fsf_{j+1}\) with a solution \((\omega_0,\ldots,\omega_{j+1})\), then \(\Csf'\omega_j=-\Csf\omega_{j+1}\in\Csf\Wsf_0\), and \(\phi_j(\omega_0)=0\).
+	Conversely, if \(\phi_j(\omega_0)=0\), then \(\Csf'\omega_j=\Csf'\eta_{j-1}+\Csf\nu\) for a solution \((\eta_0,\ldots,\eta_{j-1})\) and some \(\nu\in\Wsf_0\), and \((\omega_0,\omega_1-\eta_0,\ldots,\omega_j-\eta_{j-1},-\nu)\) is a solution for \(j+1\), since \((0,\eta_0,\ldots,\eta_{j-1})\) is a solution for \(j\).
+	Hence \(\ker\phi_j=\Fsf_{j+1}\), and
+	\[
+		\dim\varpi\Osf_j-\dim\varpi\Osf_{j-1}=\dim\Fsf_j-\dim\Fsf_{j+1}=\#\{k:a_k=j+1\}.
+	\]
+	By summing over \(j\le J_0\) and using (1), we obtain \(m=\dim\varpi\Osf_{J_0}\), since every \(a_k\) is at most \(J_0+1\) by (1) and the displayed equalities.
+	By the Smith normal form, the rank of \(\Csf+u\Csf'\) over \(\C((u))\) is the number of nonzero invariant factors, and the rank of \(\Csf\) is the number of unit invariant factors.
+
+	For (3), Lemma~\ref{forms} for \(X+uY\) gives an isomorphism \(\ker(d^z\otimes_RW)\simeq\ker((\Csf+u\Csf')\otimes_RW)\) natural in \(W\), and \cite[Lemma~2.2]{ii} gives \(\cI_{b_z-k}(d^z)=\cI_{\dim\Wsf_0-k}(\Csf+u\Csf')\) for all \(k\), where \(b_z\) is the rank of the free \(R\)-module \(\cC^D_z\) and \(\cI_i\) denotes the ideal of \(i\)-minors.
+	By \cite[Theorem~3.3 and Lemma~2.3]{ii}, there is a constant \(c\) such that \(\cI_i(\delta)=\cI_{i-c}(d^z)\) for all \(i\).
+	Over the discrete valuation ring \(R\), if a matrix has the invariant factors \(u^{\kappa_1},\ldots,u^{\kappa_s}\) and zeros, where \(\kappa_1\le\cdots\le\kappa_s\), then it has \(\cI_i=(u^{\kappa_1+\cdots+\kappa_i})\) for \(0\le i\le s\) and \(\cI_i=0\) for \(i>s\).
+	By these equalities, the ideals of minors of \(\delta\) and of \(\Csf+u\Csf'\) agree up to a shift of the index, and hence the two maps have the same exponents \(\kappa_k\ge1\), which gives (3).
+\end{proof}
+
+We remark on the assumption \(X\in\cU\) in Proposition~\ref{line}~(3).
+
+\begin{remark}\label{line:assumption}
+	The assumption \(X\in\cU\) cannot be dropped in Proposition~\ref{line}~(3).
+	For \(A=1_2\), \(\beta=0\), \(M=N\), \(D=2\) and \(p=0\), we have \(\Wsf_0=0\), since \(\Delta\) is the full simplex on \(\{1,2\}\), \(\Gamma\) has no faces, and \(H^1(Y_F)=0\) for all \(F\).
+	However, for \(X=\operatorname{diag}(1,0)\notin\cU\) and \(Y=\operatorname{diag}(0,1)\), we have \(X+uY=\operatorname{diag}(1,u)\), and the cokernel of \(\delta:(M_R)_{(1)}\otimes_RE^*\to(M_R)_{(2)}\) is spanned by the class of \(s_2^2\) and is isomorphic to \(R/(u)\).
+\end{remark}
+
+By using Proposition~\ref{line}, we obtain the following theorem.
+
+\begin{theorem}\label{cuts}
+	\begin{enumerate}
+		\item Let \(X\in\cU\).
+		      Then \(P(X)\) differs from its generic value if and only if there are \(\Lambda\), \(1\le D\le e\), \(-1\le r<D\) and \(Y\in\C^{d\times n}\) such that, for \(r'=e\) and \(p=0\), the system
+		      \begin{equation}\label{system}
+			      \eqref{chain}\text{ for }j=J_0,\qquad
+			      \vartheta\circ\Csf(X)=0,\qquad
+			      \vartheta\bigl(\Csf(Y)\omega_{J_0}\bigr)=1
+		      \end{equation}
+		      in \(\omega_0,\ldots,\omega_{J_0}\in\Wsf_0\) and \(\vartheta\in\Wsf_+^*\) has a solution.
+		      In this case, for these \(\Lambda\), \(D\) and \(r\), there is a solution for every \(Y\) whose entries are algebraically independent over the field generated over \(\Q\) by the entries of \(X\).
+		\item Suppose that \(d\ge2\), and let \(J=E_{12}\in\C^{d\times d}\).
+		      For \(S\subseteq[n]\), let \(Y_S(X)\) be the matrix with the columns \(Jx_v\) for \(v\in S\) and \(0\) for \(v\notin S\).
+		      Then \(S\) is a union of blocks of \(\cB\) if and only if, for every \(\Lambda\), \(1\le D\le e\) and \(-1\le r<D\), with \(r'=e\) and \(p=0\), the system \eqref{system} with \(Y=Y_S(X)\) has no solution for any \(X\in\cU\).
+	\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+	We take \(r'=e\) and \(p=0\).
+	Then \(M=N/N_r\) and \(z=D-1\).
+	By Proposition~\ref{line}~(1) and (2), the system \eqref{system} has a solution if and only if \(\varpi\Osf_{J_0}\ne0\), which means that \(\Csf(X)\) has smaller rank than \(\Csf(X)+u\Csf(Y)\) over \(\C((u))\).
+	By Lemma~\ref{forms} and \eqref{counts}, \(h_r(D)(X')=\mathrm{const}-\rk\Csf(X')\) for \(X'\in\cU\).
+	Let \(\rho_{\max}\) be the largest rank of \(\Csf(X')\) for \(X'\in\C^{d\times n}\).
+	It is attained on a dense open subset, which meets \(\cU\), and hence \(h_r(D)(X)\) exceeds its generic value if and only if \(\rk\Csf(X)<\rho_{\max}\).
+
+	For (1), suppose that \eqref{system} has a solution for some \(Y\).
+	Then \(\rk\Csf(X)<\rk_{\C((u))}(\Csf(X)+u\Csf(Y))\le\rho_{\max}\), and \(P(X)\) differs from its generic value by Section~\ref{sec:recall}.
+	Conversely, suppose that \(P(X)\) differs from its generic value.
+	By Section~\ref{sec:recall}, there are \(\Lambda\), \(D\) and \(r\) with \(\rk\Csf(X)<\rho_{\max}\).
+	Let \(\pi\) be a \(\rho_{\max}\)-minor of the matrix of \(\Csf(X')\) such that \(\pi\) is a nonzero polynomial with rational coefficients in the entries of \(X'\).
+	If the entries of \(Y\) are algebraically independent over the field generated over \(\Q\) by the entries of \(X\), then so are the entries of \(X+Y\).
+	Then \(\pi(X+uY)\) is a nonzero polynomial in \(u\), since its value at \(u=1\) is \(\pi(X+Y)\ne0\).
+	Hence \(\Csf(X)+u\Csf(Y)\) has rank \(\rho_{\max}\) over \(\C((u))\), and \eqref{system} has a solution.
+
+	For (2), we have \(X+uY_S(X)=g(u)X\), where \(g(u)\in G\) has the components \(1_d+uJ\) at \(v\in S\) and \(1_d\) elsewhere, and \(g(u)g(u')=g(u+u')\).
+	Suppose that \(S\) is a union of blocks.
+	Then \(g(u)\in G_\cB\), and for \(X\in\cU\), we have \(g(u)X\in\cU\) for all but finitely many \(u\in\C\) and \(h_r(D)(g(u)X)=h_r(D)(X)\) for these \(u\) by Theorem~\ref{blocks}~(1).
+	Hence \(\rk\Csf(g(u)X)=\rk\Csf(X)\) for these \(u\), and since the rank of \(\Csf(X)+u\Csf(Y_S(X))\) over \(\C((u))\) is its rank at all but finitely many \(u\in\C\), this rank is \(\rk\Csf(X)\).
+	Thus \eqref{system} has no solution.
+	Conversely, suppose that \eqref{system} with \(Y=Y_S(X)\) has no solution for any \(X\in\cU\), \(\Lambda\), \(D\) and \(r\).
+	Let \(X\in\cU\) and \(u_0\in\C\) with \(g(u_0)X\in\cU\).
+	By the assumption at \(X\) and at \(g(u_0)X\), for all but finitely many \(u\), the rank of \(\Csf(g(u)X)\) equals \(\rk\Csf(X)\), and the rank of \(\Csf(g(u)g(u_0)X)\) equals \(\rk\Csf(g(u_0)X)\).
+	Since \(g(u)g(u_0)=g(u+u_0)\), these two generic ranks coincide, and hence \(\rk\Csf(g(u_0)X)=\rk\Csf(X)\).
+	Thus \(h_r(D)(g(u_0)X)=h_r(D)(X)\) for all \(\Lambda\), \(D\) and \(r\), and \(\Ctot(g(u_0)X)=\Ctot(X)\) by \eqref{tot}.
+	Hence \(\Ctot\) is invariant under the irreducible subgroup \(\{g(u):u\in\C\}\), and Lemma~\ref{density} gives \(g(u)\in G_{\Ctot}=G_\cB\).
+	If \(j\in S\) and \(k\notin S\) lie in one block, then \(1_d+uJ\in\C^\times1_d\) for \(u\ne0\), which is false.
+	Hence \(S\) is a union of blocks.
+\end{proof}
+
+\section{A finite computation of the partition}\label{sec:finite}
+In this section, we deduce that \(\cB\) is obtained from the combinatorial data by a finite computation, using Theorem~\ref{cuts}~(2), whose condition involves all the matrices \(X\in\cU\).
+The data are the matrix size \(d\times n\), the faces of \(\Delta_w\) with \(d\) elements, and, for each exponent lattice \(\Lambda\) supporting a nonzero solution, the set \(U\) and the complexes \(\Delta\) and \(\Gamma\).
+In Proposition~\ref{procedure}, the variable \(\tau\) expresses the condition \(X\in\cU\) by the equation \(\tau\prod_\sigma\det X_\sigma=1\).
+
+\begin{proposition}\label{procedure}
+	Suppose that \(d\ge2\).
+	For \(S\subseteq[n]\), \(\Lambda\), \(1\le D\le e\) and \(-1\le r<D\), we work in the polynomial ring over \(\Q\) in the entries of \(X\), a variable \(\tau\), the coordinates of \(\omega_0,\ldots,\omega_{J_0}\in\Wsf_0\) and those of \(\vartheta\in\Wsf_+^*\), in bases defined over \(\Q\).
+	Let \(I_{S,\Lambda,D,r}\) be the ideal of this polynomial ring generated by the polynomials expressing \eqref{system} with \(Y=Y_S(X)\) and by \(\tau\prod_\sigma\det X_\sigma-1\), where \(\sigma\) runs over the faces of \(\Delta_w\) with \(|\sigma|=d\).
+	Then \(S\) is a union of blocks of \(\cB\) if and only if \(1\in I_{S,\Lambda,D,r}\) for all \(\Lambda\), \(D\) and \(r\).
+	These conditions can be decided by Buchberger's algorithm \cite{bu}, \cite[Chapter~2, Sections~6 and~7]{clo}.
+	The blocks of \(\cB\) are the minimal nonempty subsets \(S\) satisfying these conditions.
+\end{proposition}
+
+\begin{proof}
+	The common zeros of \(I_{S,\Lambda,D,r}\) over \(\C\) are the solutions of \eqref{system} with \(Y=Y_S(X)\) and \(X\in\cU\), together with \(\tau=(\prod_\sigma\det X_\sigma)^{-1}\).
+	By Hilbert's Nullstellensatz, there is no common zero over \(\C\) if and only if \(1\) lies in the ideal generated by \(I_{S,\Lambda,D,r}\) in the polynomial ring over \(\C\).
+	The ideal generated by \(I_{S,\Lambda,D,r}\) over \(\C\) contains \(1\) if and only if \(1\in I_{S,\Lambda,D,r}\).
+	In fact, suppose that \(1=\sum_ih_if_i\) for generators \(f_i\) of \(I_{S,\Lambda,D,r}\) and complex polynomials \(h_i\).
+	Then the coefficients of the polynomials \(h_i\) form a complex solution of a system of linear equations with rational coefficients.
+	Since Gaussian elimination over \(\Q\) decides the solvability of such a system over \(\C\) as well as over \(\Q\), the system has a rational solution, which gives \(1\in I_{S,\Lambda,D,r}\).
+	Theorem~\ref{cuts}~(2) gives the first assertion.
+	The ideal \(I_{S,\Lambda,D,r}\) contains \(1\) if and only if its reduced Gr\"obner basis with respect to some monomial order is \(\{1\}\), and this basis is computed by Buchberger's algorithm followed by reduction \cite[Chapter~2, Section~7]{clo}.
+	The unions of blocks are closed under intersections, and the blocks are the minimal nonempty ones.
+\end{proof}
+
+The computation tests all the subsets \(S\subseteq[n]\), and for each of them it decides the solvability of systems in \(dn+1+(J_0+1)\dim\Wsf_0+\dim\Wsf_+\) variables; Proposition~\ref{procedure} only shows that \(\cB\) is computable from the data.
+In practice, Proposition~\ref{incidence}~(2) bounds \(\cB\) from above, and Theorem~\ref{cuts}~(1) detects the jumps of \(P\) at single matrices.
+By Theorem~\ref{blocks}~(1), a partition \(\cQ\) is not coarser than \(\cB\) if there are \(g\in G_\cQ\) and \(X\in\cU\) with \(gX\in\cU\) and \(P(gX)\ne P(X)\).
+
+\section{Integral matrices}\label{sec:integral}
+In this section, we study the integral matrices with the same combinatorial data as \(A\).
+At these matrices, the values of \(P\) are again the distributions of the full logarithmic degrees, and we compare \(\cB\) with the partitions with the property \eqref{property}.
+
+The \(j\)th columns of matrices \(A'\) and \(A''\) are denoted by \(a'_j\) and \(a''_j\).
+Let \(\fA\) be the set of the matrices \(A'\in\Z^{d\times n}\) of rank \(d\) whose columns lie on an affine hyperplane off the origin and for which there are \(\beta'\in\C^d\) and \(w'\in\R^n\) with the following properties.
+The initial ideal \(\operatorname{in}_{w'}(I_{A'})\) of the toric ideal of \(A'\) is a monomial ideal, \(\Delta_{w'}=\Delta_w\), and there is a bijection from the exponent lattices supporting a nonzero solution for \((A',\beta')\) to those for \((A,\beta)\) that preserves the triples \((U,\Delta_\Lambda,\Gamma_\Lambda)\).
+For \(A'\in\fA\), with \(\beta'\) and \(w'\) as in the definition, we have \(A'\in\cU\) by \cite[Lemma~2.1]{hg}, and \(P(A')\) is the distribution of the full logarithmic degrees for \((A',\beta',w')\) by \cite[Theorem~1.1]{hg}, since the forms \(\Theta(A')\) are those of \cite[Section~1]{hg} for \(A'\).
+The following numbers appear in the bounds of Proposition~\ref{finite} for the absolute values of the maximal minors of the matrices in \(\fA\) whose columns generate \(\Z^d\) as an abelian group.
+For a face \(\sigma\) of \(\Delta_w\) with \(|\sigma|=d\), let \(m_\sigma\) be the number of the exponent lattices \(\Lambda\) that support a nonzero solution for \((A,\beta)\) and satisfy \(U\subseteq\sigma\), and set \(m_*=\sum_\sigma m_\sigma\).
+Let \(A'\in\fA\), with \(\beta'\) and \(w'\) as in the definition, and let \(g\in\GL_d(\Q)\) with \(gA'\) integral.
+Then \(gA'\in\fA\) with \(g\beta'\) and \(w'\), since the toric ideal of a matrix depends only on its kernel, which is the same for \(A'\) and \(gA'\), and since \(g\) preserves the conditions defining the lattices, \(U\) and \(\Gamma_\Lambda\).
+Hence, for every matrix in \(\fA\), there is a matrix \(A'\in\fA\) with \(\Z A'=\Z^d\) and the same rational row space, where \(\Z A'\) is the group generated by the columns.
+
+Then we have the following proposition.
+
+\begin{proposition}\label{finite}
+	Let \(A'\in\fA\) with \(\Z A'=\Z^d\).
+	\begin{enumerate}
+		\item For every face \(\sigma\) of \(\Delta_w\) with \(|\sigma|=d\), we have \(|\det A'_\sigma|=m_\sigma\).
+		      For every \(\tau\subseteq[n]\) with \(|\tau|=d\), we have \(|\det A'_\tau|\le m_*\).
+		\item For \(\sigma\) as in (1), every entry of \((A'_\sigma)^{-1}A'\) lies in \(\{a/m_\sigma:a\in\Z,\ |a|\le m_*\}\).
+		      In particular, the matrices in \(\fA\) have finitely many rational row spaces.
+	\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+	For (1), let \(\beta'\) and \(w'\) be as in the definition of \(\fA\), and set \(L'=\ker_\Z A'\).
+	By \cite[Lemma~2.2, Proposition~2.5, Proposition~3.2~(3) and Lemma~5.2~(1)]{hg}, an exponent lattice \(\lambda^\circ+L'\) with \(A'\lambda^\circ=\beta'\) supports a nonzero solution if and only if \(U\in\Delta_w\).
+	Hence, among the lattices supporting a nonzero solution, those with \(U\subseteq\sigma\) are the lattices \(\lambda^\circ+L'\) with \(\lambda^\circ_j\in\Z\) for \(j\notin\sigma\).
+	We map such a lattice to the class of \(A'u\) in \(\Z^d/\Z A'_\sigma\), where \(u_j=\lambda^\circ_j\) for \(j\notin\sigma\) and \(u_\sigma=0\).
+	If we replace \(\lambda^\circ\) by \(\lambda^\circ+l\) with \(l\in L'\), then \(A'u\) changes by \(-A'_\sigma l_\sigma\), and hence the map is well defined.
+	It is surjective, since every class of \(\Z^d=\Z A'\) contains some \(A'u\) with \(u_\sigma=0\), and for \(u\in\Z^n\) with \(u_\sigma=0\), the vector \(\lambda^\circ=u+\iota_\sigma(A'_\sigma)^{-1}(\beta'-A'u)\) gives a lattice with \(U\subseteq\sigma\), where \(\iota_\sigma\) is the extension by zero.
+	It is injective: if another such lattice \(\lambda^{\circ\prime}+L'\), with the vector \(u'\) defined in the same way, satisfies \(A'u-A'u'=A'_\sigma c\) with \(c\in\Z^\sigma\), then \(\lambda^\circ-\lambda^{\circ\prime}=u-u'-\iota_\sigma c\in\Z^n\cap\ker A'=L'\).
+	Hence \(m_\sigma=[\Z^d:\Z A'_\sigma]=|\det A'_\sigma|\), where we use the bijection in the definition of \(\fA\).
+	For the bound, let \(\varphi\) be the linear form with \(\varphi(a'_j)=1\) for all \(j\).
+	Since \(\varphi(\Z^d)=\varphi(\Z A')=\Z\), there is a basis of \(\Z^d\) in which \(\varphi\) is the first coordinate, and then \(a'_j=(1,\bar a'_j)\) with \(\bar a'_j\in\Z^{d-1}\).
+	For \(\tau\subseteq[n]\) with \(|\tau|=d\), \(|\det A'_\tau|\) is \((d-1)!\) times the volume of the simplex spanned by the points \(\bar a'_j\) with \(j\in\tau\).
+	Hence \(|\det A'_\tau|\) is at most the normalized volume \(\operatorname{vol}(A')\) of the convex hull of the columns with respect to \(\Z A'\).
+	By \cite[Lemma~5.2~(3)]{hg} and the first part, \(\operatorname{vol}(A')=\sum_\Lambda f_\Lambda=\sum_\sigma m_\sigma=m_*\), where \(f_\Lambda\) is the number of the faces \(\sigma\) with \(|\sigma|=d\) containing \(U\).
+	The first part of (2) follows from (1) and Cramer's rule.
+	Since the rational row space of \(A'\) is that of \((A'_\sigma)^{-1}A'\), the second part follows from the first part and the reduction to matrices \(A'\) with \(\Z A'=\Z^d\) before Proposition~\ref{finite}.
+\end{proof}
+
+The following remark explains why we use partitions for \(\fA\).
+
+\begin{remark}\label{nomin}
+	We study the subgroups \(\Xi\subseteq\Z^{d\times n}\) such that \(P(A')=P(A'')\) whenever \(A',A''\in\fA\cap\cU^\times\) satisfy \(A'^\mu=A''^\mu\) for all \(\mu\in\Xi\).
+	If \(\Xi\) has this property, then so does \(3\Xi\), since \(a\mapsto a^3\) is injective on \(\Q\).
+	Hence, if \(P\) is not constant on \(\fA\cap\cU^\times\), then no subgroup with this property is minimal under inclusion, and Theorem~\ref{blocks}~(2) has no analogue for \(\fA\).
+	We use partitions instead.
+\end{remark}
+
+For \(S\subseteq[n]\), two matrices \(A',A''\in\C^{d\times n}\) are called projectively equivalent on \(S\) if there are \(g\in\GL_d(\C)\) and \(c_j\in\C^\times\) with \(a''_j=c_jga'_j\) for all \(j\in S\).
+We study the partitions \(\cQ\) of \([n]\) with the following property:
+\begin{equation}\label{property}
+	P(A')=P(A'')\text{ whenever }A',A''\in\fA\text{ are projectively equivalent on every block of }\cQ .
+\end{equation}
+The partition \(\cB\) has the property \eqref{property}, since two such matrices satisfy \(A''=gA'\) with \(g\in G_\cB\) and lie in \(\cU\), and Theorem~\ref{blocks}~(1) applies.
+To rewrite the property \eqref{property} in terms of minimal subsets, let \(\cR(A',A'')\) be the set of the subsets \(S\subseteq[n]\) that are minimal under inclusion among those on which \(A'\) and \(A''\) are not projectively equivalent.
+
+We prepare a lemma on the sets in \(\cR(A',A'')\).
+
+\begin{lemma}\label{minimal}
+	Let \(A',A''\in\C^{d\times n}\), and let \(S\in\cR(A',A'')\).
+	Then \(|S|\le d+2\), and one of the following holds.
+	\begin{enumerate}
+		\item We have \(|S|\le d\), and the columns of \(A'\) indexed by \(S\) are linearly independent and those of \(A''\) are not, or conversely.
+		\item The columns of \(A'\) and of \(A''\) indexed by \(S\) have the same linearly independent subsets, and \(S=I\cup\{l_1,l_2\}\) for a common basis \(I\).
+		      Here, we call a set \(I\) a common basis if the columns of \(A'\) and of \(A''\) indexed by \(I\) are bases of the spans of the columns indexed by \(S\).
+		      For the coordinates \(\alpha'_{il}\) and \(\alpha''_{il}\) given by \(a'_l=\sum_{i\in I}\alpha'_{il}a'_i\) and \(a''_l=\sum_{i\in I}\alpha''_{il}a''_i\), there are two elements \(i_1,i_2\in I\) such that the numbers \(\alpha'_{i_kl_{k'}}\) and \(\alpha''_{i_kl_{k'}}\) are nonzero for \(k,k'\in\{1,2\}\) and
+		      \[
+			      \frac{\zeta_{i_1l_1}\zeta_{i_2l_2}}{\zeta_{i_2l_1}\zeta_{i_1l_2}}\ne1,\qquad\zeta_{il}=\alpha''_{il}/\alpha'_{il}.
+		      \]
+	\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+	Projective equivalence on a set implies projective equivalence on its subsets and preserves the linearly independent subsets.
+	Suppose that the linearly independent subsets of the columns indexed by \(S\) differ for \(A'\) and \(A''\), and take a subset \(S'\subseteq S\) that is independent for one of them and not for the other.
+	Then \(A'\) and \(A''\) are not projectively equivalent on \(S'\), and \(S'=S\) by minimality, which gives case (1).
+	Suppose that the columns of \(A'\) and of \(A''\) indexed by \(S\) have the same linearly independent subsets.
+	For a common basis \(I\) as in (2), the coordinates \(\alpha'_{il}\) and \(\alpha''_{il}\) with \(l\in S\setminus I\) have the same support, since \(\alpha'_{il}\ne0\) if and only if \((I\setminus\{i\})\cup\{l\}\) is independent.
+	We define a bipartite graph on \(I\sqcup(S\setminus I)\) by joining \(i\) and \(l\) by an edge when \(\alpha'_{il}\ne0\).
+	The matrices are projectively equivalent on \(S\) if and only if there are nonzero numbers \(c_l\) \((l\in S\setminus I)\) and \(\nu_i\) \((i\in I)\) with \(\zeta_{il}=c_l\nu_i\) on all edges.
+	In fact, such numbers give the linear isomorphism between the spans mapping \(a'_i\) to \(\nu_ia''_i\), which maps \(c_la'_l\) to \(a''_l\) and extends to some \(g\in\GL_d(\C)\) since the spans have the same dimension; conversely, a projective equivalence gives such numbers.
+	By choosing the numbers along a spanning forest of the graph, we see that such numbers exist if and only if the alternating product of the numbers \(\zeta_{il}\) around every cycle of the graph is \(1\).
+	Since \(A'\) and \(A''\) are not projectively equivalent on \(S\), there are a common basis \(I\) and a cycle with alternating product different from \(1\); we take them so that the length \(2k\) of the cycle is minimal.
+	The cycle has no chord, since a chord would divide it into two shorter cycles, and the product of their alternating products is the alternating product of the original cycle.
+	Suppose that \(k\ge3\), and let the cycle be \(i_1,l_1,i_2,l_2,\ldots,i_k,l_k,i_1\).
+	The set \(I'=(I\setminus\{i_1\})\cup\{l_1\}\) is a common basis, with the coordinates \(\alpha'_{il}-\alpha'_{i_1l}\alpha'_{il_1}/\alpha'_{i_1l_1}\) for \(i\ne i_1\), and similarly for \(A''\).
+	Since the cycle has no chord, these coordinates are unchanged on the edges \(\{i_a,l_a\}\) and \(\{i_{a+1},l_a\}\) with \(2\le a\le k-1\) and on \(\{i_k,l_k\}\), and the coordinate at \(\{i_2,l_k\}\) becomes \(-\alpha'_{i_1l_k}\alpha'_{i_2l_1}/\alpha'_{i_1l_1}\ne0\).
+	Hence \(i_2,l_2,\ldots,i_k,l_k,i_2\) is a cycle for \(I'\) whose alternating product is that of the original cycle, which contradicts the minimality.
+	Hence \(k=2\), and \(A'\) and \(A''\) are not projectively equivalent on \(I\cup\{l_1,l_2\}\), on which \(I\) is still a common basis.
+	By minimality, \(S=I\cup\{l_1,l_2\}\), and \(|S|\le d+2\).
+\end{proof}
+
+We relate Lemma~\ref{minimal} to the literature and to the property \eqref{property}.
+
+\begin{remark}\label{minimal:remark}
+	Lemma~\ref{minimal} is the standard description of the rescaling classes of representations of a matroid by cross ratios.
+	Baker and Lorscheid identify the rescaling classes with the morphisms from the foundation of the matroid to \(\C\) \cite[Theorem~4.2]{bl}, and they show that the foundation is generated by cross ratios \cite[Theorem~4.5]{bl}.
+	By the definitions, a partition \(\cQ\) has the property \eqref{property} if and only if, for all \(A',A''\in\fA\) with \(P(A')\ne P(A'')\), some block of \(\cQ\) contains a member of \(\cR(A',A'')\).
+	If a partition \(\cQ\) with the property \eqref{property} is not coarser than \(\cB\), then \(\cQ\) has a block \(S\) such that the partition \(\{S,[n]\setminus S\}\) has the property \eqref{property} and is not coarser than \(\cB\).
+	In fact, since \(\cQ\) is not coarser than \(\cB\), some block of \(\cB\) meets a block \(S\) of \(\cQ\) without being contained in \(S\).
+	Then \(\{S,[n]\setminus S\}\) is not coarser than \(\cB\), and it has the property \eqref{property}, since it is coarser than \(\cQ\) and projective equivalence on a set implies projective equivalence on its subsets.
+\end{remark}
+
+\section{Examples}\label{sec:example}
+In this section, we compute how \(P\) varies with \(X\), and we compute \(\cB\) and \(\cQ_{\mathrm{inc}}\), for two examples with \(d=3\).
+In Example~\ref{ex}, \(\cB=\cQ_{\mathrm{inc}}\), and \(\cB\) is not the finest partition with the property \eqref{property}.
+In Example~\ref{ex:strict}, \(\cQ_{\mathrm{inc}}\ne\cB\).
+The scripts \texttt{example\_partition.py} and \texttt{example\_strict.py} check, in exact rational arithmetic, the triangulations, the complexes \(\Gamma\) and the nonzero spaces \(H^z(Y_F)\) in the examples.
+They also check the summands of \(P\) for the lattices of the integral vectors \(\lambda^\circ\) with \(A\lambda^\circ=\beta\).
+These scripts use \texttt{relative\_links.py} and \texttt{gkz\_tools.py}, and they are available, with a README file, at
+\begin{center}
+	\small\url{https://github.com/NAKANORyunosuke/GKZSeries-papers/tree/v1/koszul-column-partitions/verification}.
+\end{center}
+The scripts index the columns from \(0\) and print the indices from \(1\).
+
+\begin{example}\label{ex}
+	Let \(A\) have the columns \(a_j=(1,\bar a_j)\), where
+	\[
+		(\bar a_1,\ldots,\bar a_8)=\bigl((0,0),(4,0),(4,4),(0,4),(3,0),(4,1),(0,3),(1,4)\bigr),
+	\]
+	and let \(\beta=(1,2,2)\).
+	The group \(\Z A\) is \(\Z^3\), since it contains \(a_1\), \(a_2-a_5=(0,1,0)\) and \(a_4-a_7=(0,0,1)\).
+	We set \(w^0=(1,0,1,0,10,10,10,10)\), and let \(w\in\R^8\) be a weight with \(|w_j-w^0_j|<1/20\) for all \(j\) and \(w\cdot u\ne0\) for all \(u\in\ker_\Z A\setminus\{0\}\).
+	Such weights exist, since the hyperplanes \(u^\perp\) are countably many.
+
+	\emph{The triangulation.}
+	Distinct monomials of the same \(A\)-degree have distinct weights, since their exponents differ by an element of \(\ker_\Z A\setminus\{0\}\).
+	Hence each \(A\)-degree has a unique monomial \(\partial^{u_0}\) of minimal weight.
+	As in \cite[Example~6.1]{ii}, the monomials of this \(A\)-degree other than \(\partial^{u_0}\) span the component of \(\operatorname{in}_w(I_A)\) of this \(A\)-degree, and hence \(\operatorname{in}_w(I_A)\) is a monomial ideal.
+	For the linear forms \(\varphi_1=(1,-\frac14,-\frac14)\) and \(\varphi_2=(-1,\frac14,\frac14)\), the vectors \((w^0_j-\varphi_k(a_j))_j\) for \(k=1,2\) are
+	\[
+		\bigl(0,0,2,0,\tfrac{39}4,\tfrac{41}4,\tfrac{39}4,\tfrac{41}4\bigr),\qquad
+		\bigl(2,0,0,0,\tfrac{41}4,\tfrac{39}4,\tfrac{41}4,\tfrac{39}4\bigr).
+	\]
+	Let \(\varphi'_1\) be the linear form with \(\varphi'_1(a_j)=w_j\) for \(j=1,2,4\).
+	Since \(a_j=(1-\frac{\bar a_{j1}+\bar a_{j2}}4)a_1+\frac{\bar a_{j1}}4a_2+\frac{\bar a_{j2}}4a_4\) with coefficients whose absolute values sum to at most \(3\), we have \(|(\varphi'_1-\varphi_1)(a_j)|<3/20\), and hence \(w_j-\varphi'_1(a_j)>0\) for \(j\ne1,2,4\).
+	In the same way, the linear form \(\varphi'_2\) with \(\varphi'_2(a_j)=w_j\) for \(j=2,3,4\) satisfies \(w_j-\varphi'_2(a_j)>0\) for \(j\ne2,3,4\).
+	Hence \(\{1,2,4\}\) and \(\{2,3,4\}\) are faces of \(\Delta_w\) with \(d\) elements.
+	We have \(\det A_{\{1,2,4\}}=\det A_{\{2,3,4\}}=16\), and by \cite[Lemma~5.2~(3)]{hg} and the proof of Proposition~\ref{finite}~(1), the normalized area \(32\) of the square \([0,4]^2\) is the sum of the indices \([\Z A:\Z A_\sigma]\) over the faces \(\sigma\) with \(|\sigma|=3\).
+	Hence \(\Delta_w\) has no other faces with three elements, and the columns \(5,\ldots,8\) are not vertices of \(\Delta_w\).
+
+	\emph{The exponent lattices.}
+	By the proof of Proposition~\ref{finite}~(1), the exponent lattices supporting a nonzero solution are those with \(U\in\Delta_w\).
+	Since the first coordinate of every column is \(1\), a lattice with \(|U|=1\) does not exist.
+	The lattices with \(|U|\ge2\) have \(e\le1\), and for them the summand \(P_\Lambda(X)\) of \(P(X)\) in \cite[(2.1)]{ii} does not depend on \(X\in\cU\).
+	In fact, only \(D\le1\) occurs, and \(h_r(0)\) is constant.
+	For \(D=1\) and \(r\in\{-1,0\}\), the Koszul differential \((N/N_r)_{(0)}\otimes E^*\to(N/N_r)_{(1)}\) is zero if its source is zero.
+	Otherwise, \(r=-1\) and \(\eps\notin\Gamma\), and the differential maps a generator to \(\sum_va'_v(X)s_v\), which is nonzero if \(\Delta\) has a vertex, since \(a'_v(X)\ne0\) for every vertex \(v\) of \(\Delta\).
+	The remaining lattice \(\Lambda_0\) is that of the integral vectors \(\lambda^\circ\) with \(A\lambda^\circ=\beta\), which exist since \(\beta=2a_5+2a_6-3a_2\).
+	It has \(U=\eps\), \(e=3\) and \(\Delta=\Delta_w\).
+
+	\emph{The complex \(\Gamma\) for \(\Lambda_0\).}
+	Since \(U=\eps\), by \cite[Section~1]{hg}, the complex \(\Gamma\) consists of the faces \(F\) with \(\beta\notin\N A+\Z A_F\), where \(\N A\) is the semigroup generated by the columns of \(A\).
+	Every column has the first coordinate \(1\), and the points \(\bar a_j\) other than \(\bar a_1\) have a coordinate at least \(3\).
+	Hence \(\beta\notin\N A\), since \((2,2)\) is not a point \(\bar a_j\).
+	If \(\beta+ka_1\in\N A\) with \(k\ge0\), then \(k+1\) points \(\bar a_j\) sum to \((2,2)\), which forces them to be \(\bar a_1\), a contradiction.
+	For \(k\ge2\), the first coordinate of \(\beta-ka_1\) is negative, and for \(k=1\), it is zero, but \(\beta-a_1\ne0\); hence \(\beta-ka_1\notin\N A\) for \(k\ge1\).
+	If \(\beta+ka_3\in\N A\) with \(k\ge0\), then the vectors \((4,4)-\bar a_j\) of \(k+1\) points sum to \((2,2)\), and since every such vector other than \((0,0)\) has a coordinate at least \(3\), all the points are \(\bar a_3\), a contradiction.
+	In the same way as for \(a_1\), we have \(\beta-ka_3\notin\N A\) for \(k\ge1\).
+	On the other hand, \(\beta+3a_2=2a_5+2a_6\) and \(\beta+3a_4=2a_7+2a_8\).
+	Hence \(\Gamma=\{\eps,\{1\},\{3\}\}\), and \(\Delta\setminus\Gamma\) consists of the faces meeting \(\{2,4\}\).
+	Thus \(|F|_\Gamma=1\) for all \(F\in\Delta\setminus\Gamma\), \(N_0=0\) and \(N_r=N\) for \(r\ge1\), and \cite[(2.1)]{ii} gives
+	\[
+		P_{\Lambda_0}(X)=\sum_{D=1}^3h(D)(X)\,t^{D-1},\qquad h(D)(X)=\dim H_0(\Theta(X);N)_D .
+	\]
+
+	\emph{The numbers \(h(D)\).}
+	Let \(X\in\cU\), that is, \(x_1,x_2,x_4\) are linearly independent and so are \(x_2,x_3,x_4\).
+	We have \(\Theta(X)=\sum_vx_vs_v\) with \(E=\C^3\), and \(s_v=0\) in \(N\) for \(v\ge5\).
+	The module \(N_{(1)}\) has the basis \(s_2,s_4\), and \(N_{(0)}=0\), and hence \(h(1)=2\).
+	The module \(N_{(2)}\) has the basis \(s_1s_2,s_2^2,s_2s_3,s_2s_4,s_1s_4,s_3s_4,s_4^2\), and the Koszul differential maps \(s_2\otimes\omega+s_4\otimes\omega'\) with \(\omega,\omega'\in E^*\) to the element whose coordinates in this basis are
+	\[
+		\omega(x_1),\ \omega(x_2),\ \omega(x_3),\ \omega(x_4)+\omega'(x_2),\ \omega'(x_1),\ \omega'(x_3),\ \omega'(x_4).
+	\]
+	The kernel of the Koszul differential consists of the pairs with \(\omega\) vanishing on \(x_1,x_2,x_3\), \(\omega'\) vanishing on \(x_1,x_3,x_4\), and \(\omega(x_4)+\omega'(x_2)=0\).
+	A nonzero \(\omega\) in the annihilator of \(x_2,x_3\) does not vanish on \(x_4\), and a nonzero \(\omega'\) in the annihilator of \(x_3,x_4\) does not vanish on \(x_2\).
+	If \(x_1\) and \(x_3\) are linearly dependent, then \(x_1\) is a nonzero multiple of \(x_3\), and the kernel is a line.
+	If they are not, then \(\omega\ne0\) forces \(x_1\in\C x_2+\C x_3\) and \(\omega'\ne0\) forces \(x_1\in\C x_3+\C x_4\), and these planes meet in \(\C x_3\); hence \(\omega=0\) or \(\omega'=0\), and the last condition gives \(\omega=\omega'=0\).
+	Hence \(h(2)=7-6+[x_1\parallel x_3]\), where \([x_1\parallel x_3]\) is \(1\) if \(x_1\) and \(x_3\) are linearly dependent and \(0\) otherwise.
+	For \(D=3\), the summands of \(\cC^3\) for \(F\ne\eps\) vanish, since \(\w^3E_F^\perp=0\), and hence \(b_z=\dim H^z(Y_\eps)\).
+	By \cite[Remark~3.2]{ii}, \(H^z(Y_\eps)\) is the reduced relative cohomology \(\widetilde H^{z-1}(\Delta,\Gamma;\C)\), in which \(\eps\) counts as a face of dimension \(-1\).
+	Since \(\Delta\) is a cone with the apex \(2\), the long exact sequence of the pair gives \(\widetilde H^{z-1}(\Delta,\Gamma;\C)\simeq\widetilde H^{z-2}(\Gamma;\C)\), which is \(\C\) for \(z=2\) and zero otherwise, since \(\Gamma\) consists of two points.
+	Hence \(b_2=1\), the other numbers \(b_z\) vanish, \(k_2=1\) and \(k_3=0\), and \eqref{counts} gives \(h(3)=0+1-1=0\).
+	Thus
+	\[
+		P(X)=P(A)+[x_1\parallel x_3]\,t\qquad(X\in\cU),
+	\]
+	since \(a_1\) and \(a_3\) are linearly independent.
+	At \(A\), at a matrix with random entries and at a matrix with \(x_3=3x_1\), the script \texttt{example\_partition.py} obtains \(P_{\Lambda_0}=2+t\), \(2+t\) and \(2+2t\), respectively, and the ranks \(6\), \(6\) and \(5\) of the Koszul differential \(N_{(1)}\otimes E^*\to N_{(2)}\).
+
+	\emph{The partitions \(\cB\) and \(\cQ_{\mathrm{inc}}\).}
+	For the partition \(\cQ=\{\{1,3\},\{2\},\{4\},\ldots,\{8\}\}\) and \(g\in G_\cQ\), we have \(g_1=cg_3\) with \(c\in\C^\times\), and \(g_1x_1\) and \(g_3x_3\) are linearly dependent if and only if \(x_1\) and \(x_3\) are.
+	Hence \(P\) is invariant under \(G_\cQ\), and \(\cQ\) is coarser than \(\cB\) by Theorem~\ref{blocks}~(1).
+	Since the blocks of \(\cQ\) other than \(\{1,3\}\) are singletons, \(\cB\) is \(\cQ\) or the partition into singletons.
+	Let \(f_1,f_2,f_3\) be the standard basis of \(\C^3\).
+	Let \(X\) be the matrix with \(x_1=f_1\), \(x_2=f_2\), \(x_3=2f_1\), \(x_4=f_3\) and \(x_j=f_1+f_2+f_3\) for \(j\ge5\).
+	Then \(X\) lies in \(\cU\).
+	For the element \(g\in G\) with \(g_3=1_3+E_{21}+E_{31}\) and \(g_j=1_3\) for \(j\ne3\), we have \(g_3x_3=2(f_1+f_2+f_3)\), \(gX\in\cU\) and \(P(gX)\ne P(X)\).
+	Hence \(P\) is not invariant under \(G\), and \(\cB=\cQ\) by Theorem~\ref{blocks}~(1).
+	We compare \(\cB\) with the partition \(\cQ_{\mathrm{inc}}\) of Proposition~\ref{incidence}.
+	By \cite[Remark~3.2]{ii}, \(H^z(Y_F)\simeq\widetilde H^{z-1}(\lk_\Delta F,\lk_\Gamma F;\C)\).
+	The nonzero spaces \(H^z(Y_F)\) are \(H^2(Y_\eps)\), \(H^1(Y_{\{1\}})\), \(H^1(Y_{\{3\}})\), \(H^1(Y_{\{2,4\}})\) and \(H^0(Y_F)\) for the two faces \(F\) with three elements, all of dimension one.
+	For instance, \(\lk_\Delta\{1\}\) is the segment with the vertices \(2\) and \(4\), and \(\lk_\Gamma\{1\}=\{\eps\}\), which gives \(H^1(Y_{\{1\}})\simeq\C\); and \(\lk_\Delta\{2\}\) is the path \(1,4,3\) and \(\lk_\Gamma\{2\}\) has no faces, which gives \(H^z(Y_{\{2\}})=0\).
+	For \(D=2\) and \(r\in\{-1,0\}\), the graph of Section~\ref{sec:incidence} has the vertices \(\{1\}\) and \(\{3\}\), which are joined by an edge with the common proper subset \(F'=\eps\).
+	These vertices form one component \(\cD\) with \(S_\cD=\{1,3\}\), which is not contained in a face of \(\Delta_w\).
+	For \(D=1\), no face \(F\) with \(|F|\le2\) has \(H^0(Y_F)\ne0\), and for \(D=3\), the only possible vertex is \(\eps\).
+	For \(r\ge1\), we have \(N/N_r=0\).
+	For the lattices with \(e=0\), there is no \(D\) with \(1\le D\le e\).
+	For the lattices with \(e=1\), we have \(D=1\), and the only possible vertex of the graph is \(\eps\), since \(|F|\le e-D=0\).
+	Hence \(\cQ_{\mathrm{inc}}=\cQ=\cB\).
+	For \(X\in\cU\), \(k_\cD=k_1\) is the dimension of the kernel of the differential \(d^1\) of \(\cC^2\) from \(H^1(Y_{\{1\}})\otimes\w^2E_{\{1\}}^\perp\oplus H^1(Y_{\{3\}})\otimes\w^2E_{\{3\}}^\perp\) to \(H^2(Y_\eps)\otimes\w^2E^*\), and \(k_1\) is \([x_1\parallel x_3]\) by \eqref{counts} and the value of \(h(2)\).
+
+	\emph{The integral matrices.}
+	Let \(A'\in\fA\), with \(w'\) as in the definition.
+	Since the columns of \(A'\) lie on an affine hyperplane off the origin, \(a'_1\) and \(a'_3\) are linearly dependent only if \(a'_1=a'_3\).
+	By the definition of \(\Delta_{w'}\) in \cite[Section~2.1]{hg} and \cite[Lemma~2.1]{hg}, a face \(\sigma\) of \(\Delta_{w'}\) with \(|\sigma|=3\) is the set of the indices \(j\) with \(\psi(a'_j)=w'_j\) for a linear form \(\psi\) with \(\psi(a'_j)\le w'_j\) for all \(j\).
+	For \(\sigma=\{1,2,4\}\) and a corresponding form \(\psi\), we have \(w'_3>\psi(a'_3)\), and for \(\sigma=\{2,3,4\}\) and a corresponding form \(\psi'\), we have \(w'_1>\psi'(a'_1)\).
+	If \(a'_1=a'_3\), then \(w'_3>\psi(a'_1)=w'_1>\psi'(a'_1)=\psi'(a'_3)=w'_3\), a contradiction.
+	Hence \(a'_1\) and \(a'_3\) are linearly independent, and \(P(A')=P(A)\) for all \(A'\in\fA\).
+	Thus the partition into singletons has the property \eqref{property}, but \(\cB\) does not consist of singletons, and \(\cB\) is not the finest partition with the property \eqref{property}.
+\end{example}
+
+\begin{example}\label{ex:strict}
+	Let \(A\) have the columns \(a_j=(1,\bar a_j)\), where
+	\[
+		(\bar a_1,\ldots,\bar a_8)=\bigl((0,0),(4,0),(4,4),(0,4),(1,0),(4,1),(3,4),(0,3)\bigr),
+	\]
+	and let \(\beta=(1,2,2)\).
+	The first four columns and \(\beta\) are those of Example~\ref{ex}.
+	The group \(\Z A\) is \(\Z^3\), since it contains \(a_1\), \(a_5-a_1=(0,1,0)\) and \(a_6-a_2=(0,0,1)\).
+	Let \(w^0\) be as in Example~\ref{ex}, and let \(w\in\R^8\) be a weight with \(|w_j-w^0_j|<1/20\) for all \(j\) and \(w\cdot u\ne0\) for all \(u\in\ker_\Z A\setminus\{0\}\).
+	We show that \(P\) is constant on \(\cU\) and hence \(\cB\) is the partition into singletons, but \(\{1,2,3,4\}\) is a block of \(\cQ_{\mathrm{inc}}\).
+
+	\emph{The triangulation and the exponent lattices.}
+	For the forms \(\varphi_1\) and \(\varphi_2\) of Example~\ref{ex}, the vectors \((w^0_j-\varphi_k(a_j))_j\) for \(k=1,2\) are
+	\[
+		\bigl(0,0,2,0,\tfrac{37}4,\tfrac{41}4,\tfrac{43}4,\tfrac{39}4\bigr),\qquad
+		\bigl(2,0,0,0,\tfrac{43}4,\tfrac{39}4,\tfrac{37}4,\tfrac{41}4\bigr).
+	\]
+	Since \(\bar a_j\in[0,4]^2\) for all \(j\), the argument of Example~\ref{ex} shows that \(\operatorname{in}_w(I_A)\) is a monomial ideal and that the faces of \(\Delta_w\) with three elements are \(\{1,2,4\}\) and \(\{2,3,4\}\).
+	The argument for the exponent lattices in Example~\ref{ex} shows that the summands \(P_\Lambda\) for the lattices \(\Lambda\) with \(U\ne\eps\) are constant on \(\cU\).
+	The remaining lattice \(\Lambda_0\) is that of the integral vectors \(\lambda^\circ\) with \(A\lambda^\circ=\beta\), which exist since \(\beta=2a_5+2a_6-a_1-2a_2\).
+	It has \(U=\eps\), \(e=3\) and \(\Delta=\Delta_w\).
+
+	\emph{The complex \(\Gamma\) for \(\Lambda_0\).}
+	To compare the conditions \(\beta\in\N A+\Z A_F\) for the faces \(F\subseteq\{1,2,3,4\}\), let \(g_0\) be the matrix with the rows \((1,0,0)\), \((4,0,-1)\) and \((0,1,0)\).
+	Then \(g_0\) lies in \(\GL_3(\Z)\), it fixes \(\beta\), and it maps \(a_j\) to \(a_{j+1}\) for \(j=1,2,3\) and \(j=5,6,7\), \(a_4\) to \(a_1\) and \(a_8\) to \(a_5\).
+	In fact, \(g_0\) acts on the vectors with first coordinate \(1\) by \((1,x,y)\mapsto(1,4-y,x)\).
+	Hence \(g_0\) maps \(\N A\) onto itself, and for a set \(F\subseteq\{1,2,3,4\}\), \(\beta\in\N A+\Z A_F\) if and only if \(\beta\in\N A+\Z A_{F'}\), where \(F'\) is the image of \(F\) under the permutation \(1\mapsto2\mapsto3\mapsto4\mapsto1\).
+	The only points \(\bar a_j\) with both coordinates at most \(2\) are \((0,0)\) and \((1,0)\).
+	Hence, for \(k\ge0\), the element \(\beta+ka_1\), whose second and third coordinates are \(2\), is not a sum of columns, and in particular \(\beta\notin\N A\).
+	For \(k\ge2\), the first coordinate of \(\beta-ka_1\) is negative, and for \(k=1\), it is zero, but \(\beta-a_1\ne0\).
+	Hence \(\{1\}\in\Gamma\), and by \(g_0\), all the vertices \(\{1\},\ldots,\{4\}\) lie in \(\Gamma\).
+	On the other hand, \(\beta+a_1+2a_2=2a_5+2a_6\) and \(\beta+a_2+3a_4=a_1+2a_7+2a_8\), and hence \(\{1,2\}\notin\Gamma\) and \(\{2,4\}\notin\Gamma\); by \(g_0\), no edge of \(\Delta\) lies in \(\Gamma\).
+	Thus \(\Gamma=\{\eps,\{1\},\{2\},\{3\},\{4\}\}\), and \(\Delta\setminus\Gamma\) consists of the five edges and the two faces with three elements.
+	We have \(|F|_\Gamma=2\) for all \(F\in\Delta\setminus\Gamma\), and hence \(N_0=N_1=0\) and \(N_r=N\) for \(r\ge2\).
+
+	\emph{The function \(P\).}
+	Let \(X\in\cU\), and set \(h(D)=\dim H_0(\Theta(X);N)_D\).
+	Then \(h_{-1}(D)=h_0(D)=h_1(D)=h(D)\) and \(h_r(D)=0\) for \(r\ge2\), and \cite[(2.1)]{ii} gives \(P_{\Lambda_0}(X)=h(2)+h(3)t\).
+	Since \(N_{(1)}=0\), the number \(h(2)\) is the dimension \(5\) of \(N_{(2)}\), which has the basis consisting of the products \(s_is_j\) for the five edges \(\{i,j\}\).
+	For \(D=3\), as in Example~\ref{ex}, \(b_z=\dim H^z(Y_\eps)=\dim\widetilde H^{z-1}(\Delta,\Gamma;\C)\), and since \(\Delta\) is a cone with the apex \(2\), this dimension equals \(\dim\widetilde H^{z-2}(\Gamma;\C)\), which is \(3\) for \(z=2\) and zero otherwise, since \(\Gamma\) consists of four points.
+	Hence \(k_2=3\) and \(k_3=0\), and \eqref{counts} gives \(h(3)=0+3-3=0\).
+	Thus \(P_{\Lambda_0}(X)=5\), and \(P\) is constant on \(\cU\).
+	By Theorem~\ref{blocks}~(1), every partition is coarser than \(\cB\), and \(\cB\) is the partition into singletons.
+
+	\emph{The partition \(\cQ_{\mathrm{inc}}\).}
+	For \(r\le1\), we have \(\Sigma_r=\Delta\), and for \(r\ge2\), \(\Sigma_r=\Gamma\), and then all the spaces \(H^z(Y_F)\) vanish.
+	We consider the case \(D=2\) and \(r\in\{-1,0,1\}\).
+	By \cite[Remark~3.2]{ii} and the long exact sequence of the pair, we have \(H^1(Y_\eps)\simeq\widetilde H^0(\Delta,\Gamma;\C)=0\) and \(H^2(Y_\eps)\simeq\C^3\).
+	For \(v\in\{1,2,3,4\}\), the link \(\lk_\Delta\{v\}\) is a segment or a path with three vertices, and \(\lk_\Gamma\{v\}=\{\eps\}\).
+	Hence \(H^1(Y_{\{v\}})\simeq\widetilde H^0(\lk_\Delta\{v\},\{\eps\};\C)\), which is the unreduced cohomology \(H^0(\lk_\Delta\{v\};\C)\simeq\C\).
+	Thus the vertices of the graph of Section~\ref{sec:incidence} are \(\{1\},\ldots,\{4\}\), and every two of them are joined by an edge with the common proper subset \(F'=\eps\).
+	They form one component \(\cD\) with \(S_\cD=\{1,2,3,4\}\), which is not contained in a face of \(\Delta_w\).
+	Hence \(\{1,2,3,4\}\) is contained in a block of \(\cQ_{\mathrm{inc}}\).
+	For \(D=1\), a vertex \(F\) satisfies \(|F|\le2\) and \(H^0(Y_F)\simeq\widetilde H^{-1}(\lk_\Delta F,\lk_\Gamma F;\C)\ne0\), which requires \(\lk_\Delta F=\{\eps\}\) and hence \(|F|=3\); hence there are no vertices.
+	For \(D=3\), the only possible vertex is \(\eps\).
+	For the lattices with \(e=0\), there is no \(D\) with \(1\le D\le e\).
+	For the lattices with \(e=1\), we have \(D=1\), and the only possible vertex of the graph is \(\eps\), since \(|F|\le e-D=0\).
+	Hence
+	\[
+		\cQ_{\mathrm{inc}}=\{\{1,2,3,4\},\{5\},\{6\},\{7\},\{8\}\}\ne\cB .
+	\]
+\end{example}
+
+\section*{Acknowledgments}
+The author was supported by JST SPRING, Grant Number \mbox{JPMJSP2119}.
+The author used OpenAI Codex (GPT-6.3 Astra) and Anthropic Claude Code (Claude Opus 5.5) as discussion partners for mathematical arguments and as assistants in revising proofs and their presentation and in proofreading the manuscript.
+The author takes responsibility for the mathematics, computations and references.
+
+\begin{thebibliography}{99}
+	\raggedright
+	\bibitem{bl} Baker, M., and O. Lorscheid. ``Foundations of matroids, Part~1: Matroids without large uniform minors.'' \textit{Mem. Amer. Math. Soc.} 305, no.~1536 (2025). doi:10.1090/memo/1536. arXiv:2008.00014v1. We cite the numbering of the arXiv version.
+	\bibitem{bu} Buchberger, B. ``Bruno Buchberger's PhD thesis 1965: An algorithm for finding the basis elements of the residue class ring of a zero dimensional polynomial ideal.'' Translated by M. Abramson. \textit{J. Symbolic Comput.} 41, no.~3--4 (2006): 475--511.
+	\bibitem{clo} Cox, D. A., J. Little, and D. O'Shea. \textit{Ideals, Varieties, and Algorithms.} 4th ed. Undergraduate Texts in Mathematics. Cham: Springer, 2015. doi:10.1007/978-3-319-16721-3.
+	\bibitem{hg} Nakano, R. ``Logarithmic series solutions and rank jumps of homogeneous \(A\)-hypergeometric systems.'' Preprint, 2026, version of tag v1. \url{https://github.com/NAKANORyunosuke/GKZSeries-papers/tree/v1/logarithmic-series-rank-jumps}.
+	\bibitem{ii} Nakano, R. ``Variation of the columns in the Koszul complexes for logarithmic series solutions of homogeneous \(A\)-hypergeometric systems.'' Preprint, 2026, version of tag v1. \url{https://github.com/NAKANORyunosuke/GKZSeries-papers/tree/v1/koszul-column-variation}.
+	\bibitem{nn} Nikolayevsky, Y., and Yu.~G. Nikonorov. ``On invariant Riemannian metrics on Ledger--Obata spaces.'' \textit{Manuscripta Math.} 158, no.~3--4 (2019): 353--370. doi:10.1007/s00229-018-1029-9. arXiv:1707.07115v1. We cite the numbering of the arXiv version.
+\end{thebibliography}
+\end{document}

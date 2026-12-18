@@ -1,0 +1,1443 @@
+% !TeX program = pdflatex
+\documentclass[a4paper,11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1em}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{fact}[theorem]{Fact}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varnothing}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\w}{\textstyle\bigwedge}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\aug}{\operatorname{aug}}
+\newcommand{\pr}{\operatorname{pr}}
+\hypersetup{pdftitle={Variation of the columns in the Koszul complexes for logarithmic series solutions of homogeneous A-hypergeometric systems},pdfauthor={Ryunosuke Nakano}}
+\title{Variation of the columns in the Koszul complexes for logarithmic series solutions of homogeneous \(A\)-hypergeometric systems}
+\author{Ryunosuke Nakano\\
+	\small Department of Mathematics, Graduate School of Science, Hokkaido University\\
+	\small Sapporo 060-0810, Japan\\
+	\small \href{mailto:nakano.ryunosuke.i3@elms.hokudai.ac.jp}{nakano.ryunosuke.i3@elms.hokudai.ac.jp}}
+\date{December 17, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+	We study the Koszul homology which is shown in earlier work to give, as a polynomial, the distribution of the full logarithmic degrees of the formal series solutions of a homogeneous \(A\)-hypergeometric system in the direction of a weight for which the toric ideal has a monomial initial ideal.
+	We fix the combinatorial data, including the Stanley--Reisner modules of relative simplicial complexes and their filtrations by the submodules generated up to each degree, replace the columns of \(A\) in the linear forms of the Koszul complexes by those of a complex matrix \(X\), and study the resulting polynomial as a function of \(X\) on a Zariski open set of matrices, without regarding it as an invariant of a hypergeometric system for \(X\ne A\).
+	Over a commutative algebra over the complex numbers, assuming that the columns indexed by each face form a basis of a direct summand, we construct, for each quotient of the filtration and each degree, a complex of finitely generated projective modules from the relative cohomology of pairs of links of faces, and we show that it is chain homotopy equivalent to the component of that degree of the Koszul complex of the quotient.
+	When the algebra is an integral domain, we obtain the ideals of minors of each Koszul differential locally from the minors of a matrix whose entries are polynomials of degree at most one in products of nonzero entries of the columns in a suitable local basis and of inverses of such entries.
+	These results enable us to determine how specialization of the columns changes the dimensions of the Koszul homology, the polynomial and the ranks of the differentials of the spectral sequence of the filtration, and to determine the torsion of the Koszul homology over the complex formal power series ring in one variable.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Let \(A=(a_1,\ldots,a_n)\) be an integral \(d\times n\) matrix of rank \(d\) whose columns lie on an affine hyperplane off the origin, and let \(\beta\in\C^d\).
+Let \(w\in\R^n\) be a weight for which the initial ideal of the toric ideal of \(A\) is a monomial ideal.
+Let \(C_q\) be the dimension of the space of the formal series solutions of the \(A\)-hypergeometric system with parameter \(\beta\) in the direction of \(w\) that have full logarithmic degree at most \(q\).
+Here the series are those of \cite[Section~1]{hg}, and the full logarithmic degree of a series is the maximum of the degrees of its coefficients, which are polynomials in the logarithms of the variables.
+We set \(C_{-1}=0\).
+We set \(P(t)=\sum_{q\ge0}(C_q-C_{q-1})t^q\), which is the distribution of the full logarithmic degrees of these series.
+The polynomial \(P(t)\) is expressed by Koszul homology in \cite[Theorem~1.1]{hg}.
+For each exponent lattice \(\Lambda\) supporting a nonzero solution, the expression uses the Stanley--Reisner module \(N_\Lambda=\C[\Delta_\Lambda,\Gamma_\Lambda]\) of a relative simplicial complex.
+It also uses the filtration of \(N_\Lambda\) by the submodules \(N_r\) generated in degrees at most \(r\).
+Moreover, the expression uses linear forms \(\Theta\) whose coefficients are the images of the columns of \(A\) modulo the span of the columns indexed by the nonintegral coordinates of the elements of \(\Lambda\).
+The number of these forms is denoted by \(e\).
+We recall these data in Section~\ref{sec:prelim}.
+This expression gives \(P(t)\) for the matrix \(A\).
+However, it does not show how the Koszul homology changes when the coefficients of the forms \(\Theta\) change.
+
+In this paper, we keep the combinatorial data \(\Delta_\Lambda\), \(\Gamma_\Lambda\) and the filtrations fixed, and we let the columns vary.
+Let \(X\in\C^{d\times n}\) be a complex matrix with columns \(x_1,\ldots,x_n\) such that, for each face of the regular triangulation \(\Delta_w\) of \(A\) determined by \(w\), the columns indexed by this face are linearly independent.
+We replace the columns of \(A\) by those of \(X\) in the forms \(\Theta\), and the resulting forms are denoted by \(\Theta(X)\).
+We denote the polynomial given by the formula of \cite[Theorem~1.1]{hg} with these forms by \(P(X)\).
+Thus \(P(A)=P(t)\), but for \(X\ne A\) we do not regard \(P(X)\) as an invariant of a hypergeometric system.
+Our results concern the function \(X\mapsto P(X)\) and the Koszul homology on the open subset of \(\C^{d\times n}\) where this function is defined.
+We also treat the more general setting of Koszul complexes of Stanley--Reisner modules of relative simplicial complexes, in which the linear forms have coefficients in a commutative \(\C\)-algebra.
+Our aim is to determine at which matrices \(X\) the polynomial \(P(X)\) differs from its generic value and at which matrices \(X\) the dimensions of the Koszul homology differ from their generic values.
+
+To describe how the Koszul differentials depend on the coefficients of the forms, we replace the Koszul complex in each degree by a chain homotopy equivalent complex.
+In this complex, the coefficients enter only through exterior powers of annihilators and the inclusions between them.
+Our first result is a model of these Koszul complexes.
+Let \(\Upsilon\subseteq\Sigma\) be simplicial complexes on a finite set \(V\), let \(R\) be a commutative \(\C\)-algebra, and let \(E\) be a finitely generated projective \(R\)-module of constant rank \(e\).
+Let the coefficients of the linear forms \(\Theta\) be given by elements \(a'_v\) of \(E\) for \(v\in V\).
+We assume that, for every \(F\in\Sigma\), the standard basis of \(R^F\) is sent to the elements \(a'_v\) with \(v\in F\) by a split injection \(R^F\to E\), as in \eqref{split}.
+In Theorem~\ref{link}, we construct for each \(D\ge0\) a complex \(\cC^D\) with the terms
+\[
+	\cC^D_z=\bigoplus_{F\in\Sigma}H^z(Y_F)\otimes_\C\w^DE_F^\perp,
+\]
+where \(Y_F\) is an explicit complex of vector spaces and \(E_F^\perp\subseteq E^*\) is the annihilator of the elements \(a'_v\) with \(v\in F\).
+The complex \(Y_F\) computes the relative cohomology of the links of \(F\) in \(\Sigma\) and \(\Upsilon\).
+We show that \(\cC^D\) is chain homotopy equivalent to the Koszul complex in degree \(D\) of the tensor product of \(R\) with the Stanley--Reisner module of the pair \(\Upsilon\subseteq\Sigma\).
+We also show that the blocks of the differentials \(d^z:\cC^D_z\to\cC^D_{z+1}\) of \(\cC^D\) are the components of one map of vector spaces, independent of \(R\), \(D\) and \(a'_v\), tensored with inclusions of exterior powers.
+Corollary~\ref{counts} gives the dimensions of the Koszul homology over a field in terms of the ranks of these differentials.
+In Example~\ref{filtration} for \(N_1\), the model of Theorem~\ref{link} replaces a Koszul differential given by a \(34\times52\) matrix by the differential \(d^2\) of \(\cC^3\) given by a \(4\times4\) matrix.
+In general, \(\cC^D\) need not be smaller than the Koszul complex (Remark~\ref{sizes}).
+The construction is an application of the homological perturbation lemma in the form of Crainic \cite{cr}.
+
+Our second result concerns the ideals of minors of the differentials of \(\cC^D\) and of the Koszul complex, which determine the points where the ranks of these differentials drop.
+After a base change \(R\to R'\), we choose a basis of \(E\otimes_RR'\) in which every coordinate of \(a'_v\) is zero or a unit for every vertex \(v\) of \(\Sigma\), as in \eqref{units}.
+Then we define a bipartite graph to describe how the columns enter these ideals.
+Its edges carry the matrix entries of the elements \(a'_v\).
+We choose a spanning forest of this graph, number the edges outside the forest, and attach to the \(j\)th of these edges a product \(\lambda_j\) of the entries and their inverses along its fundamental cycle relative to the forest.
+In Lemma~\ref{functor}, we show that, for a fixed pattern of nonzero entries, the columns enter the kernels of the differentials of \(\cC^D\) only through the products \(\lambda_j\).
+Proposition~\ref{order} expresses the dimension of each kernel at a point by the rank of one matrix \(\mathsf Q\) whose entries are polynomials of degree at most one in the products \(\lambda_j\).
+This proposition also expresses this dimension by a minimum involving the orders of vanishing of the polynomials \(\Pi_{S_2S_1}\) of Section~\ref{sec:graph} at the point \((\lambda_j)_j\).
+In Theorem~\ref{scheme}, we deduce that, over an integral domain, derivatives of these polynomials evaluated at \((\lambda_j)_j\) locally generate the ideals of minors of each Koszul differential \(K_{p+1}\to K_p\) in degree \(D\) with \(0\le p<D\le e\).
+Here \(K_p\) denotes the term of homological degree \(p\) of the Koszul complex.
+The equality \eqref{ideals} in this theorem specifies which derivatives generate each ideal.
+If \(p\ge D\) or \(D>e\), then the ideal of \(i\)-minors is the unit ideal for \(i\) at most the generic rank of the differential and the zero ideal for larger \(i\) (Remark~\ref{scheme:range}).
+The polynomials \(\Pi_{S_2S_1}\) depend on auxiliary choices, among them the choices of the basis of \(E\otimes_RR'\), of a spanning forest of the graph and of a basis of the space \(\cW\) of Section~\ref{sec:graph}.
+The auxiliary choices change neither the resulting ideals nor the dimensions of the kernels (Remark~\ref{scheme:content}).
+The ideals of minors of the individual differentials determine the cohomology jump ideals of Budur and Wang \cite[Definition--Proposition~2.2]{bw}, which are formed from two adjacent differentials.
+The cohomology jump ideals are defined over a Noetherian ring in \cite[Section~2]{bw}, and we use this comparison only when \(R\) is Noetherian.
+
+Our third result concerns specialization.
+In Theorem~\ref{jump} and Remark~\ref{jump:consequences}, we show that \(P(X)\) differs from its generic value exactly when \(\dim H_0(\Theta(X);N_\Lambda/N_r)_D\) exceeds its generic value for some \(\Lambda\) and some \(-1\le r<D\le e\), and we express these differences by the ideals of Theorem~\ref{scheme}.
+Here \(H_0\) is the Koszul homology in homological degree \(0\), and the subscript \(D\) denotes the component of degree \(D\).
+In Theorem~\ref{bars}, we determine the changes of the ranks of the differentials on all the pages \(\mathrm E^k\) (\(k\ge1\)) of the spectral sequence of the filtration by the submodules \(N_r\).
+Proposition~\ref{pages} shows that \(e\ge p+k+2\) if the \(k\)th page has a nonzero differential from homological degree \(p+1\) to \(p\).
+For \(R=\C[[u]]\) and \(0\le p<D\le e\), Corollary~\ref{jets} gives, under \eqref{split}, the torsion of the \(p\)th Koszul homology in degree \(D\) in terms of the orders of the ideals of Theorem~\ref{scheme}.
+
+The ingredients of the proofs are standard.
+Four of them are the homological perturbation lemma, the cancellation of unit entries in complexes over local rings, the invariance of Fitting ideals and the Smith normal form.
+The other two are the normalization of the entries carried by the edges of a graph along a spanning forest and the decomposition of a filtered complex of vector spaces into filtered subcomplexes of dimension one or two.
+We do not claim priority for these ingredients.
+What we add is the following.
+The first is the explicit model of Theorem~\ref{link}.
+The second is the description in Lemma~\ref{functor} of the kernels of the differentials of \(\cC^D\) tensored with an arbitrary module, and the third is the resulting description of the ideals of minors in Theorem~\ref{scheme}.
+
+Related constructions exist in the literature.
+Suppose that the hypotheses of Remark~\ref{ishida} hold; in particular, \(\Upsilon\) has no faces, and \(\Sigma\) is the face poset of a simplicial fan whose rays are spanned by the elements \(a'_v\).
+Then the subcomplex of the Koszul complex in Lemma~\ref{support} has the terms of Ishida's complexes as defined by Oda \cite[Section~2]{od}, tensored with \(\C\).
+It is stated by Weber \cite[Remark~5.7]{we} that, for simplicial toric varieties, a Koszul complex contains Ishida's complex and is quasi-isomorphic to it.
+Lemma~\ref{support} proves a statement of this kind for a pair \(\Upsilon\subseteq\Sigma\), over a commutative \(\C\)-algebra, and for elements \(a'_v\) which satisfy \eqref{split} but need not span the rays of a fan (Remark~\ref{ishida}).
+The Betti numbers of Stanley--Reisner rings are described by Eagon and Reiner \cite[Proposition~1]{er} in terms of the cohomology of links in the Alexander dual complex.
+Let \(\C[\Sigma,\Upsilon]\) be the Stanley--Reisner module of the pair \(\Upsilon\subseteq\Sigma\) over the polynomial ring in the variables \(s_v\), defined in Section~\ref{sec:data}.
+This module is a squarefree module in the sense of Yanagawa \cite[Definition~2.1]{ya2}.
+In the category of squarefree modules, every bounded complex has a unique minimal injective resolution, whose terms are direct sums of the polynomial rings \(\C[s_v:v\in F]\) with \(F\subseteq V\) \cite[Section~2]{ya2}.
+For \(F\in\Sigma\), we take the degree-\(D\) part of the Koszul complex of \(R\otimes_\C\C[s_v:v\in F]\) on the forms \(\Theta\).
+Under \eqref{split}, this complex has the homology \(\w^DE_F^\perp\) in homological degree \(D\) and no other homology.
+We have not determined whether \(\cC^D\), with the differentials \(d^z\) of Theorem~\ref{link}, can be obtained from the Koszul complexes of the terms of a minimal injective resolution of \(\C[\Sigma,\Upsilon]\) in this category.
+The Ext modules of the modules \(\C[\Sigma,\Upsilon]\) are related by Yanagawa \cite[Proposition~4.4]{ya} to the dualizing complex of the difference of the geometric realizations.
+It is also shown in \cite[Proposition~4.10]{ya} that, if \(\Upsilon\) has a face, the Cohen--Macaulay property of these modules depends only on the pair of the realizations.
+These results of Eagon--Reiner and Yanagawa concern Tor, duality and injective resolutions over the ambient polynomial or semigroup ring, but Theorem~\ref{link} concerns Koszul complexes on \(e\) linear forms whose coefficients vary.
+We have not found Theorem~\ref{link} in the works cited in this paragraph.
+The homological perturbation lemma is applied by Amelotte and Briggs \cite[Theorem~A]{ab} to obtain the minimal free resolution of a Stanley--Reisner ring from the cohomology of the moment-angle complex and operations on this cohomology.
+In the same paper, this cohomology is described by the cohomology of full subcomplexes.
+The operations of \cite[Theorem~4.4]{ab} are sums of composites of the same form as the composites in \eqref{transfer}.
+Our complexes \(Y_F\) compute the relative cohomology of pairs of links instead, and the coefficients of our linear forms vary.
+Persistent homology studies the relation between filtered complexes and the pages of their spectral sequences \cite[Theorem~4.4]{rhrs}, \cite[Theorem~1]{bp}, and we use this relation in Section~\ref{sec:special}.
+
+In Section~\ref{sec:example}, we compute an example with \(d=3\), including the ideals of Theorem~\ref{scheme}, the orders of these ideals along curves, and a point where the minimum in Proposition~\ref{order} is positive.
+In this example, the filtration has only one nonzero quotient \(N_r/N_{r-1}\), and the differential of \(\cC^D\) that changes rank uses only the chains of length one in \eqref{transfer}.
+Example~\ref{filtration} has \(e=4\), and we choose its data independently of a hypergeometric system.
+In this example, the filtration has two nonzero quotients, and the rank of a differential on \(\mathrm E^1\) changes on the hypersurface \(\det(x_1\ x_2\ x_3\ x_4)=0\) in the open set \(\cU'\subseteq\C^{4\times6}\) of matrices \(X=(x_1,\ldots,x_6)\) defined in Example~\ref{filtration}.
+Where \(x_1,x_2,x_3\) are linearly dependent, the blocks for chains of length two are needed for the rank of a differential of \(\cC^1\).
+Remark~\ref{sizes} compares the sizes of the matrices from which the ideals of Theorem~\ref{scheme} are obtained.
+We refer to \cite[Example~5.5]{hg} for an example of a non-Cohen--Macaulay module \(N_\Lambda\) computed through \cite[Theorem~1.1]{hg}.
+
+We do not treat the questions of which partitions of the columns into blocks leave the function \(X\mapsto P(X)\) invariant, and of integral realizations of fixed combinatorial data.
+
+\section{Preliminaries}\label{sec:prelim}
+In this section, we recall the data of \cite[Section~1]{hg}, define the function \(X\mapsto P(X)\), and prepare the results on ideals of minors and chain homotopy equivalences used in Sections~\ref{sec:link} and~\ref{sec:graph}.
+
+\subsection{The combinatorial data}\label{sec:data}
+We use the notation of \cite[Section~1]{hg}.
+Here \([n]=\{1,\ldots,n\}\), \(\Delta_w\) is the regular triangulation of \(A\) determined by \(w\), and \(\operatorname{in}_w\) takes the terms of maximal weight.
+An exponent lattice is a set \(\Lambda=\lambda^\circ+\ker_\Z A\) with \(\lambda^\circ\in\C^n\) and \(A\lambda^\circ=\beta\).
+For an exponent lattice \(\Lambda\) supporting a nonzero solution, \(U\subseteq[n]\) is the set of the indices \(j\) with \(\lambda^\circ_j\notin\Z\), \(V=[n]\setminus U\), and \(e=d-|U|\).
+The simplicial complexes on \(V\) of \cite[Section~1]{hg} are \(\Delta=\Delta_\Lambda=\{F\subseteq V:F\cup U\in\Delta_w\}\) and the subcomplex \(\Gamma=\Gamma_\Lambda\) of the faces \(F\) with \(\beta-A_U\lambda^\circ_U\notin\N A+\Z A_{F\cup U}\).
+Here \(A_\sigma\) is the submatrix of the columns indexed by \(\sigma\), and \(\N A\) and \(\Z A_\sigma\) are the semigroup generated by the columns of \(A\) and the group generated by the columns of \(A_\sigma\), respectively.
+These data do not depend on the choice of \(\lambda^\circ\) in \(\Lambda\), since \(\lambda^\circ\) changes by elements of \(\ker_\Z A\).
+By \cite[Proposition~2.5]{hg}, if an exponent lattice supports a nonzero solution, then its two monomial ideals of \cite[Section~2.2]{hg} are different.
+By \cite[Lemma~2.2]{hg}, there are finitely many exponent lattices for which these two ideals are different, and hence there are finitely many exponent lattices supporting a nonzero solution.
+Let \(\C[s_V]\) be the polynomial ring in the variables \(s_v\) (\(v\in V\)) with \(\deg s_v=1\).
+For a simplicial complex \(\Sigma\) on \(V\) and a subcomplex \(\Upsilon\), we set \(\C[\Sigma,\Upsilon]=I_\Upsilon/I_\Sigma\), where \(I_\Sigma\subseteq\C[s_V]\) is the ideal spanned by the monomials whose support does not belong to \(\Sigma\).
+The module \(\C[\Sigma,\Upsilon]\) has the basis of the monomials \(s^\alpha\) with \(\operatorname{supp}\alpha\in\Sigma\setminus\Upsilon\).
+For a set \(F\), we set \(\lk_\Sigma F=\{G\in\Sigma:G\cap F=\eps,\ G\cup F\in\Sigma\}\).
+We set \(N=N_\Lambda=\C[\Delta,\Gamma]\), and \(N_r\subseteq N\) is the submodule generated by the elements of degree at most \(r\), with \(N_r=0\) for \(r<0\).
+For a graded \(\C[s_V]\)-module \(M\) and linear forms \(\Theta=(\Theta_1,\ldots,\Theta_e)\), \(H_p(\Theta;M)\) is the Koszul homology, and the subscript \(D\) denotes the component of degree \(D\).
+For the module itself, we denote the component of degree \(D\) by \(M_{(D)}\), to distinguish this notation from the notation \(N_r\) for the submodules of \(N\).
+
+For \(G\in\Delta\setminus\Gamma\), we set
+\[
+	|G|_\Gamma=\min\{|F|:F\subseteq G,\ F\in\Delta\setminus\Gamma\}.
+\]
+By \cite[Lemma~3.1~(3)]{hg}, the module \(N_r\) has the basis of the monomials of \(N\) whose support \(G\) satisfies \(|G|_\Gamma\le r\), and \(|G|\le e\) for every \(G\in\Delta\setminus\Gamma\).
+For \(-1\le r\le e\), we set
+\[
+	\Sigma_r=\Gamma\cup\{G\in\Delta\setminus\Gamma:|G|_\Gamma>r\}.
+\]
+
+\begin{lemma}\label{intervals}
+	For \(-1\le r\le r'\le e\), the sets \(\Sigma_{r'}\subseteq\Sigma_r\) are subcomplexes of \(\Delta\), and \(N_{r'}/N_r=\C[\Sigma_r,\Sigma_{r'}]\).
+	Moreover, \(\Sigma_{-1}=\Delta\) and \(\Sigma_e=\Gamma\).
+\end{lemma}
+
+\begin{proof}
+	If \(G\in\Sigma_r\) and \(G'\subseteq G\), then either \(G'\in\Gamma\), or \(G'\in\Delta\setminus\Gamma\) and \(|G'|_\Gamma\ge|G|_\Gamma\), since \(\Gamma\) is a subcomplex and every element of \(\Delta\setminus\Gamma\) contained in \(G'\) is contained in \(G\).
+	Hence \(\Sigma_r\) is a subcomplex, and \(\Sigma_{r'}\subseteq\Sigma_r\) for \(r\le r'\).
+	The monomial bases of \(N_r\) and \(N_{r'}\) give \(N_{r'}/N_r=\C[\Sigma_r,\Sigma_{r'}]\), since \(\Sigma_r\setminus\Sigma_{r'}\) is the set of the elements \(G\) of \(\Delta\setminus\Gamma\) with \(r<|G|_\Gamma\le r'\).
+	We have \(\Sigma_{-1}=\Delta\) since \(|G|_\Gamma\ge0\), and \(\Sigma_e=\Gamma\) since \(|G|_\Gamma\le|G|\le e\) by \cite[Lemma~3.1~(3)]{hg}.
+\end{proof}
+
+\subsection{Variation of the columns}\label{sec:matrices}
+We fix \(A\), \(\beta\) and \(w\), and for every exponent lattice \(\Lambda\) supporting a nonzero solution, we fix \(U\), \(\Delta\), \(\Gamma\) and the filtration of \(N\).
+Let \(\cU\subseteq\C^{d\times n}\) be the set of the matrices \(X=(x_1,\ldots,x_n)\) such that the columns \(x_j\) with \(j\in\sigma\) are linearly independent for every face \(\sigma\) of \(\Delta_w\).
+The set \(\cU\) is Zariski open, and \(A\in\cU\) by \cite[Lemma~2.1]{hg}.
+For \(X\in\C^{d\times n}\), let \(X_U\) be the submatrix of the columns indexed by \(U\), and let \(\C X_U\) be the span of these columns.
+Since \(U\) is a face of \(\Delta_w\) by \cite[Section~3.1]{hg}, the columns of \(X_U\) are linearly independent for \(X\in\cU\).
+For \(X\in\cU\), we denote the linear forms \(\sum_{v\in V}a'_v(X)s_v\) by \(\Theta(X)\), where \(a'_v(X)\) is the coordinate vector of the image of \(x_v\) in \(\C^d/\C X_U\) with respect to a basis.
+Choosing another basis replaces \(\Theta(X)\) by its image under an element of \(\operatorname{GL}_e(\C)\), and this replacement does not change the Koszul homology.
+For \(-1\le r\le r'\le e\) and \(D\ge0\), we set
+\[
+	c_p(r,r';D)(X)=\dim_\C H_p(\Theta(X);N_{r'}/N_r)_D,\qquad
+	h_r(D)(X)=c_0(r,e;D)(X),
+\]
+and we define the integers \(C_q(X)\) and the polynomial \(P(X)\) by the right-hand sides of \cite[(1.1)]{hg}:
+\begin{equation}\label{cum}
+	C_q(X)=\sum_\Lambda\sum_{D=0}^eh_{D-q-1}(D)(X),\qquad
+	P(X)=\sum_\Lambda\sum_{0\le r\le D\le e}\bigl(h_{r-1}(D)(X)-h_r(D)(X)\bigr)t^{D-r},
+\end{equation}
+with \(h_r(D)=h_{-1}(D)\) for \(r<-1\).
+For \(X=A\), the forms \(\Theta(A)\) are the forms \(\Theta\) of \cite[Section~1]{hg}, and it is shown in \cite[Theorem~1.1]{hg} that \(P(A)\) is the distribution of the full logarithmic degrees.
+We do not require \(X\) to be integral, or the fixed data to be the data of \cite[Section~1]{hg} for the matrix \(X\).
+Since \(F\cup U\in\Delta_w\) for \(F\in\Delta\), the vectors \(a'_v(X)\) with \(v\in F\) are linearly independent for every \(F\in\Delta\).
+
+\subsection{Ideals of minors}\label{sec:minors}
+In the proof of Theorem~\ref{scheme}, we use Lemma~\ref{fitting} to obtain ideals of minors from the kernels described in Lemma~\ref{functor}, and Lemma~\ref{minors} to pass from \(\cC^D\) to the Koszul complex.
+For a homomorphism \(f\) of finitely generated free modules over a commutative ring, given by a matrix, we denote the ideal generated by the \(i\)-minors of the matrix by \(\cI_i(f)\).
+Here, \(\cI_i(f)\) is the unit ideal for \(i\le0\), and it is the zero ideal if \(i\) exceeds the number of rows or of columns.
+The ideal \(\cI_i(f)\) does not depend on the choice of bases, and its formation commutes with base change.
+For a homomorphism \(f:L_1\to L_2\) of finitely generated projective modules over a commutative ring \(R\), we define the ideal \(\cI_i(f)\) for \(i\ge1\) as the image of the map \(\w^iL_1\otimes\w^iL_2^*\to R\), \(\omega\otimes\xi\mapsto\xi(\w^if(\omega))\), and we set \(\cI_i(f)=R\) for \(i\le0\).
+For free modules, this definition agrees with the definition by minors.
+For a block diagonal matrix \(f=f'\oplus f''\), the Laplace expansion gives \(\cI_i(f)=\sum_{k}\cI_k(f')\cI_{i-k}(f'')\).
+
+\begin{lemma}\label{fitting}
+	Let \(\cO\) be a local ring, and let \(f:\cO^{n_1}\to\cO^{n_2}\) and \(f':\cO^{n'_1}\to\cO^{n'_2}\) be homomorphisms.
+	Suppose that there is an isomorphism \(\ker(f\otimes_\cO W)\simeq\ker(f'\otimes_\cO W)\) natural in the \(\cO\)-module \(W\).
+	Then \(\cI_{n_1-k}(f)=\cI_{n'_1-k}(f')\) for every \(k\in\Z\).
+\end{lemma}
+
+\begin{proof}
+	Let \(f^{\mathsf t}:\cO^{n_2}\to\cO^{n_1}\) be the transpose.
+	An element of \(\ker(f\otimes_\cO W)\subseteq W^{n_1}\) is the same as a homomorphism \(\cO^{n_1}\to W\) vanishing on the image of \(f^{\mathsf t}\), and hence \(\ker(f\otimes_\cO W)\simeq\Hom_\cO(\coker f^{\mathsf t},W)\) naturally in \(W\).
+	By the Yoneda lemma, the assumption gives \(\coker f^{\mathsf t}\simeq\coker f'^{\mathsf t}\), and we fix a module \(M\) isomorphic to these cokernels.
+	Since \(\cI_i(f)=\cI_i(f^{\mathsf t})\), it is sufficient to show that \(\cI_{n_1-k}(f^{\mathsf t})\) depends only on \(M\) and \(k\).
+	Let \(\mm\) be the maximal ideal and \(\kappa\) the residue field of \(\cO\).
+	By row and column operations at entries which are units, we find invertible matrices \(g_1,g_2\) with \(g_1f^{\mathsf t}g_2=1_a\oplus f_0\), where \(1_a\) is the identity matrix of size \(a\) and the entries of \(f_0:\cO^{n_2-a}\to\cO^{n_1-a}\) lie in \(\mm\).
+	Then \(\cI_i(f^{\mathsf t})=\sum_{k'\le a}\cI_{i-k'}(f_0)=\cI_{i-a}(f_0)\), and \(M\simeq\coker f_0\).
+	Hence \(n_1-a=\dim_\kappa M\otimes_\cO\kappa\), which we denote by \(n_M\), and \(\cI_{n_1-k}(f^{\mathsf t})=\cI_{n_M-k}(f_0)\).
+	Let \(g\) and \(g'\) be homomorphisms from finitely generated free \(\cO\)-modules to \(\cO^{n_M}\), and let \(\varpi:\cO^{n_M}\to M\) and \(\varpi':\cO^{n_M}\to M\) be surjections whose kernels are the images of \(g\) and \(g'\), respectively.
+	Since \(\cO^{n_M}\) is free and \(\varpi\) is surjective, there is \(\phi:\cO^{n_M}\to\cO^{n_M}\) with \(\varpi\phi=\varpi'\).
+	The map \(\phi\otimes\kappa\) is an isomorphism, since \(\varpi\otimes\kappa\) and \(\varpi'\otimes\kappa\) are isomorphisms.
+	Hence \(\phi\) is invertible, and \(\operatorname{im}g'=\operatorname{im}(\phi^{-1}g)\).
+	If \(h\) and \(h'\) are homomorphisms of finitely generated free modules with the same target and the image of \(h'\) is contained in the image of \(h\), then \(h'=hc\) for a matrix \(c\), and \(\cI_i(h')\subseteq\cI_i(h)\) by the Cauchy--Binet formula.
+	Hence \(\cI_i(g')=\cI_i(\phi^{-1}g)=\cI_i(g)\) for all \(i\), which shows that \(\cI_{n_M-k}(f_0)\) depends only on \(M\) and \(k\).
+\end{proof}
+
+Lemma~\ref{fitting} is the invariance of the Fitting ideals of \(\coker f^{\mathsf t}\), where \(f^{\mathsf t}\) is the transpose of \(f\).
+
+\begin{lemma}\label{minors}
+	Let \((\cO,\mm,\kappa)\) be a local ring, and let \(\cK\) and \(\cK'\) be chain homotopy equivalent bounded cochain complexes of finitely generated free \(\cO\)-modules.
+	For an integer \(z\), let \(f:\cK^z\to\cK^{z+1}\) and \(f':\cK'^z\to\cK'^{z+1}\) be the differentials, and set \(a=\rk_\kappa(f\otimes\kappa)\) and \(a'=\rk_\kappa(f'\otimes\kappa)\).
+	Then \(\cI_i(f)=\cI_{i-a+a'}(f')\) for all \(i\in\Z\).
+	If \(\cO\) is an integral domain, then \(a-a'\) is the difference of the generic ranks of \(f\) and \(f'\).
+\end{lemma}
+
+\begin{proof}
+	If a differential of \(\cK\) has an entry which is a unit, then a change of bases splits off a direct summand \(\cO\xrightarrow{1}\cO\) of \(\cK\).
+	Repeating this, we obtain \(\cK=\cK_0\oplus\cK_1\), where all the differentials of \(\cK_0\) have entries in \(\mm\) and \(\cK_1\) is a direct sum of complexes \(\cO\xrightarrow{1}\cO\).
+	Then \(f\) is the block sum of the differential \(f_0\) of \(\cK_0\) in degree \(z\), an identity matrix of size \(a\) and zero matrices, and hence \(\cI_i(f)=\cI_{i-a}(f_0)\).
+	We decompose \(\cK'=\cK'_0\oplus\cK'_1\) in the same way.
+	The complexes \(\cK_0\) and \(\cK'_0\) are chain homotopy equivalent, since \(\cK_1\) and \(\cK'_1\) are contractible.
+	Let \(\phi:\cK_0\to\cK'_0\) and \(\psi:\cK'_0\to\cK_0\) be chain maps with homotopies \(h,h'\) such that \(\psi\phi-1=d h+h d\) and \(\phi\psi-1=d'h'+h'd'\).
+	Since the differentials of \(\cK_0\) and \(\cK'_0\) vanish modulo \(\mm\), the maps \(\psi\phi\) and \(\phi\psi\) are congruent to \(1\) modulo \(\mm\), and hence they are invertible.
+	Hence \(\phi\) is an isomorphism of complexes, and \(\cI_i(f_0)=\cI_i(f'_0)\), where \(f'_0\) is the differential of \(\cK'_0\) in degree \(z\).
+	The first assertion follows.
+	If \(\cO\) is an integral domain, the generic ranks of \(f\) and \(f'\) are \(a+\rho_0\) and \(a'+\rho_0\), where \(\rho_0\) is the generic rank of \(f_0\) and of \(f'_0\).
+\end{proof}
+
+In the proof of Theorem~\ref{link}, we obtain the chain homotopy equivalence from Lemma~\ref{projective} and Fact~\ref{perturbation}.
+
+\begin{lemma}\label{projective}
+	Let \(\phi:\cK\to\cK'\) be a quasi-isomorphism of bounded cochain complexes of projective modules over a commutative ring.
+	Then \(\phi\) is a chain homotopy equivalence.
+\end{lemma}
+
+\begin{proof}
+	The mapping cone \(\mathrm{Cone}\) with \(\mathrm{Cone}^z=\cK^{z+1}\oplus\cK'^z\) and \(d(x,y)=(-dx,\phi x+dy)\) is a bounded exact complex of projective modules.
+	If \(\mathrm{Cone}\ne0\), let \(z_1\) be the largest degree with \(\mathrm{Cone}^{z_1}\ne0\).
+	Then \(d:\mathrm{Cone}^{z_1-1}\to\mathrm{Cone}^{z_1}\) is surjective onto a projective module, hence split, and \(\mathrm{Cone}\) is the direct sum of the contractible complex \(\mathrm{Cone}^{z_1}\xrightarrow{1}\mathrm{Cone}^{z_1}\) and a bounded exact complex of projective modules of smaller length.
+	By induction, there is \(h:\mathrm{Cone}^z\to\mathrm{Cone}^{z-1}\) with \(dh+hd=1\), where \(h=0\) if \(\mathrm{Cone}=0\).
+	Let \(\alpha\), \(\psi\), \(\alpha'\) and \(\eta\) be the components of \(h\) with \(h(x,y)=(\alpha x+\psi y,\alpha'x+\eta y)\), where \(\psi:\cK'^z\to\cK^z\).
+	Comparing the components of \(dh+hd=1\), we obtain \(\psi d=d\psi\), \(\psi\phi-1=d\alpha+\alpha d\) and \(\phi\psi-1=-(d\eta+\eta d)\).
+	Hence \(\psi\) is a chain homotopy inverse of \(\phi\).
+\end{proof}
+
+We use the homological perturbation lemma in the following form.
+For complexes \((L,b_L)\) and \((M,b_M)\), let \(i:L\to M\) and \(p:M\to L\) be maps of degree zero, and let \(h:M\to M\) be a map of degree \(-1\).
+The maps \(i\), \(p\) and \(h\) form homotopy equivalence data if \(i\) and \(p\) are chain maps and quasi-isomorphisms and \(ip=1+b_Mh+hb_M\).
+A perturbation of these data is a map \(\partial:M\to M\) of degree one with \((b_M+\partial)^2=0\), and it is small if \(1-\partial h\) is invertible.
+
+\begin{fact}[{\cite[2.1, 2.2 and Main Perturbation Lemma~2.4]{cr}}]\label{perturbation}
+	Let \((i,p,h)\) be homotopy equivalence data and \(\partial\) a small perturbation, and set \(\mathsf A=(1-\partial h)^{-1}\partial\).
+	Then the maps \(i_1=i+h\mathsf Ai\), \(p_1=p+p\mathsf Ah\) and \(h_1=h+h\mathsf Ah\) form homotopy equivalence data between \((L,b_L+p\mathsf Ai)\) and \((M,b_M+\partial)\).
+	In particular, \((b_L+p\mathsf Ai)^2=0\), and \(i_1\) is a chain map.
+\end{fact}
+
+The proofs in \cite{cr} show that \((b_L+p\mathsf Ai)^2=0\) and that \(i_1\) is a chain map also for complexes of modules over a commutative ring.
+We use only these two consequences of Fact~\ref{perturbation}, and not the maps \(p_1\) and \(h_1\), and we show separately by a finite filtration that \(i_1\) is a quasi-isomorphism.
+
+\subsection{Notation}\label{sec:notation}
+Table~\ref{table} lists the main notation used in more than one section.
+
+\begin{table}[ht]
+	\centering
+	\small
+	\begin{tabular}{ll}
+		\hline
+		\(N=\C[\Delta,\Gamma]\), \(N_r\), \(e\), \(U\), \(V\)                                   & data of one exponent lattice (Section~\ref{sec:data})                      \\
+		\(|G|_\Gamma\), \(\Sigma_r\)                                                            & Section~\ref{sec:data}                                                     \\
+		\((r,r']\), \(-1\le r\le r'\le e\)                                                      & interval of filtration indices, \(N_{r'}/N_r=\C[\Sigma_r,\Sigma_{r'}]\)    \\
+		\(X=(x_1,\ldots,x_n)\), \(\cU\)                                                         & complex matrices, the open set of Section~\ref{sec:matrices}               \\
+		\(P(X)\), \(C_q(X)\), \(h_r(D)\), \(c_p(r,r';D)\)                                       & \eqref{cum}; \(t\) is the variable of \(P\)                                \\
+		\(\cI_i(f)\)                                                                            & ideal of \(i\)-minors (Section~\ref{sec:minors})                           \\
+		\(\Upsilon\subseteq\Sigma\), \(M=\C[\Sigma,\Upsilon]\), \(\cS=\Sigma\setminus\Upsilon\) & pair of complexes and its module (Section~\ref{sec:link})                  \\
+		\(R\), \(E\), \(a'_v\), \(E_F^\perp\)                                                   & base ring, module of rank \(e\), columns, annihilators                     \\
+		\(\Theta\), \(\delta\), \(K_p(\Theta;M_R)_D\)                                           & linear forms, Koszul differential, terms of the Koszul complex             \\
+		\(Y_F\), \(\epsilon_\sigma\), \(\varphi_F\), \(\varsigma_F,\pi_F,\chi_F\)               & complexes for pairs of links and their data \eqref{sdr}                    \\
+		\(\mathsf T\), \(\cC^D\), \(d^z\), \(b_z\), \(k_z\)                                     & map \eqref{transfer}, complex of Theorem~\ref{link}, dimensions            \\
+		\(f_i\), \(\alpha_{iv}\)                                                                & basis of \(E\) and matrix entries (Section~\ref{sec:graph})                \\
+		\(\mathsf Z\), \(n_v\), \(\psi_{v,k}\)                                                  & kernel of \(\mathsf T^z\), dimensions of its quotients, linear forms on it \\
+		\(J\), \(\mathfrak r\), \(\gamma\), \(\sgn_\gamma\), \(\Phi\)                           & left and right vertices, edges, signs, spanning forest                     \\
+		\(m\), \(\lambda_j\), \(g_J\), \(g_{\mathfrak r}\)                                      & number of edges outside \(\Phi\), products, units                          \\
+		\(\cW\), \(\ell\), \(\mu\), \(\Omega\), \(\mathsf B\), \(\mathsf Q\)                    & space, dimensions, map and matrices of Section~\ref{sec:graph}             \\
+		\(\Pi_{S_2S_1}\), \(\tau=(S_2,S_1,S_0)\), \(\Pi_\tau\), \(|\tau|\)                      & polynomials and their derivatives \eqref{derivatives}                      \\
+		\(\cJ_{p,j}(M,D)\), \(\rho\)                                                            & ideals of minors of \(\delta\), generic rank (Theorem~\ref{scheme})        \\
+		\(\nu_p(r,r';D)\), \(\varrho_p(r,r')\), \(n_p(i,j)\)                                    & rank drops, ranks of maps, ranks on pages (Section~\ref{sec:special})      \\
+		\hline
+	\end{tabular}
+	\caption{Notation}\label{table}
+\end{table}
+
+\section{A model of the Koszul complex}\label{sec:link}
+In this section, we construct the complex \(\cC^D\) and prove that it is chain homotopy equivalent to the Koszul complex (Theorem~\ref{link}).
+In Section~\ref{sec:graph}, we use this complex to determine the ideals of minors of the Koszul differentials over an integral domain.
+In Section~\ref{sec:special}, we use these ideals to determine how the ranks of the Koszul differentials change under specialization.
+
+\subsection{The construction}
+Let \(\Sigma\) be a simplicial complex on a finite totally ordered set \(V\), let \(\Upsilon\) be a subcomplex, and set \(\cS=\Sigma\setminus\Upsilon\) and \(M=\C[\Sigma,\Upsilon]\).
+The principal case is \((\Sigma,\Upsilon)=(\Sigma_r,\Sigma_{r'})\), for which \(M=N_{r'}/N_r\) by Lemma~\ref{intervals}.
+
+Let \(R\) be a commutative \(\C\)-algebra, and let \(E\) be a finitely generated projective \(R\)-module of constant rank \(e\).
+We take elements \(a'_v\in E\) for \(v\in V\).
+We assume that
+\begin{equation}\label{split}
+	R^F\longrightarrow E,\qquad(\zeta_v)_{v\in F}\longmapsto\sum_{v\in F}\zeta_va'_v,
+	\quad\text{is a split injection for every }F\in\Sigma.
+\end{equation}
+If \(R\) is a field, \eqref{split} says that the elements \(a'_v\) with \(v\in F\) are linearly independent for every \(F\in\Sigma\).
+
+\begin{remark}\label{split:maximal}
+	To show that the results of this paper for \(M\) need \eqref{split} only for the maximal elements of \(\cS\), we note that the module \(M\) depends only on \(\cS\).
+	Let \(\Sigma'\) be the set of the subsets of the elements of \(\cS\), and set \(\Upsilon'=\Sigma'\setminus\cS\).
+	If \(G\subseteq F\in\Sigma'\) and \(G\in\cS\), then \(F\subseteq\sigma\) for some \(\sigma\in\cS\), and \(F\in\cS\) since \(\Sigma\setminus\cS=\Upsilon\) is a subcomplex.
+	Hence \(\Upsilon'\) is a subcomplex of \(\Sigma'\), and \(\C[\Sigma',\Upsilon']=M\).
+	Since a split injection restricts to a split injection on a direct summand \(R^G\subseteq R^F\), \eqref{split} for \((\Sigma',\Upsilon')\) holds if it holds for the maximal elements of \(\cS\).
+	Hence, after we replace \((\Sigma,\Upsilon)\) by \((\Sigma',\Upsilon')\), all the results of this paper for \(M\) hold if \eqref{split} holds for the maximal elements of \(\cS\).
+	For \(M=N_{r'}/N_r\), the maximal elements of \(\cS\) are the elements of the set \(\{G\in\Delta\setminus\Gamma:r<|G|_\Gamma\le r'\}\) that are maximal under inclusion, and these elements need not be maximal in \(\Delta\setminus\Gamma\).
+	Over a field, \eqref{split} for one set \(F\) is equivalent to the nonvanishing of one of the \(|F|\)-minors of the matrix of the elements \(a'_v\) with \(v\in F\).
+\end{remark}
+
+For \(a\in E\), let \(\iota_a\) be the contraction of \(\w E^*\) by \(a\), with \(\iota_a(\omega_1\wedge\omega_2)=\iota_a\omega_1\wedge\omega_2+(-1)^k\omega_1\wedge\iota_a\omega_2\) for \(\omega_1\in\w^kE^*\).
+We set \(\iota_v=\iota_{a'_v}\).
+We set \(M_R=R\otimes_\C M\) and \(\w^pE^*=0\) for \(p<0\), and we define the Koszul complex of \(M_R\) on the forms \(\Theta=\sum_{v\in V}a'_vs_v\) by
+\[
+	K_p(\Theta;M_R)_D=(M_R)_{(D-p)}\otimes_R\w^pE^*,\qquad
+	\delta(q\otimes\omega)=\sum_{v\in V}s_vq\otimes\iota_v\omega .
+\]
+If \(E\) is free with a basis \(f_1,\ldots,f_e\), and \(f_1^*,\ldots,f_e^*\) is the dual basis, we set \(\alpha_{iv}=f_i^*(a'_v)\) and \(\Theta_i=\sum_v\alpha_{iv}s_v\).
+Then \(f_{j_1}^*\wedge\cdots\wedge f_{j_p}^*\) with \(j_1<\cdots<j_p\) corresponds to the basis element indexed by \(\{j_1,\ldots,j_p\}\) of the usual Koszul complex on \(\Theta_1,\ldots,\Theta_e\), and \(\delta\) is the usual differential.
+For the matrices \(X\) of Section~\ref{sec:matrices}, we take \(R=\C\), \(E=\C^e\), \(a'_v=a'_v(X)\) and \(\Theta=\Theta(X)\).
+Since \(\w^pE^*=0\) for \(p<0\), we have \(K_p=0\) and \(H_p=0\) for \(p<0\).
+We regard the Koszul complex in degree \(D\) as a cochain complex \(\cK_D\) with \(\cK_D^z=K_{D-z}(\Theta;M_R)_D\), and then \(\delta\) maps \(\cK_D^z\) to \(\cK_D^{z+1}\).
+
+For \(F\in\Sigma\), we set \(E_F^\perp=\{\omega\in E^*:\omega(a'_v)=0\text{ for }v\in F\}\).
+By \eqref{split}, locally on \(\Spec R\) there is a basis \(f_1,\ldots,f_e\) of \(E\) with \(f_k=a'_{v_k}\) for \(k\le|F|\), where \(F=\{v_1,\ldots,v_{|F|}\}\).
+In such a basis, \(E_F^\perp\) is spanned by \(f_k^*\) with \(k>|F|\), and \(\w^DE_F^\perp\) is a direct summand of \(\w^DE^*\) of rank \(\binom{e-|F|}D\) with
+\begin{equation}\label{contract}
+	\w^DE_F^\perp\otimes_RW=\{\omega\in\w^DE^*\otimes_RW:\iota_v\omega=0\text{ for }v\in F\}
+\end{equation}
+for every \(R\)-module \(W\).
+The formation of \(E_F^\perp\) and \(\w^DE_F^\perp\) commutes with base change.
+
+We take exterior algebras over \(\C\) on symbols \(\epsilon_v\) and \(\varphi_v\) (\(v\in V\)).
+The symbols \(\varphi_v\) are needed only in the proof of Theorem~\ref{link}.
+For \(\sigma\subseteq V\), let \(\epsilon_\sigma\) and \(\varphi_\sigma\) be the products of the elements \(\epsilon_v\) and of the elements \(\varphi_v\), respectively, with \(v\in\sigma\) in increasing order of \(v\).
+For \(v\notin\sigma\), we have \(\epsilon_v\wedge\epsilon_\sigma=(-1)^{|\{u\in\sigma:u<v\}|}\epsilon_{\sigma\cup\{v\}}\).
+The cohomology of the following complexes \(Y_F\) enters the terms of \(\cC^D\).
+For \(F\in\Sigma\), we define a complex \(Y_F\) of finite-dimensional vector spaces by
+\[
+	Y_F^z=\bigoplus_{\substack{\sigma\in\cS,\ \sigma\supseteq F\\|\sigma|-|F|=z}}\C\epsilon_\sigma,
+	\qquad
+	d_Y\epsilon_\sigma=\sum_{\substack{v\notin\sigma\\\sigma\cup\{v\}\in\Sigma}}\epsilon_v\wedge\epsilon_\sigma .
+\]
+If \(\sigma\in\cS\) and \(\sigma\cup\{v\}\in\Sigma\), then \(\sigma\cup\{v\}\in\cS\), since \(\Upsilon\) is a subcomplex.
+Since \(\epsilon_u\wedge\epsilon_v=-\epsilon_v\wedge\epsilon_u\) and the condition \(\sigma\cup\{u,v\}\in\Sigma\) on the terms of \(d_Y^2\epsilon_\sigma\) is symmetric in \(u\) and \(v\), we have \(d_Y^2=0\).
+We have \(Y_F^z=0\) for \(z<0\) and \(H^z(Y_F)=0\) unless \(0\le z\le e-|F|\), since \(|\sigma|\le e\) for \(\sigma\in\Sigma\) by \eqref{split}.
+
+\begin{remark}\label{links}
+	The complex \(Y_F\) is isomorphic to the shifted augmented relative cochain complex of the pair \((\lk_\Sigma F,\lk_\Upsilon F)\).
+	For \(\sigma\supseteq F\), we set \(c(\sigma)=\sum_{u\in\sigma\setminus F}|\{v\in F:v<u\}|\).
+	Let \(Y'_F\) be the complex with the basis \(\epsilon_G\) for \(G\in\lk_\Sigma F\setminus\lk_\Upsilon F\) in degree \(|G|\) and the differential \(\epsilon_G\mapsto\sum_v\epsilon_v\wedge\epsilon_G\), where \(v\) runs over the elements with \(G\cup\{v\}\in\lk_\Sigma F\).
+	Since \(c(\sigma\cup\{v\})-c(\sigma)=|\{u\in F:u<v\}|\) for \(v\notin\sigma\), the map \(\epsilon_\sigma\mapsto(-1)^{c(\sigma)}\epsilon_{\sigma\setminus F}\) is an isomorphism of complexes \(Y_F\to Y'_F\).
+	The cohomology of \(Y'_F\) in degree \(z\) is the reduced relative cohomology \(\widetilde H^{z-1}(\lk_\Sigma F,\lk_\Upsilon F;\C)\), where \(\eps\) counts as a face of dimension \(-1\).
+	If \(F\notin\Upsilon\), then \(\lk_\Upsilon F\) has no faces, not even \(\eps\), and the relative cohomology is the reduced cohomology of \(\lk_\Sigma F\).
+	The proofs use only the complexes \(Y_F\), and Example~\ref{filtration} uses this remark to compute some of the spaces \(H^z(Y_F)\).
+\end{remark}
+
+We use the following maps to construct the differential of \(\cC^D\) via \eqref{transfer} and to obtain the homotopy equivalence data for Fact~\ref{perturbation} in the proof of Theorem~\ref{link}.
+We choose \(\C\)-linear maps \(\varsigma_F:H(Y_F)\to Y_F\) and \(\pi_F:Y_F\to H(Y_F)\) of degree zero and \(\chi_F:Y_F\to Y_F\) of degree \(-1\) with
+\begin{equation}\label{sdr}
+	\begin{gathered}
+		d_Y\varsigma_F=0,\qquad\pi_Fd_Y=0,\qquad\pi_F\varsigma_F=1,\qquad
+		1-\varsigma_F\pi_F=d_Y\chi_F+\chi_Fd_Y,\\
+		\chi_F\varsigma_F=0,\qquad\pi_F\chi_F=0,\qquad\chi_F^2=0,
+	\end{gathered}
+\end{equation}
+where \(H(Y_F)=\bigoplus_zH^z(Y_F)\).
+We also require that \(\pi_F\) maps every cocycle to its class.
+Then \(\varsigma_F\) maps every class to a representative of it, since \(d_Y\varsigma_F=0\) and \(\pi_F\varsigma_F=1\).
+Such maps exist: we choose a decomposition \(Y_F^z=B^z\oplus H^z\oplus C^z\), where \(B^z\) is the space of coboundaries, \(B^z\oplus H^z\) is the space of cocycles, and \(C^z\) is a complement of the space of cocycles in \(Y_F^z\).
+We identify \(H^z\) with \(H^z(Y_F)\).
+We let \(\varsigma_F\) be the inclusion of \(H^z\) and \(\pi_F\) the projection onto \(H^z\), and we let \(\chi_F\) be zero on \(H^z\oplus C^z\) and the inverse of the isomorphism \(d_Y:C^{z-1}\to B^z\) on \(B^z\).
+The map \(\pi_F\) maps a cocycle to its component in \(H^z\), which is identified with the class of the cocycle, since the component in \(B^z\) is a coboundary.
+
+For \(v\in F\), we define a map \(\partial_v:Y_F^z\to Y_{F\setminus\{v\}}^{z+1}\) by
+\begin{equation}\label{partial}
+	\partial_v\epsilon_\sigma=(-1)^{|\sigma|+|\{u\in F:u<v\}|}\epsilon_\sigma .
+\end{equation}
+For \(G,F\in\Sigma\) and \(z\ge0\), we define a map \(\mathsf T^z_{GF}:H^z(Y_F)\to H^{z+1}(Y_G)\) as the sum of
+\begin{equation}\label{transfer}
+	(-1)^{j-1}\pi_G\,\partial_{v_j}\,\chi_{F_{j-1}}\,\partial_{v_{j-1}}\cdots\chi_{F_1}\,\partial_{v_1}\,\varsigma_F
+\end{equation}
+over the chains \(F=F_0\supsetneq F_1\supsetneq\cdots\supsetneq F_j=G\) with \(j=|F|-|G|\ge1\) and \(F_{i-1}\setminus F_i=\{v_i\}\), and we set \(\mathsf T^z_{GF}=0\) unless \(G\subsetneq F\).
+The maps \(\mathsf T^z_{GF}\) depend only on \((\Sigma,\Upsilon)\), the order on \(V\) and the choice of \(\varsigma_F\), \(\pi_F\) and \(\chi_F\) in \eqref{sdr}, and not on \(R\), \(D\), \(E\) or \(a'_v\).
+We denote the map \(\bigoplus_{F\in\Sigma}H^z(Y_F)\to\bigoplus_{G\in\Sigma}H^{z+1}(Y_G)\) with the components \(\mathsf T^z_{GF}\) by \(\mathsf T^z\).
+
+For \(D\ge0\), we define a sequence \(\cC^D\) of finitely generated projective \(R\)-modules and maps by
+\[
+	\cC^D_z=\bigoplus_{F\in\Sigma}H^z(Y_F)\otimes_\C\w^DE_F^\perp,\qquad
+	d^z_{GF}=\mathsf T^z_{GF}\otimes\bigl(\w^DE_F^\perp\hookrightarrow\w^DE_G^\perp\bigr),
+\]
+where \(d^z_{GF}\) is the block of \(d^z:\cC^D_z\to\cC^D_{z+1}\) from the summand of \(F\) to the summand of \(G\) for \(G\subsetneq F\), and \(d^z_{GF}=0\) otherwise.
+The inclusion is defined since \(E_F^\perp\subseteq E_G^\perp\) for \(G\subseteq F\).
+
+\begin{theorem}\label{link}
+	Suppose that \eqref{split} holds, and let \(D\ge0\).
+	\begin{enumerate}
+		\item The maps \(d^z\) form a complex \(\cC^D\), and there is a chain homotopy equivalence \(\cC^D\to\cK_D\) whose formation commutes with every base change \(R\to R'\).
+		      The formation of \(\cC^D\) also commutes with every base change \(R\to R'\).
+		\item We have \(\cC^D_z=0\) for \(z<0\).
+		      For every \(R\)-module \(W\), the complex \(\cC^D\otimes_RW\) is exact in the degrees \(z>D\).
+		\item The summand of \(F\) in \(\cC^D\) vanishes if \(|F|>e-D\).
+		      If \(D>e\), then \(\cC^D=0\) and \(\cK_D\) is contractible, and hence \(H_p(\Theta;M_R\otimes_RW)_D=0\) for all \(p\) and every \(R\)-module \(W\).
+	\end{enumerate}
+\end{theorem}
+
+We prove Theorem~\ref{link} in Section~\ref{sec:proof}.
+
+Suppose that \(R=\kappa\) is a field.
+For \(D\ge0\) and \(z\in\Z\), we set \(b_z=\dim_\kappa\cC^D_z=\sum_{F\in\Sigma}\dim H^z(Y_F)\binom{e-|F|}D\) and \(k_z=\dim_\kappa\ker d^z\).
+By Theorem~\ref{link}~(2), we have \(b_z=k_z=0\) for \(z<0\).
+
+\begin{corollary}\label{counts}
+	Suppose that \(R=\kappa\) is a field and that \eqref{split} holds.
+	For \(p\ge0\) and \(D\ge0\), we have
+	\[
+		\dim_\kappa H_p(\Theta;M_\kappa)_D=k_{D-p}+k_{D-p-1}-b_{D-p-1}.
+	\]
+	Moreover, \(k_D=\sum_{z\ge D}(-1)^{z-D}b_z\).
+	In particular, if \(b_z\) and \(k_z\) are the numbers for \((\Sigma,\Upsilon)=(\Sigma_r,\Sigma_{r'})\), \(\kappa=\C\), \(E=\C^e\) and \(a'_v=a'_v(X)\), then \(c_p(r,r';D)(X)=k_{D-p}+k_{D-p-1}-b_{D-p-1}\), and if they are the numbers for \((\Sigma_r,\Gamma)\) and the same data, then \(h_r(D)(X)=c_0(r,e;D)(X)=k_D+k_{D-1}-b_{D-1}\).
+\end{corollary}
+
+\begin{proof}
+	By Theorem~\ref{link}~(1), we have \(\dim H_p(\Theta;M_\kappa)_D=\dim H^z(\cC^D)=k_z-(b_{z-1}-k_{z-1})\) for \(z=D-p\).
+	By Theorem~\ref{link}~(2), the complex \(\cC^D\) is exact in the degrees \(z>D\), which gives \(k_z=b_z-k_{z+1}\) for \(z\ge D\) and the formula for \(k_D\).
+	For the last assertion, we apply the first one with \(\kappa=\C\), \(E=\C^e\), \(a'_v=a'_v(X)\) and \(\Theta=\Theta(X)\), for which \eqref{split} holds for \(\Sigma_r\subseteq\Delta\) by Section~\ref{sec:matrices}, and we use \(N_{r'}/N_r=\C[\Sigma_r,\Sigma_{r'}]\) and \(\Sigma_e=\Gamma\) from Lemma~\ref{intervals}.
+\end{proof}
+
+We choose bases of the spaces \(H^z(Y_F)\) and \(\w^DE_F^\perp\) for all \(F\in\Sigma\) and all \(z\).
+For \(G\subsetneq F\), in these bases, the matrix of \(d^z\) has the block from the summand of \(F\) to that of \(G\) given by the Kronecker product of the matrix of \(\mathsf T^z_{GF}\) and the matrix \(\jmath_{GF}\) of the inclusion \(\w^DE_F^\perp\hookrightarrow\w^DE_G^\perp\).
+The matrix of \(\mathsf T^z_{GF}\) is computed from \eqref{partial} and \eqref{transfer}.
+By Corollary~\ref{counts}, it remains to determine the ranks of the maps \(d^z\) as the elements \(a'_v\) vary, and we do this through ideals of minors in Section~\ref{sec:graph}.
+
+\subsection{Proof of Theorem~\ref{link}}\label{sec:proof}
+In Lemma~\ref{support}, we reduce \(\cK_D\) to a quasi-isomorphic subcomplex.
+In Lemma~\ref{augmentation}, we construct a complex from the complexes \(Y_F\) and a quasi-isomorphism from it to this subcomplex.
+In the proof of Theorem~\ref{link}, we transfer the differential of this complex to \(\cC^D\) by Fact~\ref{perturbation}.
+For \(\sigma\in\cS\), we set \(s^\sigma=\prod_{v\in\sigma}s_v\), and we let \(M^\sigma\subseteq M\) be the span of the monomials with support \(\sigma\).
+Then \(M^\sigma=s^\sigma\C[s_v:v\in\sigma]\) and \(M=\bigoplus_{\sigma\in\cS}M^\sigma\).
+We have \(s_vM^\sigma\subseteq M^{\sigma\cup\{v\}}\), where \(M^{\sigma\cup\{v\}}=0\) if \(\sigma\cup\{v\}\notin\Sigma\).
+
+\begin{lemma}\label{support}
+	For \(z\ge0\), we set \(\cL_D^z=\bigoplus_{\sigma\in\cS,\ |\sigma|=z}s^\sigma\otimes\w^{D-z}E_\sigma^\perp\subseteq\cK_D^z\).
+	Then \(\cL_D\) is a subcomplex of \(\cK_D\), and the inclusion is a quasi-isomorphism.
+\end{lemma}
+
+\begin{proof}
+	First, we show that \(\cL_D\) is a subcomplex.
+	We take \(\sigma\in\cS\) with \(|\sigma|=z\) and \(\omega\in\w^{D-z}E_\sigma^\perp\).
+	Since \(\iota_u\omega=0\) for \(u\in\sigma\) by \eqref{contract} and \(s_vs^\sigma=0\) in \(M\) if \(\sigma\cup\{v\}\notin\Sigma\), we have \(\delta(s^\sigma\otimes\omega)=\sum s^{\sigma\cup\{v\}}\otimes\iota_v\omega\), where \(v\) runs over the elements outside \(\sigma\) with \(\sigma\cup\{v\}\in\Sigma\).
+	Since \(\iota_u\iota_v\omega=-\iota_v\iota_u\omega=0\) for \(u\in\sigma\) and \(\iota_v\iota_v=0\), the element \(\iota_v\omega\) lies in \(\w^{D-z-1}E_{\sigma\cup\{v\}}^\perp\), and \(\cL_D\) is a subcomplex.
+	Next, we show that the inclusion is a quasi-isomorphism.
+	For \(k\ge0\), let \(\cK_{D,\ge k}\) be the subcomplex of \(\cK_D\) of the elements of \(\bigoplus_{|\sigma|\ge k}M^\sigma_R\otimes\w E^*\), where \(M^\sigma_R=R\otimes_\C M^\sigma\), and define \(\cL_{D,\ge k}\) in the same way.
+	These filtrations are finite, and the inclusion preserves them.
+	The graded piece of \(\cK_D\) of index \(k\) is the component of total degree \(D\) of the direct sum over \(|\sigma|=k\) of \(M^\sigma_R\otimes\w E^*\) with the differential \(\sum_{v\in\sigma}s_v\otimes\iota_v\).
+	In a local basis \(f_1,\ldots,f_e\) of \(E\) with \(f_i=a'_{v_i}\) for \(i\le k\), where \(\sigma=\{v_1,\ldots,v_k\}\), the summand of \(\sigma\) in this graded piece is the Koszul complex of \(R[s_v:v\in\sigma]\) on the regular sequence \((s_v)_{v\in\sigma}\), multiplied by \(s^\sigma\) and tensored with \(\w E_\sigma^\perp\).
+	The cohomology of this summand is \(s^\sigma\otimes\w^{D-k}E_\sigma^\perp\) in degree \(k\), which is the summand of \(\sigma\) in the graded piece of \(\cL_D\) of index \(k\).
+	Hence the inclusion induces quasi-isomorphisms on the graded pieces, and by induction on the length of the filtrations and the five lemma, it is a quasi-isomorphism.
+\end{proof}
+
+\begin{remark}\label{ishida}
+	We take \(R=\C\) and \(E=\C^e\).
+	Suppose that \(\Upsilon\) has no faces.
+	Then \(M\) is the Stanley--Reisner ring of \(\Sigma\).
+	Suppose that \(0\le D\le e\) and that the elements \(a'_v\) lie in \(\Z^e\).
+	Suppose moreover that \(\Sigma\) is identified with the set of the cones of a simplicial fan in \(\R^e\) by the map sending \(\sigma\) to the cone spanned by the elements \(a'_v\) with \(v\in\sigma\).
+	Then \(E_\sigma^\perp\) is spanned by the elements of the dual lattice which vanish on the cone of \(\sigma\).
+	Hence \(\cL_D^z\) is the term in degree \(z\) of Ishida's \(D\)th complex of this fan \cite[Section~2]{od}, tensored with \(\C\).
+	In both complexes, the differential has the component from the summand of \(\sigma\) to that of \(\sigma\cup\{v\}\) given by the contraction by a vector spanning the ray of \(v\) modulo the span of \(\sigma\).
+	For each such pair \(\sigma,\sigma\cup\{v\}\), the two vectors differ by a positive rational factor modulo the span of \(\sigma\).
+	For a simplicial toric variety, the Koszul complex of \cite[Remark~5.7]{we} is formed by the equivariant cohomology of the variety and the exterior algebra of the dual of the Lie algebra of the torus.
+	It is stated there that this Koszul complex contains Ishida's complex and is quasi-isomorphic to it.
+	Lemma~\ref{support} does not require the additional hypotheses imposed in this remark.
+\end{remark}
+
+We define a graded \(R\)-module \(\cV\), a direct sum of finitely generated projective \(R\)-modules, by
+\[
+	\cV=\bigoplus_{\sigma\in\cS}\ \bigoplus_{F\subseteq\sigma}\w^DE_F^\perp\otimes_\C\C\epsilon_\sigma\otimes_\C\C\varphi_F,
+\]
+where the summand of \((\sigma,F)\) has degree \(|\sigma|-|F|\).
+We define maps \(d_0\) and \(\partial\) of degree one by
+\[
+	d_0(\omega\otimes\epsilon_\sigma\otimes\varphi_F)=\omega\otimes d_Y\epsilon_\sigma\otimes\varphi_F,\qquad
+	\partial(\omega\otimes\epsilon_\sigma\otimes\varphi_F)=(-1)^{|\sigma|}\sum_{v\in F}(-1)^{|\{u\in F:u<v\}|}\omega\otimes\epsilon_\sigma\otimes\varphi_{F\setminus\{v\}},
+\]
+where \(\omega\) is regarded as an element of \(\w^DE_{F\setminus\{v\}}^\perp\supseteq\w^DE_F^\perp\).
+We have \(d_0^2=0\), and \(\partial^2=0\) since, for distinct \(u,v\in F\), removing \(u\) and \(v\) in the two orders gives two terms that cancel.
+Since \(d_0\) increases \(|\sigma|\) by one and preserves \(F\), and \(\partial\) preserves \(\sigma\) and has the factor \((-1)^{|\sigma|}\), we have \(d_0\partial+\partial d_0=0\), and \(d_0+\partial\) is a differential.
+For \(\sigma=\{\sigma_1<\cdots<\sigma_k\}\), we set \(\iota_\sigma=\iota_{\sigma_k}\cdots\iota_{\sigma_1}\), and we define a map \(\aug:\cV\to\cL_D\) by
+\[
+	\aug(\omega\otimes\epsilon_\sigma\otimes\varphi_\eps)=(-1)^{\binom k2}s^\sigma\otimes\iota_\sigma\omega,
+\]
+and \(\aug=0\) on the summands with \(F\ne\eps\).
+By \eqref{contract}, \(\aug\) maps the summand of \((\sigma,\eps)\) into \(s^\sigma\otimes\w^{D-k}E_\sigma^\perp\), since \(\iota_{\sigma_i}\iota_\sigma=0\) for every \(i\).
+
+\begin{lemma}\label{augmentation}
+	The map \(\aug\) is a quasi-isomorphism of complexes \((\cV,d_0+\partial)\to\cL_D\).
+\end{lemma}
+
+\begin{proof}
+	First, we show \(\aug\circ(d_0+\partial)=\delta\circ\aug\).
+	We take \(x=\omega\otimes\epsilon_\sigma\otimes\varphi_\eps\) with \(|\sigma|=k\).
+	Then \(\partial x=0\), and
+	\[
+		\delta\aug(x)=(-1)^{\binom k2}\sum_vs^{\sigma\cup\{v\}}\otimes\iota_v\iota_\sigma\omega,
+	\]
+	where \(v\) runs over the elements outside \(\sigma\) with \(\sigma\cup\{v\}\in\Sigma\), since \(s_vs^\sigma=0\) in \(M\) if \(\sigma\cup\{v\}\notin\Sigma\) and \(\iota_v\iota_\sigma\omega=0\) if \(v\in\sigma\).
+	For such \(v\), we set \(c=|\{u\in\sigma:u<v\}|\).
+	Then \(\epsilon_v\wedge\epsilon_\sigma=(-1)^c\epsilon_{\sigma\cup\{v\}}\), and
+	\[
+		\iota_{\sigma\cup\{v\}}=\iota_{\sigma_k}\cdots\iota_{\sigma_{c+1}}\iota_v\iota_{\sigma_c}\cdots\iota_{\sigma_1}=(-1)^{k-c}\iota_v\iota_\sigma,
+	\]
+	since \(\iota_v\) anticommutes with each of the \(k-c\) contractions \(\iota_{\sigma_{c+1}},\ldots,\iota_{\sigma_k}\).
+	Hence the term of \(v\) in \(\aug(d_0x)\) is
+	\[
+		(-1)^{c+\binom{k+1}2+k-c}s^{\sigma\cup\{v\}}\otimes\iota_v\iota_\sigma\omega=(-1)^{\binom k2}s^{\sigma\cup\{v\}}\otimes\iota_v\iota_\sigma\omega,
+	\]
+	since \(\binom{k+1}2=\binom k2+k\).
+	This proves the equality on the summands with \(F=\eps\).
+	We take \(x=\omega\otimes\epsilon_\sigma\otimes\varphi_F\) with \(F\ne\eps\).
+	Then \(\aug(x)=0\) and \(\aug(d_0x)=0\).
+	If \(|F|\ge2\), then \(\aug(\partial x)=0\).
+	If \(F=\{v\}\), then \(v\in\sigma\) and \(\iota_v\omega=0\), and since the contractions anticommute, \(\iota_\sigma\omega=\pm\iota_{\sigma\setminus\{v\}}\iota_v\omega=0\), with \(\iota_{\sigma\setminus\{v\}}\) as defined before the lemma.
+	Hence \(\aug(\partial x)=0\).
+
+	Next, we filter \(\cV\) and \(\cL_D\) by the direct sums of the summands with \(|\sigma|\ge k\).
+	These filtrations are finite since \(|\sigma|\le e\).
+	Their terms are subcomplexes since \(d_0\) and \(\delta\) increase \(|\sigma|\) and \(\partial\) preserves \(\sigma\).
+	The map \(\aug\) preserves the filtrations since it maps the summands of \(\sigma\) into \(s^\sigma\otimes\w^{D-|\sigma|}E_\sigma^\perp\).
+	The graded piece of \(\cV\) of index \(k\) is the direct sum over \(|\sigma|=k\) of the complexes \(\cV_\sigma=\bigoplus_{F\subseteq\sigma}\w^DE_F^\perp\otimes\epsilon_\sigma\otimes\varphi_F\) with the differential \(\partial\).
+	It is sufficient to show that \(\aug:\cV_\sigma\to s^\sigma\otimes\w^{D-k}E_\sigma^\perp\) is a quasi-isomorphism, where the target sits in degree \(k\), and we can work locally on \(\Spec R\).
+	We take a basis \(f_1,\ldots,f_e\) of \(E\) with \(f_i=a'_{\sigma_i}\) for \(i\le k\), and we identify \(F\subseteq\sigma\) with the set of indices \(i\le k\) with \(\sigma_i\in F\).
+	Then \(\w^DE_F^\perp\) has the basis \(f_J^*=f_{j_1}^*\wedge\cdots\wedge f_{j_D}^*\) for the sets \(J=\{j_1<\cdots<j_D\}\subseteq[e]\) disjoint from \(F\), and \(\partial\) maps \(f_J^*\otimes\epsilon_\sigma\otimes\varphi_F\) to a combination of the elements \(f_J^*\otimes\epsilon_\sigma\otimes\varphi_{F\setminus\{i\}}\) with \(i\in F\).
+	Hence \(\cV_\sigma\) is the direct sum over \(J\) of the complexes \(\cV_{\sigma,J}\) with the basis \(f_J^*\otimes\epsilon_\sigma\otimes\varphi_F\) for \(F\subseteq[k]\setminus J\).
+	Up to the sign \((-1)^k\), the differential of \(\cV_{\sigma,J}\) is \(\sum_{i\in[k]\setminus J}\partial/\partial\varphi_i\) on the exterior algebra on \(\varphi_i\) (\(i\in[k]\setminus J\)), where \(\partial/\partial\varphi_i\) is the graded derivation of degree \(-1\) with \((\partial/\partial\varphi_i)\varphi_i=1\) and \((\partial/\partial\varphi_i)\varphi_{i'}=0\) for \(i'\ne i\).
+	If \([k]\not\subseteq J\), we choose \(i_0\in[k]\setminus J\), and the map \((-1)^k\varphi_{i_0}\wedge\) is a contracting homotopy, since \(\bigl(\sum_i\partial/\partial\varphi_i\bigr)(\varphi_{i_0}\wedge y)+\varphi_{i_0}\wedge\bigl(\sum_i\partial/\partial\varphi_i\bigr)y=y\) for every element \(y\) of this exterior algebra.
+	Moreover, \(\aug\) vanishes on \(\cV_{\sigma,J}\), since \(\iota_\sigma f_J^*=0\).
+	If \([k]\subseteq J\), then \(\cV_{\sigma,J}\) is the line spanned by \(f_J^*\otimes\epsilon_\sigma\otimes\varphi_\eps\) in degree \(k\), and \(\aug\) maps \(f_J^*\otimes\epsilon_\sigma\otimes\varphi_\eps\) to \(\pm s^\sigma\otimes f_{J\setminus[k]}^*\), since \(\iota_\sigma f_J^*=f_{J\setminus[k]}^*\).
+	The elements \(f_{J\setminus[k]}^*\) for these \(J\) form a basis of \(\w^{D-k}E_\sigma^\perp\).
+	Hence \(\aug\) is a quasi-isomorphism on each graded piece, and by induction on the length of the filtrations and the five lemma, it is a quasi-isomorphism.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{link}]
+	First, we show by Fact~\ref{perturbation} that the maps \(d^z\) form a complex.
+	Grouping the summands of \(\cV\) by \(F\), we have \(\cV=\bigoplus_{F\in\Sigma}\w^DE_F^\perp\otimes_\C Y_F\otimes_\C\C\varphi_F\), on which \(d_0\) is \(1\otimes d_Y\otimes1\).
+	We tensor the maps \(\varsigma_F\), \(\pi_F\) and \(\chi_F\) of \eqref{sdr} with the identities of \(\w^DE_F^\perp\) and \(\C\varphi_F\), and we take the sums over \(F\).
+	We obtain maps \(\varsigma:\cC^D\to\cV\), \(\pi:\cV\to\cC^D\) and \(\chi:\cV\to\cV\) satisfying \eqref{sdr} with \(d_0\) in place of \(d_Y\), where we regard \(\cC^D\) as a complex with the zero differential and identify the summand of \(F\) with \(H(Y_F)\otimes\w^DE_F^\perp\otimes\C\varphi_F\).
+	With \(h=-\chi\), the maps \(\varsigma\), \(\pi\) and \(h\) form homotopy equivalence data, since \(\varsigma\) and \(\pi\) are chain maps, \(\pi\varsigma=1\), and \(\varsigma\pi=1+d_0h+hd_0\).
+	The map \(\partial\) is a perturbation, since \((d_0+\partial)^2=0\).
+	Since \(\chi\) preserves \(F\) and \(\partial\) decreases \(|F|\) by one, the map \(\partial\chi\) decreases \(|F|\) by one, and \((\partial\chi)^{e+1}=0\) because \(|F|\le e\) for \(F\in\Sigma\).
+	Hence \(1-\partial h=1+\partial\chi\) is invertible with the inverse \(\sum_{j=0}^{e}(-\partial\chi)^j\), and \(\partial\) is small.
+	We have \(\mathsf A=\sum_{j\ge0}(-\partial\chi)^j\partial\), and we let \(\varsigma_\infty\) be the map \(i_1\) of Fact~\ref{perturbation}.
+	Then
+	\[
+		\varsigma_\infty=\varsigma+h\mathsf A\varsigma=\sum_{j\ge0}(-\chi\partial)^j\varsigma,\qquad
+		\pi\mathsf A\varsigma=\sum_{j\ge1}\pi\,\partial\,(-\chi\partial)^{j-1}\varsigma,
+	\]
+	and Fact~\ref{perturbation} gives \((\pi\mathsf A\varsigma)^2=0\) and \((d_0+\partial)\varsigma_\infty=\varsigma_\infty\,\pi\mathsf A\varsigma\).
+	The term with index \(j\) of \(\pi\mathsf A\varsigma\) maps the summand of \(F\) to the summands of the sets \(G\subsetneq F\) with \(|F|-|G|=j\).
+	For each such \(G\), the definition of \(\partial\) and \eqref{transfer} show that this term has the block \(\mathsf T^z_{GF}\otimes\bigl(\w^DE_F^\perp\hookrightarrow\w^DE_G^\perp\bigr)\) from the summand of \(F\) to the summand of \(G\).
+	Hence the component of \(\pi\mathsf A\varsigma\) from \(\cC^D_z\) to \(\cC^D_{z+1}\) is \(d^z\) for every \(z\), and \(\cC^D\) is a complex.
+
+	Next, we show that the map \(\varsigma_\infty\) is a quasi-isomorphism.
+	For \(0\le k\le e\), the summands with \(|F|\le k\) form subcomplexes of \(\cC^D\) and of \(\cV\), since the maps \(d^z\) and \(\partial\) decrease \(|F|\) and \(d_0\) preserves \(F\).
+	The map \(\varsigma_\infty\) preserves these finite filtrations, since \(\chi\partial\) decreases \(|F|\).
+	On the graded pieces, \(\varsigma_\infty\) induces \(\varsigma\), which is a quasi-isomorphism since \(\pi\varsigma=1\) and \(\varsigma\pi\) is homotopic to \(1\).
+	By induction on \(k\) and the five lemma, \(\varsigma_\infty\) is a quasi-isomorphism.
+
+	Finally, by Lemmas~\ref{support} and~\ref{augmentation}, the composite \(\cC^D\xrightarrow{\varsigma_\infty}\cV\xrightarrow{\aug}\cL_D\hookrightarrow\cK_D\) is a quasi-isomorphism.
+	All these complexes are bounded and consist of finitely generated projective \(R\)-modules, and Lemma~\ref{projective} shows that the composite is a chain homotopy equivalence.
+	Base change commutes with the formation of the modules \(\w^DE_F^\perp\) and of all the maps, and \eqref{split} is preserved by base change.
+	This proves (1).
+	Assertion (2) holds, since \(H^z(Y_F)=0\) for \(z<0\), \(\cK_D^z=K_{D-z}(\Theta;M_R)_D=0\) for \(z>D\), and a chain homotopy equivalence remains one after tensoring with \(W\).
+	In (3), the summand of \(F\) vanishes for \(|F|>e-D\), since \(\w^DE_F^\perp=0\), and \(\cC^D=0\) if \(D>e\), since \(H^z(Y_F)\otimes\w^DE^\perp_F\) vanishes for all \(F\).
+	Then the chain homotopy equivalence \(0=\cC^D\to\cK_D\) shows that \(\cK_D\) is contractible, and so is \(\cK_D\otimes_RW\), whose cohomology in degree \(D-p\) is \(H_p(\Theta;M_R\otimes_RW)_D\).
+\end{proof}
+
+\section{A bipartite graph and ideals of minors}\label{sec:graph}
+In this section, we describe the kernels of the maps \(d^z\otimes_RW\) for arbitrary \(R\)-modules \(W\), naturally in \(W\).
+By Lemma~\ref{fitting}, this description determines the ideals of minors of \(d^z\) after localization at each prime ideal.
+We then determine the ideals of minors of the Koszul differential.
+We keep the data of Section~\ref{sec:link}, assume \eqref{split}, and fix the maps \eqref{sdr}.
+Let \(V_\Sigma\) be the set of the vertices of \(\Sigma\).
+We fix \(z\ge0\), and we set \(\mathsf Z=\ker\mathsf T^z\subseteq\bigoplus_{F\in\Sigma}H^z(Y_F)\), using all the faces of \(\Sigma\).
+For \(V'\subseteq V\), we set \(\mathsf Z(V')=\mathsf Z\cap\bigoplus_{F\in\Sigma,\,F\subseteq V'}H^z(Y_F)\).
+
+\begin{lemma}\label{contraction}
+	For \(D\ge0\) and every \(R\)-module \(W\), we have an isomorphism natural in \(W\)
+	\[
+		\ker(d^z\otimes_RW)\simeq
+		\bigl\{\omega\in\mathsf Z\otimes_\C\w^DE^*\otimes_RW:
+		\iota_v\omega\in\mathsf Z(V\setminus\{v\})\otimes_\C\w^{D-1}E^*\otimes_RW\text{ for }v\in V_\Sigma\bigr\}.
+	\]
+	In particular, \(\ker(d^z\otimes_RW)\simeq\mathsf Z\otimes_\C W\) for \(D=0\).
+\end{lemma}
+
+\begin{proof}
+	By \eqref{contract}, \(\cC^D_z\otimes_RW\) is the submodule of \(\bigl(\bigoplus_FH^z(Y_F)\bigr)\otimes_\C\w^DE^*\otimes_RW\) consisting of the elements \(\omega\) whose component at each \(F\in\Sigma\) is annihilated by \(\iota_v\) for every \(v\in F\), and \(d^z\otimes_RW\) is the restriction of \(\mathsf T^z\otimes1\).
+	Since tensor products over \(\C\) are exact, \(\ker(\mathsf T^z\otimes1)=\mathsf Z\otimes_\C\w^DE^*\otimes_RW\), and hence \(\ker(d^z\otimes_RW)=(\cC^D_z\otimes_RW)\cap(\mathsf Z\otimes_\C\w^DE^*\otimes_RW)\).
+	An element \(\omega\) of \(\mathsf Z\otimes_\C\w^DE^*\otimes_RW\) lies in \(\cC^D_z\otimes_RW\) if and only if \(\iota_v\omega\) has no component at the faces containing \(v\), for every \(v\in V_\Sigma\).
+	Since \(\iota_v\) acts on the factor \(\w^DE^*\), the element \(\iota_v\omega\) lies in \(\mathsf Z\otimes_\C\w^{D-1}E^*\otimes_RW\), and the condition is \(\iota_v\omega\in\mathsf Z(V\setminus\{v\})\otimes_\C\w^{D-1}E^*\otimes_RW\).
+\end{proof}
+
+Let \(R'\) be an \(R\)-algebra.
+For every \(R'\)-module \(W\), Lemma~\ref{functor} describes the kernel of \(d^z\otimes_RW\) in terms of a basis of \(E\otimes_RR'\) satisfying \eqref{units}.
+Lemma~\ref{frame} shows that such bases exist locally on \(\Spec R\).
+For a basis \(f_1,\ldots,f_e\) of \(E\otimes_RR'\), we set \(\alpha_{iv}=f_i^*(a'_v)\in R'\), where \(f_1^*,\ldots,f_e^*\) is the dual basis.
+We consider bases with the property
+\begin{equation}\label{units}
+	\alpha_{iv}\text{ is either zero or a unit of }R'\qquad(1\le i\le e,\ v\in V_\Sigma).
+\end{equation}
+
+\begin{lemma}\label{frame}
+	For every prime ideal \(\mathfrak p\) of \(R\), there are \(g\in R\setminus\mathfrak p\) and a basis of \(E\otimes_RR_g\) such that \(\alpha_{iv}\) is a unit of \(R_g\) for all \(i\) and all \(v\in V_\Sigma\).
+\end{lemma}
+
+\begin{proof}
+	By \eqref{split}, the image of \(a'_v\) in \(E\otimes_R\kappa(\mathfrak p)\) is nonzero for \(v\in V_\Sigma\).
+	Since \(\kappa(\mathfrak p)\) contains \(\C\), the field \(\kappa(\mathfrak p)\) is infinite, and there is a basis of \((E\otimes_R\kappa(\mathfrak p))^*\) whose members lie outside the finitely many hyperplanes \(\{\omega:\omega(a'_v)=0\}\) for \(v\in V_\Sigma\).
+	Since \(E_{\mathfrak p}\) is free, this basis lifts to a basis of \(E^*_{\mathfrak p}\) by Nakayama's lemma, and the members of the lifted basis take values in \(R_{\mathfrak p}^\times\) on \(a'_v\).
+	Hence there is \(g\notin\mathfrak p\) such that the members of the lifted basis come from a basis of \(E^*_g\) whose values on \(a'_v\) are units of \(R_g\) for \(v\in V_\Sigma\).
+	The dual basis of this basis is a basis of \(E\otimes_RR_g\) with the required property.
+\end{proof}
+
+\subsection{The graph}
+In this subsection, we fix \(1\le D\le e\).
+Suppose that \(E\otimes_RR'\) has a basis satisfying \eqref{units}.
+We fix such a basis.
+For \(J=\{j_1<\cdots<j_D\}\subseteq[e]\), we set \(f_J^*=f_{j_1}^*\wedge\cdots\wedge f_{j_D}^*\).
+For \(v\in V_\Sigma\), we set \(n_v=\dim\mathsf Z/\mathsf Z(V\setminus\{v\})\), and we choose linear forms \(\psi_{v,1},\ldots,\psi_{v,n_v}\) on \(\mathsf Z\) which vanish on \(\mathsf Z(V\setminus\{v\})\) and induce a basis of the dual space of \(\mathsf Z/\mathsf Z(V\setminus\{v\})\).
+
+To express the conditions of Lemma~\ref{contraction} in terms of the entries \(\alpha_{iv}\), we define a bipartite graph \(\mathcal G\).
+Its left vertices are the subsets \(J\subseteq[e]\) with \(|J|=D\), and its right vertices are the triples \((v,J',k)\) with \(v\in V_\Sigma\), \(J'\subseteq[e]\), \(|J'|=D-1\) and \(1\le k\le n_v\).
+Its edges are the quadruples \(\gamma=(v,J',k,i)\) with \(i\in[e]\setminus J'\) and \(\alpha_{iv}\ne0\), and \(\gamma\) joins the left vertex \(J'\cup\{i\}\) to the right vertex \((v,J',k)\).
+We set \(\sgn_\gamma=(-1)^{|\{j\in J':j<i\}|}\) and \(\alpha_\gamma=\alpha_{iv}\in(R')^\times\).
+Let \(\cE\) be the set of edges, let \(\cE(J)\) and \(\cE(\mathfrak r)\) be the sets of edges at a left vertex \(J\) and at a right vertex \(\mathfrak r\), and let \(\psi_J:\mathsf Z\to\C^{\cE(J)}\) be the map \(\zeta\mapsto(\psi_{v,k}(\zeta))_{(v,J',k,i)\in\cE(J)}\).
+
+We choose a spanning forest \(\Phi\) of \(\mathcal G\), and we denote the edges outside \(\Phi\) by \(\gamma_1,\ldots,\gamma_m\).
+We choose units \(g_J\) and \(g_{\mathfrak r}\) of \(R'\) for the left vertices \(J\) and the right vertices \(\mathfrak r\) such that \(\alpha_\gamma g_J=g_{\mathfrak r}\) for every edge \(\gamma\in\Phi\) joining \(J\) and \(\mathfrak r\).
+We obtain these units by setting the unit at one vertex of each tree of \(\Phi\) equal to \(1\) and determining the other units of the tree along its edges.
+For the edge \(\gamma_j\) joining \(J_j\) and \(\mathfrak r_j\), we set \(\lambda_j=\alpha_{\gamma_j}g_{J_j}/g_{\mathfrak r_j}\in(R')^\times\).
+If \(\gamma'_1,\gamma'_2,\ldots\) are the edges of the path in \(\Phi\) from \(\mathfrak r_j\) to \(J_j\) in this order, then \(\lambda_j=\alpha_{\gamma_j}\prod_i\alpha_{\gamma'_i}^{(-1)^i}\), and hence \(\lambda_j\) does not depend on the choice of the units.
+In the proof of Lemma~\ref{functor}, we use \(g_J\) and \(g_{\mathfrak r}\) to rescale the families \((\xi,\eta)\) of that proof, which satisfy \(\eta_\gamma=\alpha_\gamma\xi_\gamma\) for every edge \(\gamma\).
+After this rescaling, the coefficient on each edge of \(\Phi\) becomes \(1\), and that on each edge \(\gamma_j\) outside \(\Phi\) becomes \(\lambda_j\).
+
+Let \(\Psi\subseteq\C^{\cE}\times\C^{\cE}\) be the space of the pairs \((\xi,\eta)\) with
+\begin{equation}\label{conditions}
+	(\xi_\gamma)_{\gamma\in\cE(J)}\in\operatorname{im}\psi_J,\qquad
+	\sum_{\gamma\in\cE(\mathfrak r)}\sgn_\gamma\eta_\gamma=0,\qquad
+	\eta_\gamma=\xi_\gamma\quad(\gamma\in\Phi)
+\end{equation}
+for all left vertices \(J\) and all right vertices \(\mathfrak r\).
+The first two conditions in \eqref{conditions} are the conditions at the left and the right vertices, and the third is the rescaled condition on the edges of \(\Phi\).
+Let \(\pr:\Psi\to\C^{2m}\) be the projection to the coordinates \(\xi_j=\xi_{\gamma_j}\) and \(\eta_j=\eta_{\gamma_j}\) in the order \(\xi_1,\eta_1,\ldots,\xi_m,\eta_m\).
+We set
+\[
+	\cW=\operatorname{im}\pr,\qquad
+	\ell=\dim\cW,\qquad
+	\mu=\sum_J\dim\ker\psi_J+\dim\ker\pr .
+\]
+We define a map \(\Omega:\cW\otimes_\C R'\to(R')^m\) by \((\xi_j,\eta_j)_j\mapsto(\eta_j-\lambda_j\xi_j)_j\).
+The data \(\mathcal G\), \(\Psi\), \(\cW\), \(\ell\) and \(\mu\) depend only on \(\mathsf Z\), the forms \(\psi_{v,k}\), the spanning forest \(\Phi\) and the set of the pairs \((i,v)\) with \(v\in V_\Sigma\) and \(\alpha_{iv}\ne0\).
+For a fixed set of these pairs and fixed choices of \(\psi_{v,k}\) and \(\Phi\), the basis of \(E\otimes_RR'\) enters \(\Omega\) only through \(\lambda_1,\ldots,\lambda_m\).
+
+\begin{lemma}\label{functor}
+	For every \(R'\)-module \(W\), we have an isomorphism natural in \(W\)
+	\[
+		\ker(d^z\otimes_RW)\simeq W^\mu\oplus\ker(\Omega\otimes_{R'}W).
+	\]
+\end{lemma}
+
+\begin{proof}
+	First, for \(\omega\in\mathsf Z\otimes_\C\w^DE^*\otimes_RW\), let \(\zeta_J\in\mathsf Z\otimes_\C W\) be the elements with \(\omega=\sum_Jf_J^*\otimes\zeta_J\).
+	For \(\gamma=(v,J',k,i)\), we have \(\iota_{f_i}f^*_{J'\cup\{i\}}=\sgn_\gamma f^*_{J'}\), and \(\iota_v=\sum_i\alpha_{iv}\iota_{f_i}\).
+	Since \(\psi_{v,1},\ldots,\psi_{v,n_v}\) vanish on \(\mathsf Z(V\setminus\{v\})\) and induce a basis of the dual space of \(\mathsf Z/\mathsf Z(V\setminus\{v\})\), the conditions of Lemma~\ref{contraction} are
+	\[
+		\sum_{\gamma\in\cE(\mathfrak r)}\sgn_\gamma\alpha_\gamma\psi_{v,k}(\zeta_{J'\cup\{i\}})=0\quad\text{in }W
+	\]
+	for every right vertex \(\mathfrak r=(v,J',k)\), where \(\gamma=(v,J',k,i)\).
+	These conditions involve \(\zeta_J\) only through \(\xi_\gamma=\psi_{v,k}(\zeta_J)\) for \(\gamma\in\cE(J)\).
+	Next, we choose \(\C\)-linear sections \(\operatorname{im}\psi_J\to\mathsf Z\) of \(\psi_J\).
+	Then the elements \(\omega\) satisfying these conditions form a module isomorphic to the direct sum of \(\bigoplus_J\ker\psi_J\otimes_\C W\) and a module of families \((\xi,\eta)\) with values in \(W\).
+	The families in the second summand are those satisfying the first two conditions of \eqref{conditions} and \(\eta_\gamma=\alpha_\gamma\xi_\gamma\) for all \(\gamma\).
+	We apply the substitution \(\xi_\gamma\mapsto g_J^{-1}\xi_\gamma\) for \(\gamma\in\cE(J)\) and \(\eta_\gamma\mapsto g_{\mathfrak r}^{-1}\eta_\gamma\) for \(\gamma\in\cE(\mathfrak r)\).
+	This substitution preserves the first two conditions, and it turns the conditions \(\eta_\gamma=\alpha_\gamma\xi_\gamma\) into \(\eta_\gamma=\xi_\gamma\) for \(\gamma\in\Phi\) and \(\eta_j=\lambda_j\xi_j\) for \(1\le j\le m\).
+	Finally, since \eqref{conditions} has coefficients in \(\C\), the families satisfying \eqref{conditions} with values in \(W\) form \(\Psi\otimes_\C W\).
+	A \(\C\)-linear section of \(\pr\) gives \(\Psi\simeq\ker\pr\oplus\cW\), and the conditions \(\eta_j=\lambda_j\xi_j\) involve only the second summand.
+	Hence, naturally in \(W\),
+	\[
+		\ker(d^z\otimes_RW)\simeq\Bigl(\bigoplus_J\ker\psi_J\oplus\ker\pr\Bigr)\otimes_\C W\oplus\ker(\Omega\otimes_{R'}W),
+	\]
+	and the first summand is \(W^\mu\).
+\end{proof}
+
+We choose a basis of \(\cW\), and we let \(\mathsf B\) be the \(2m\times\ell\) matrix of the coordinates of its members, with the rows in the order \(\xi_1,\eta_1,\ldots,\xi_m,\eta_m\).
+Thus the row \(2j-1\) of \(\mathsf B\) is the row of \(\xi_j\), which appears in \eqref{conditions} at the left vertex \(J_j\) of \(\gamma_j\), and the row \(2j\) is the row of \(\eta_j\), which appears at the right vertex \(\mathfrak r_j\).
+Let \(\mathsf B_k\) be the row \(k\) of \(\mathsf B\), and let \(\mathsf Q\) be the \(m\times\ell\) matrix over \(R'\) with the rows
+\[
+	\mathsf Q_j=\mathsf B_{2j}-\lambda_j\mathsf B_{2j-1}\qquad(1\le j\le m),
+\]
+which is the matrix of \(\Omega\).
+In the proof of Theorem~\ref{scheme}, we obtain the ideals of minors of \(d^z\) from those of \(\mathsf Q\) by Lemmas~\ref{fitting} and~\ref{functor}.
+If the rows are numbered from \(0\) and \(\mathsf B_k\) denotes the row \(k\) of \(\mathsf B\) in this numbering, the row \(j-1\) of \(\mathsf Q\) is \(\mathsf B_{2j-1}-\lambda_j\mathsf B_{2j-2}\).
+In the numbering from \(1\), if the roles of the two rows of each pair are exchanged, \(\lambda_j\) must be replaced by \(\lambda_j^{-1}\), and the rows become \(\mathsf B_{2j-1}-\lambda_j^{-1}\mathsf B_{2j}=-\lambda_j^{-1}\mathsf Q_j\).
+The matrix with these rows has the same ideals of minors as \(\mathsf Q\).
+
+In Proposition~\ref{order}, we obtain the ideals of minors of \(\mathsf Q\) by evaluating derivatives of the following polynomials at \((\lambda_j)_j\).
+For disjoint \(S_2,S_1\subseteq[m]\) with \(2|S_2|+|S_1|=\ell\) and \(S'\subseteq S_1\), let \(\mathsf b(S_2,S_1,S')\) be the \(\ell\)-minor of \(\mathsf B\) with the following rows, taken in the order of \(\mathsf B\).
+These rows are the rows of \(\xi_j\) and \(\eta_j\) for \(j\in S_2\), the rows of \(\xi_j\) for \(j\in S'\) and the rows of \(\eta_j\) for \(j\in S_1\setminus S'\).
+In independent variables \(y_1,\ldots,y_m\), we define polynomials \(\Pi_{S_2S_1}(y)\) by
+\[
+	\Pi_{S_2S_1}(y)=\sum_{S'\subseteq S_1}(-1)^{|S'|}\mathsf b(S_2,S_1,S')\,y^{S'},\qquad y^{S'}=\prod_{j\in S'}y_j .
+\]
+For \(\tau=(S_2,S_1,S_0)\) with disjoint \(S_2,S_1\subseteq[m]\), \(2|S_2|+|S_1|=\ell\) and \(S_0\subseteq S_1\), we set
+\begin{equation}\label{derivatives}
+	\Pi_\tau=\Bigl[\Bigl(\prod_{j\in S_0}\frac{\partial}{\partial y_j}\Bigr)\Pi_{S_2S_1}(y)\Bigr]_{y=(\lambda_1,\ldots,\lambda_m)}\in R',
+	\qquad
+	|\tau|=|S_2|+|S_0| .
+\end{equation}
+We differentiate with respect to the independent variables before we substitute the products \(\lambda_j\), which may coincide as elements of \(R'\).
+For \(\ell=0\), the only index is \(\tau=(\eps,\eps,\eps)\), with \(\Pi_\tau=1\) and \(|\tau|=0\).
+For a field \(\kappa\supseteq\C\), a polynomial \(\Pi\) over \(\C\) and a point \(c\) of \(\kappa^m\), let \(\ord_c\Pi\) be the least degree of a nonzero term of \(\Pi(c+y)\in\kappa[y]\), with \(\ord_c\Pi=\infty\) if \(\Pi(c+y)=0\).
+Since \(\Pi_{S_2S_1}\) has degree at most one in each variable, we have \(\Pi_{S_2S_1}(c+y)=\sum_{S_0\subseteq S_1}\bigl[\bigl(\prod_{j\in S_0}\partial/\partial y_j\bigr)\Pi_{S_2S_1}\bigr](c)\,y^{S_0}\).
+
+\begin{proposition}\label{order}
+	Let \(\mathfrak p\) be a prime ideal of \(R'\), let \(\lambda(\mathfrak p)\) be the image of \((\lambda_j)_j\) in \(\kappa(\mathfrak p)^m\), and set \(k_z(\mathfrak p)=\dim_{\kappa(\mathfrak p)}\ker(d^z\otimes_R\kappa(\mathfrak p))\).
+	Then
+	\[
+		k_z(\mathfrak p)-\mu
+		=\ell-\rk_{\kappa(\mathfrak p)}\mathsf Q(\mathfrak p)
+		=\min\{|\tau|:\Pi_\tau\notin\mathfrak p\}
+		=\min_{S_2,S_1}\bigl(|S_2|+\ord_{\lambda(\mathfrak p)}\Pi_{S_2S_1}\bigr),
+	\]
+	where \(\mathsf Q(\mathfrak p)\) is the image of \(\mathsf Q\) over \(\kappa(\mathfrak p)\).
+	Moreover, for every integer \(m'\), the elements \(\Pi_\tau\) with \(|\tau|\le m'\) generate the ideal \(\cI_{\ell-m'}(\mathsf Q)\) of \(R'\).
+\end{proposition}
+
+\begin{proof}
+	First, by Lemma~\ref{functor} for \(W=\kappa(\mathfrak p)\), we have \(k_z(\mathfrak p)=\mu+\dim\ker(\Omega\otimes\kappa(\mathfrak p))=\mu+\ell-\rk\mathsf Q(\mathfrak p)\).
+	Next, we show the last assertion.
+	Let \(\mathsf B_\lambda\) be the matrix over \(R'\) obtained from \(\mathsf B\) by replacing each row \(\mathsf B_{2j}\) by \(\mathsf Q_j\).
+	Since \(\mathsf B_\lambda\) is obtained from \(\mathsf B\) by invertible row operations over \(R'\) and \(\mathsf B\) has a left inverse over \(\C\), the matrix \(\mathsf B_\lambda\) has a left inverse \(\mathsf L\) over \(R'\).
+	For \(\tau=(S_2,S_1,S_0)\), let \(q_\tau\) be the \(\ell\)-minor of \(\mathsf B_\lambda\) with the rows \(\mathsf B_{2j-1},\mathsf Q_j\) for \(j\in S_2\), \(\mathsf B_{2j-1}\) for \(j\in S_0\) and \(\mathsf Q_j\) for \(j\in S_1\setminus S_0\), taken in the order of \(\mathsf B_\lambda\).
+	These are all the \(\ell\)-minors of \(\mathsf B_\lambda\), and \(q_\tau\) has exactly \(|\tau|\) rows of the form \(\mathsf B_{2j-1}\).
+	For \(j\in S_2\), we replace \(\mathsf Q_j\) with \(\mathsf B_{2j}\) by a row operation, and for \(j\in S_1\setminus S_0\), we expand \(\mathsf Q_j=\mathsf B_{2j}-\lambda_j\mathsf B_{2j-1}\) by multilinearity.
+	We obtain
+	\[
+		q_\tau=\sum_{S_0\subseteq S'\subseteq S_1}(-\lambda)^{S'\setminus S_0}\mathsf b(S_2,S_1,S')=(-1)^{|S_0|}\Pi_\tau,
+	\]
+	where \((-\lambda)^{S''}=\prod_{j\in S''}(-\lambda_j)\).
+	By the Laplace expansion along the rows \(\mathsf Q_j\), \(q_\tau\in\cI_{\ell-|\tau|}(\mathsf Q)\).
+	Conversely, suppose that \(0\le m'<\ell\).
+	We take an \((\ell-m')\)-minor of \(\mathsf Q\) with a set \(\Xi\) of columns.
+	Up to sign, it is the determinant of the \(\ell\times\ell\) matrix formed by its \(\ell-m'\) rows of \(\mathsf Q\) and the unit rows \(\mathbf e_c\) for \(c\notin\Xi\).
+	Since \(\mathbf e_c=(\mathbf e_c\mathsf L)\mathsf B_\lambda\) is a linear combination of the rows of \(\mathsf B_\lambda\), the multilinear expansion in these \(m'\) rows expresses the minor as a linear combination of the minors \(q_\tau\) with at most \(m'\) rows of the form \(\mathsf B_{2j-1}\).
+	For \(m'\ge\ell\), the Cauchy--Binet formula for \(\det(\mathsf L\mathsf B_\lambda)=1\) shows that the elements \(q_\tau\) generate the unit ideal.
+	For \(m'<0\), we have \(\cI_{\ell-m'}(\mathsf Q)=0\), and the elements \(\Pi_\tau\) with \(|\tau|\le m'\) generate the zero ideal.
+	This proves the last assertion.
+	Finally, we show the second and the third equalities.
+	If an \(\ell\)-minor of \(\mathsf B_\lambda\otimes\kappa(\mathfrak p)\) is nonzero, then its \(\ell\) rows are linearly independent, and hence the minor uses at most \(\rk\mathsf Q(\mathfrak p)\) rows of the form \(\mathsf Q_j\) and at least \(\ell-\rk\mathsf Q(\mathfrak p)\) rows of the form \(\mathsf B_{2j-1}\).
+	Since \(\mathsf B_\lambda\otimes\kappa(\mathfrak p)\) is injective, its rows span a space of dimension \(\ell\).
+	Choosing \(\rk\mathsf Q(\mathfrak p)\) linearly independent rows of the form \(\mathsf Q_j\) and completing them by rows of the form \(\mathsf B_{2j-1}\) to a basis of the row space, we obtain a nonzero \(\ell\)-minor with exactly \(\ell-\rk\mathsf Q(\mathfrak p)\) rows of the form \(\mathsf B_{2j-1}\).
+	Hence \(\min\{|\tau|:q_\tau\notin\mathfrak p\}=\ell-\rk\mathsf Q(\mathfrak p)\), and the last equality follows from the expansion of \(\Pi_{S_2S_1}(\lambda(\mathfrak p)+y)\) before the proposition.
+\end{proof}
+
+\subsection{Ideals of minors of the Koszul differential}
+For \(0\le p<D\), the Koszul differential \(\delta:K_{p+1}(\Theta;M_R)_D\to K_p(\Theta;M_R)_D\) is the differential of \(\cK_D\) in degree \(z=D-p-1\), and \(d^z\) is the differential of \(\cC^D\) in the same degree, where \(\cC^D\to\cK_D\) is the chain homotopy equivalence of Theorem~\ref{link}.
+
+\begin{theorem}\label{scheme}
+	Suppose that \(R\) is an integral domain and that \eqref{split} holds, let \(0\le p<D\le e\), and set \(z=D-p-1\).
+	Let \(\rho\) be the generic rank of the Koszul differential \(\delta:K_{p+1}(\Theta;M_R)_D\to K_p(\Theta;M_R)_D\).
+	Let \(g\in R\setminus\{0\}\), take a basis of \(E\otimes_RR_g\) satisfying \eqref{units}, and let \(\Pi_\tau\in R_g\) be the elements defined in \eqref{derivatives} for \(\mathsf T^z\) and \(R'=R_g\), with any choice of the forms \(\psi_{v,k}\), the spanning forest \(\Phi\) and the basis of \(\cW\).
+	Some \(\Pi_\tau\) is nonzero by Proposition~\ref{order} for \(m'\ge\ell\), and we set \(m_0=\min\{|\tau|:\Pi_\tau\ne0\}\).
+	Then for every integer \(j\), we have
+	\begin{equation}\label{ideals}
+		(\Pi_\tau:|\tau|\le m_0+j-1)=\cI_{\rho-j+1}(\delta)R_g .
+	\end{equation}
+\end{theorem}
+
+\begin{proof}
+	Since an equality of ideals of \(R_g\) holds if it holds after localization at every prime ideal, we can replace \(R_g\) by its localization \(\cO\) at a prime ideal.
+	We replace the basis of \(E\otimes_RR_g\), the products \(\lambda_j\) and the elements \(\Pi_\tau\) by their images over \(\cO\).
+	The number \(m_0\) does not change, since \(R_g\to\cO\) is injective.
+	The ring \(\cO\) is a local domain.
+	Let \(\rho'\) be the generic rank of \(d^z\), and note that \(\cC^D_z\) has rank \(b_z\) as in Corollary~\ref{counts}.
+	By Proposition~\ref{order} for the prime ideal zero, we have
+	\begin{equation}\label{generic}
+		b_z-\rho'=k_z(0)=\mu+m_0 .
+	\end{equation}
+	We apply Lemma~\ref{fitting} to \(f=d^z\otimes_R\cO\) and \(f'=0\oplus\Omega:\cO^\mu\oplus(\cW\otimes_\C\cO)\to\cO^m\), using Lemma~\ref{functor} for \(R'=\cO\), which gives an isomorphism natural in the \(\cO\)-module \(W\).
+	Since the source of \(f'\) has rank \(\mu+\ell\) and \(\cI_i(0\oplus\Omega)=\cI_i(\mathsf Q)\), we obtain \(\cI_{b_z-k}(d^z)=\cI_{\mu+\ell-k}(\mathsf Q)\) for \(k\in\Z\), and Proposition~\ref{order} gives
+	\[
+		\cI_i(d^z)=\cI_{\ell-b_z+\mu+i}(\mathsf Q)=(\Pi_\tau:|\tau|\le b_z-\mu-i)\qquad(i\in\Z).
+	\]
+	By Theorem~\ref{link}, the complexes \(\cC^D\otimes_R\cO\) and \(\cK_D\otimes_R\cO\) are chain homotopy equivalent, and they consist of finitely generated free \(\cO\)-modules.
+	Lemma~\ref{minors} gives \(\cI_i(\delta)=\cI_{i-\rho+\rho'}(d^z)\), and with \eqref{generic} we obtain
+	\[
+		\cI_{\rho-j+1}(\delta)=\cI_{\rho'-j+1}(d^z)=(\Pi_\tau:|\tau|\le b_z-\mu-\rho'+j-1)=(\Pi_\tau:|\tau|\le m_0+j-1).
+		\qedhere
+	\]
+\end{proof}
+
+When \(R\) is an integral domain, for \(p\ge0\), \(D\ge0\) and \(j\ge1\), we set \(\cJ_{p,j}(M,D)=\cI_{\rho-j+1}(\delta)\), an ideal of \(R\), where \(\rho\) is the generic rank of \(\delta:K_{p+1}(\Theta;M_R)_D\to K_p(\Theta;M_R)_D\).
+By Lemma~\ref{frame}, \(\Spec R\) is covered by the open sets \(\Spec R_g\) for which \(E\otimes_RR_g\) has a basis as in Theorem~\ref{scheme}, and \eqref{ideals} determines \(\cJ_{p,j}(M,D)\) for \(0\le p<D\le e\).
+
+\begin{remark}\label{scheme:range}
+	In the remaining cases, \(\cJ_{p,j}(M,D)=R\) for \(j\ge1\), and the ideals \(\cI_i(\delta)\) are \(R\) for \(i\le\rho\) and zero for \(i>\rho\).
+	If \(p\ge D\), then the source \(K_{p+1}(\Theta;M_R)_D=(M_R)_{(D-p-1)}\otimes\w^{p+1}E^*\) is zero, and \(\rho=0\).
+	If \(D>e\), then \(\cK_D\) is contractible by Theorem~\ref{link}~(3).
+	Over the local ring \(\cO\) of \(R\) at a prime ideal, we can decompose a contractible bounded complex of finitely generated free \(\cO\)-modules into a direct sum of complexes \(\cO\xrightarrow{1}\cO\), as in the proof of Lemma~\ref{minors} for \(\cK'=0\).
+	Hence, after a change of bases, \(\delta\otimes_R\cO\) is the block sum of an identity matrix of size \(\rho\) and a zero matrix.
+\end{remark}
+
+\begin{remark}\label{scheme:content}
+	Theorem~\ref{scheme} shows that, after the choice of a basis of \(E\otimes_RR_g\), the ideals of minors of \(\delta\) depend on the columns only through the products \(\lambda_1,\ldots,\lambda_m\) and the set of the pairs \((i,v)\) with \(v\in V_\Sigma\) and \(\alpha_{iv}\ne0\).
+	The polynomials \(\Pi_{S_2S_1}\) depend on the basis of \(E\otimes_RR_g\), the spanning forest \(\Phi\), the forms \(\psi_{v,k}\) and the basis of \(\cW\).
+	A change of the basis of \(\cW\) multiplies all the polynomials \(\Pi_{S_2S_1}\) by one nonzero constant and does not change \(\mu\), \(\ell\) or \(m_0\).
+	The numbers \(\mu\), \(\ell\) and \(m_0\) can change with the basis of \(E\otimes_RR_g\), as in Example~\ref{example}, but \(\mu+m_0=k_z(0)\) does not depend on any of these choices.
+	The ideals \(\cJ_{p,j}(M,D)\) do not depend on these choices or on the maps \eqref{sdr}, since these ideals are defined by \(\delta\).
+	The numbers \(k_z(\mathfrak p)\) do not depend on these choices or on the maps \eqref{sdr} either, since the numbers \(b_z\) do not and the dimensions of the cohomology of \(\cC^D\otimes\kappa(\mathfrak p)\) are those of the Koszul homology by Theorem~\ref{link}.
+	Here \(k_z(\mathfrak p)=\dim H^z(\cC^D\otimes\kappa(\mathfrak p))+b_{z-1}-k_{z-1}(\mathfrak p)\) with \(k_{-1}(\mathfrak p)=0\).
+	For a basis of \(E\otimes_RR'\) satisfying \eqref{units}, the pairs \((i,v)\) with \(v\in V_\Sigma\) and \(\alpha_{iv}\ne0\) form the same set at all points of \(\Spec R'\).
+	If we choose a separate basis on each fiber, for instance the standard basis of \(\C^e\) at every matrix \(X\), this set can change from point to point.
+	Then a jump of \(k_z\) can appear in \(\mu\) instead of \(\ell-\rk\mathsf Q\).
+\end{remark}
+
+\begin{corollary}\label{drop}
+	Under the assumptions of Theorem~\ref{scheme}, let \(\mathfrak p\) be a prime ideal of \(R\), and let \(\rho(\mathfrak p)\) be the rank of \(\delta\otimes_R\kappa(\mathfrak p)\).
+	Then
+	\[
+		\rho-\rho(\mathfrak p)=\#\{j\ge1:\cJ_{p,j}(M,D)\subseteq\mathfrak p\}=k_z(\mathfrak p)-k_z(0).
+	\]
+	If \(g\notin\mathfrak p\), then this number is \(\min\{|\tau|:\Pi_\tau\notin\mathfrak pR_g\}-m_0\).
+\end{corollary}
+
+\begin{proof}
+	Since \(\cI_i(\delta)\subseteq\mathfrak p\) if and only if \(i>\rho(\mathfrak p)\), the definition \(\cJ_{p,j}(M,D)=\cI_{\rho-j+1}(\delta)\) gives \(\cJ_{p,j}(M,D)\subseteq\mathfrak p\) if and only if \(j\le\rho-\rho(\mathfrak p)\).
+	The first equality follows, since \(\rho(\mathfrak p)\le\rho\).
+	Lemma~\ref{minors} over \(R_{\mathfrak p}\) gives \(\rho-\rho(\mathfrak p)=\rho'-\rk(d^z\otimes\kappa(\mathfrak p))=k_z(\mathfrak p)-k_z(0)\), where \(\rho'\) is the generic rank of \(d^z\), and the last assertion follows from Proposition~\ref{order} and \eqref{generic}.
+\end{proof}
+
+\begin{corollary}\label{jets}
+	We take \(R=\C[[u]]\).
+	Suppose that \eqref{split} holds, let \(0\le p<D\le e\), and let \(\rho\) be as in Theorem~\ref{scheme}.
+	For \(1\le j\le\rho+1\), let \(o_j\) be the integer with \(\cJ_{p,j}(M,D)=(u^{o_j})\).
+	\begin{enumerate}
+		\item The torsion submodule of \(H_p(\Theta;M_R)_D\) is isomorphic to \(\bigoplus_{j=1}^\rho R/(u^{o_j-o_{j+1}})\), and \(\rho-\rho(u)\) is the number of \(j\) with \(o_j>o_{j+1}\), where \(\rho(u)\) is the rank of \(\delta\) modulo \(u\).
+		\item Suppose that \(p=0\).
+		      For \(m'\ge1\), the image of the reduction map
+		      \[
+			      \Hom_R\bigl(H_0(\Theta;M_R)_D,R/(u^{m'})\bigr)\longrightarrow\Hom_\C\bigl(H_0(\Theta;M_\C)_D,\C\bigr)
+		      \]
+		      has dimension \(h^{\mathrm{gen}}+\#\{j\le\rho:o_j-o_{j+1}\ge m'\}\), where \(h^{\mathrm{gen}}=\dim_{\C((u))}H_0(\Theta;M_{\C((u))})_D\).
+	\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+	By the Smith normal form, \(\delta\) has the invariant factors \(u^{\vartheta_1},\ldots,u^{\vartheta_\rho}\) with \(0\le\vartheta_1\le\cdots\le\vartheta_\rho\), and \(o_j=\vartheta_1+\cdots+\vartheta_{\rho-j+1}\).
+	Hence \(o_j-o_{j+1}=\vartheta_{\rho-j+1}\) for \(1\le j\le\rho\), and the torsion submodule of \(\coker\delta\) is \(\bigoplus_iR/(u^{\vartheta_i})\).
+	Let \(\delta'\) be the differential from \(K_p(\Theta;M_R)_D\) to \(K_{p-1}(\Theta;M_R)_D\).
+	Since \(H_p(\Theta;M_R)_D=\ker\delta'/\operatorname{im}\delta\), we have \((\coker\delta)/H_p(\Theta;M_R)_D\simeq\operatorname{im}\delta'\), which is torsion-free.
+	Hence \(\coker\delta\) and \(H_p(\Theta;M_R)_D\) have the same torsion submodule, and by the Smith normal form, \(\rho-\rho(u)\) is the number of positive \(\vartheta_i\), which is the number of \(j\) with \(o_j>o_{j+1}\).
+	This proves (1).
+	For (2), \(H_0(\Theta;M_R)_D=\coker\delta\simeq R^{h^{\mathrm{gen}}}\oplus\bigoplus_iR/(u^{\vartheta_i})\), where the rank of the free part is \(h^{\mathrm{gen}}\) since \(\coker\delta\otimes_R\C((u))=H_0(\Theta;M_{\C((u))})_D\).
+	Since \(H_0(\Theta;M_R)_D\otimes_R\C=H_0(\Theta;M_\C)_D\), the target of the map in (2) is \(\Hom_R(H_0(\Theta;M_R)_D,R/(u))\), and this map is the direct sum of the maps induced by \(R/(u^{m'})\to R/(u)\) on the summands of this decomposition.
+	For each of the \(h^{\mathrm{gen}}\) summands \(R\), the map \(R/(u^{m'})\to R/(u)\) is surjective, and these summands contribute \(h^{\mathrm{gen}}\) to the dimension of the image.
+	For the summand \(R/(u^{\vartheta_i})\), the image of \(\Hom_R(R/(u^{\vartheta_i}),R/(u^{m'}))=u^{\max(m'-\vartheta_i,0)}R/(u^{m'})\) is \(\C\) if \(\vartheta_i\ge m'\) and zero otherwise.
+	Hence the image has dimension \(h^{\mathrm{gen}}+\#\{i:\vartheta_i\ge m'\}\), which is \(h^{\mathrm{gen}}+\#\{j\le\rho:o_j-o_{j+1}\ge m'\}\) since \(o_j-o_{j+1}=\vartheta_{\rho-j+1}\).
+\end{proof}
+
+\section{Specialization of the columns}\label{sec:special}
+Corollary~\ref{drop} and Remark~\ref{scheme:range} express the rank drop of each Koszul differential at a prime ideal in terms of the ideals \(\cJ_{p,j}(M,D)\).
+In this section, we use these rank drops to determine how specialization changes the numbers of Section~\ref{sec:matrices} and the ranks of the differentials of the spectral sequence of the filtration.
+
+Let \(Z\) be an irreducible affine variety over \(\C\).
+We take for \(R\) the coordinate ring of \(Z\).
+By a point of \(Z\), we mean a closed point \(x\) of \(Z\), and then \(\kappa(x)=\C\).
+For every exponent lattice \(\Lambda\) supporting a nonzero solution, we take a finitely generated projective \(R\)-module \(E\) of rank \(e\) and elements \(a'_v\in E\) for \(v\in V\).
+We assume that, for every \(F\in\Delta\) and every point \(x\in Z\), the elements \(a'_v\) with \(v\in F\) have linearly independent images in \(E\otimes_R\kappa(x)\).
+Near each point and for every \(F\in\Delta\), the map \(R^F\to E\) of \eqref{split} has an invertible \(|F|\)-minor in a local basis of \(E\), and hence this map is locally a split injection with a locally free cokernel.
+Hence the cokernel is projective, and the map splits.
+Thus \eqref{split} holds for \(\Sigma=\Delta\), and hence for every pair of subcomplexes of \(\Delta\).
+For a point \(x\in Z\), we define the integers \(c_p(r,r';D)(x)\), \(h_r(D)(x)\), \(C_q(x)\) and the polynomial \(P(x)\) as in Section~\ref{sec:matrices}, with the forms \(\Theta(x)\) given by the images of \(a'_v\) in \(E\otimes_R\kappa(x)\simeq\C^e\).
+For an affine open subset \(Z\) of \(\cU\) with \(E=R^d/RX_U\) and \(a'_v\) the image of \(x_v\), these integers and this polynomial are those of Section~\ref{sec:matrices}.
+
+Since the terms of the Koszul complexes are finitely generated projective \(R\)-modules, each \(c_p(r,r';D)\) is upper semicontinuous on \(Z\).
+It is constant on a dense open subset, and we call this constant its generic value.
+There are finitely many exponent lattices supporting a nonzero solution (Section~\ref{sec:data}) and finitely many relevant indices \(p\), \(r\), \(r'\) and \(D\le e\).
+Hence all the functions \(c_p(r,r';D)\) are constant on one dense open subset, and these functions vanish for \(D>e\) by Theorem~\ref{link}~(3).
+For a function \(f\) with a generic value \(f_{\mathrm{gen}}\), we set \(\Delta_xf=f(x)-f_{\mathrm{gen}}\).
+For \(p\ge0\), \(-1\le r\le r'\le e\) and \(D\ge0\), let \(\delta_p\) be the Koszul differential \(K_{p+1}(\Theta;(N_{r'}/N_r)_R)_D\to K_p(\Theta;(N_{r'}/N_r)_R)_D\), and set \(\nu_p(r,r';D)(x)=\rho-\rk\delta_p(x)\), where \(\rho\) is the generic rank of \(\delta_p\) and \(\delta_p(x)=\delta_p\otimes_R\kappa(x)\).
+We set \(\nu_p(r,r';D)=0\) and \(c_p(r,r';D)=0\) for \(p<0\).
+
+\begin{theorem}\label{jump}
+	Let \(x\) be a point of \(Z\).
+	\begin{enumerate}
+		\item For a fixed \(\Lambda\), \(-1\le r\le e\) and \(D\ge0\), we have \(\Delta_xh_r(D)=\nu_0(r,e;D)(x)\ge0\).
+		      The number \(\Delta_xh_r(D)\) vanishes if \(D=0\), \(D>e\) or \(r\ge D\), and for \(0<D\le e\) it is the number of \(j\ge1\) such that \(\cJ_{0,j}(N/N_r,D)\) is contained in the maximal ideal of \(x\).
+		\item We have \(\Delta_xC_q\ge0\) for all \(q\ge0\), and
+		      \[
+			      \Delta_xP=\sum_\Lambda\sum_{0<D\le e}\Bigl(\nu_0(-1,e;D)(x)\,t^D+(1-t)\sum_{0\le r<D}\nu_0(r,e;D)(x)\,t^{D-r-1}\Bigr).
+		      \]
+	\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+	Since \(\dim K_0\) does not depend on \(x\), we have \(\Delta_xh_r(D)=\nu_0(r,e;D)(x)\).
+	For \(D=0\), we have \(K_1=0\).
+	For \(D>e\), the differential \(\delta_0\) has constant rank by Theorem~\ref{link}~(3).
+	For \(r\ge D\), we have \((N/N_r)_{(D)}=0\), since every monomial of degree \(D\) with support \(G\in\Delta\setminus\Gamma\) satisfies \(|G|_\Gamma\le|G|\le D\le r\).
+	For \(0<D\le e\), the description by the ideals \(\cJ_{0,j}\) follows from Corollary~\ref{drop} for \(p=0\), \(M=N/N_r\) and the maximal ideal of \(x\).
+	This proves (1).
+	By \eqref{cum} and (1), \(\Delta_xC_q=\sum_\Lambda\sum_D\Delta_xh_{D-q-1}(D)\ge0\).
+	By \eqref{cum} and \(\Delta_xh_D(D)=0\), we have
+	\[
+		\Delta_xP=\sum_\Lambda\sum_D\Bigl(\Delta_xh_{-1}(D)t^D+\sum_{0\le r<D}\Delta_xh_r(D)\bigl(t^{D-r-1}-t^{D-r}\bigr)\Bigr),
+	\]
+	which gives (2) by (1).
+\end{proof}
+
+\begin{remark}\label{jump:consequences}
+	By \eqref{cum}, we have \(\Delta_xP=(1-t)\sum_{q\ge0}\Delta_xC_q\,t^q\) as formal power series, and the numbers \(\Delta_xC_q\) are nonnegative by Theorem~\ref{jump}.
+	Since \(\sum_{q=0}^d\Delta_xC_q\) is a linear combination with positive integral coefficients of all the numbers \(\nu_0(r,e;D)(x)\) with \(-1\le r<D\le e\), the condition \(\Delta_xP=0\) is equivalent to the vanishing of \(\nu_0(r,e;D)(x)\) for all \(\Lambda\), \(r\) and \(D\).
+	If \(\Delta_xP\) vanishes at \(t=1\), then \(\Delta_xC_q=0\) for large \(q\), and if moreover \(\Delta_xP\ne0\), then for the largest \(q\) with \(\Delta_xC_q>0\), the coefficient of \(t^{q+1}\) in \(\Delta_xP\) is \(-\Delta_xC_q<0\), and the derivative of \(\Delta_xP\) at \(t=1\) is \(-\sum_q\Delta_xC_q<0\).
+\end{remark}
+
+\subsection{The spectral sequence of the filtration}
+Theorem~\ref{jump} uses only the quotients \(N/N_r\).
+In this subsection, we determine how specialization changes the ranks of the differentials of the spectral sequence of the filtration, using the numbers \(\nu_p(r,r';D)\) for all the quotients \(N_{r'}/N_r\).
+We fix \(\Lambda\) and \(D\), and we set \(c_p(r,r')=c_p(r,r';D)\) and \(\nu_p(r,r')=\nu_p(r,r';D)\).
+At a point \(x\in Z\), the complex \(K_\bullet(\Theta(x);N)_D\) is filtered by the subcomplexes \(K_\bullet(\Theta(x);N_r)_D\) for \(-1\le r\le e\), and we denote the pages of the spectral sequence of this filtration by \(\mathrm E^k\).
+The page \(\mathrm E^1\) consists of the spaces \(H_p(\Theta(x);N_r/N_{r-1})_D\).
+For \(-1\le r\le r'\le e\), let \(\varrho_p(r,r')\) be the rank of the map \(H_p(\Theta(x);N_r)_D\to H_p(\Theta(x);N_{r'})_D\), with \(\varrho_p=0\) for \(p<0\).
+For a vector \(c\) of \(K_\bullet(\Theta(x);N)_D\), the filtration index of \(c\) is the least \(r\) with \(c\in K_\bullet(\Theta(x);N_r)_D\).
+For \(0\le i<j\le e\), let \(n_p(i,j)\) be the rank of the differential on \(\mathrm E^{j-i}\) from the filtration index \(j\) in homological degree \(p+1\) to the filtration index \(i\) in homological degree \(p\).
+
+We use the following lemma to relate the ranks \(\varrho_p(r,r')\) to the ranks \(n_p(i,j)\).
+
+\begin{lemma}\label{pairs}
+	Let \(\mathbf K\) be a bounded complex of finite-dimensional vector spaces over a field, and let \(0=\mathbf K^{-1}\subseteq\mathbf K^0\subseteq\cdots\subseteq\mathbf K^e=\mathbf K\) be subcomplexes.
+	Then each \(\mathbf K_p\) has a basis \(\mathfrak B_p\) with the following properties.
+	\begin{enumerate}
+		\item For every \(r\), the subspace \(\mathbf K^r\cap\mathbf K_p\) is spanned by the members of \(\mathfrak B_p\) which it contains.
+		\item The differential maps each member of \(\mathfrak B_{p+1}\) to zero or to a member of \(\mathfrak B_p\), and distinct members with nonzero images have distinct images.
+	\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+	Let \(\delta\) be the differential of \(\mathbf K\).
+	If \(\mathbf K=0\), there is nothing to prove.
+	We proceed by induction on \(p\), starting from the lowest degree with \(\mathbf K_p\ne0\).
+	The filtration index of a vector \(c\) is the least \(r\) with \(c\in\mathbf K^r\), and we order the members of each basis satisfying (1) by nondecreasing filtration index.
+	We reduce a basis \((y_k)\) of \(\mathbf K_{p+1}\) satisfying (1) by subtracting multiples of earlier members until the nonzero images \(\delta y_k\) have distinct last nonzero coordinates with respect to \(\mathfrak B_p=(\mathfrak b_i)\).
+	For each such \(y_k\), if the last nonzero coordinate of \(\delta y_k\) is at \(\mathfrak b_i\), then the vector \(\delta y_k\) has filtration index equal to that of \(\mathfrak b_i\), and \(\delta\mathfrak b_i=0\) by \(\delta\delta y_k=0\) and (2) in degree \(p\).
+	We replace each such \(\mathfrak b_i\) with \(\delta y_k\), and this replacement preserves (1) and (2) in degree \(p\) and gives (2) in degree \(p+1\).
+\end{proof}
+
+The following description comes from the standard decomposition of a filtered complex of vector spaces into filtered subcomplexes of dimension one or two.
+We apply Lemma~\ref{pairs} to \(\mathbf K=K_\bullet(\Theta(x);N)_D\) with the differential \(\delta\) and \(\mathbf K^r=K_\bullet(\Theta(x);N_r)_D\).
+Then \(\mathbf K\) is the direct sum of filtered subcomplexes, each spanned either by a member \(c\) of the bases \(\mathfrak B_p\) such that \(\delta c=0\) and \(c\) is not the image of a member, or by members \(c'\) and \(c=\delta c'\).
+In the second case, let \(i\le j\) be the filtration indices of \(c\) and \(c'\), respectively.
+For such a pair with \(i<j\), the boundary \(c\) of \(c'\) lies in \(\mathbf K^i\subseteq\mathbf K^{j-k-1}\) for \(k<j-i\), and hence the class of \(c'\) has zero differential on the pages \(\mathrm E^k\) with \(k<j-i\).
+On \(\mathrm E^{j-i}\), the differential maps the class of \(c'\) to the nonzero class of \(c\), and the pair disappears on \(\mathrm E^{j-i+1}\).
+A pair with \(i=j\) disappears on \(\mathrm E^1\).
+For \(0\le i<j\le e\), let \(n'_p(i,j)\) be the number of pairs with \(c\) in homological degree \(p\) and the indices \(i<j\).
+For \(0\le i\le e\), let \(n'_p(i,e+1)\) be the number of members \(c\) spanning the summands of the first case in degree \(p\) with the filtration index \(i\).
+Then
+\begin{equation}\label{barcode}
+	\varrho_p(r,r')=\sum_{i\le r,\ r'<j}n'_p(i,j)\quad(r\le r'),\qquad n_p(i,j)=n'_p(i,j)\quad(0\le i<j\le e).
+\end{equation}
+The second equality of \eqref{barcode} agrees with the description of the classes born at \(i\) and dying at \(j\) in \cite[Theorem~4.4]{rhrs}.
+
+\begin{theorem}\label{bars}
+	Let \(x\) be a point of \(Z\), and fix \(\Lambda\) and \(D\).
+	In (3) and (4), \(\nu_p(r,r')\) denotes \(\nu_p(r,r')(x)\).
+	\begin{enumerate}
+		\item If \(0\le p<D\le e\), then \(\nu_p(r,r')(x)\) is the number of \(j\ge1\) such that \(\cJ_{p,j}(N_{r'}/N_r,D)\) is contained in the maximal ideal of \(x\).
+		      Otherwise, \(\nu_p(r,r')(x)=0\).
+		      If \(D>e\), then \(c_p\), \(\varrho_p\), \(n_p\) and \(\nu_p\) vanish.
+		\item At every point, we have
+		      \begin{align*}
+			      \varrho_p(r,r') & =c_p(-1,r')+c_{p-1}(-1,r)-c_p(r,r')-\varrho_{p-1}(r,r'),              \\
+			      n_p(i,j)        & =\varrho_p(i,j-1)-\varrho_p(i-1,j-1)-\varrho_p(i,j)+\varrho_p(i-1,j).
+		      \end{align*}
+		\item Under specialization, we have
+		      \begin{align*}
+			      \Delta_xc_p(r,r')                  & =\nu_p(r,r')+\nu_{p-1}(r,r'),                         \\
+			      \Delta_x\varrho_p(r,r')            & =\nu_p(-1,r')+\nu_{p-1}(-1,r)-\nu_p(r,r'),            \\
+			      \Delta_xn_p(i,j)                   & =\nu_p(i,j)-\nu_p(i-1,j)-\nu_p(i,j-1)+\nu_p(i-1,j-1), \\
+			      \sum_{r<i<j\le r'}\Delta_xn_p(i,j) & =\sum_{r<i\le r'}\nu_p(i-1,i)-\nu_p(r,r').
+		      \end{align*}
+		\item If \(\Delta_xc_p(i-1,i)=0\) for all \(p\) and \(i\), then \(\sum_{r<i<j\le r'}\Delta_xn_p(i,j)=-\nu_p(r,r')\le0\) for all \(p\), \(r\) and \(r'\).
+	\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+	Assertion (1) follows from Corollary~\ref{drop} for \(M=N_{r'}/N_r\) and the maximal ideal of \(x\) if \(0\le p<D\le e\), and from \(K_{p+1}=0\) if \(p\ge D\).
+	For \(D>e\), the Koszul complexes are exact by Theorem~\ref{link}~(3), and hence the ranks \(\rk\delta_0(x)=\dim K_0\) and \(\rk\delta_p(x)=\dim K_p-\rk\delta_{p-1}(x)\) do not depend on \(x\), and the page \(\mathrm E^1\) vanishes.
+	The long exact homology sequence of \(0\to N_r\to N_{r'}\to N_{r'}/N_r\to0\) gives the first formula of (2), and \eqref{barcode} gives the second.
+	By (2) and induction on \(p\), the functions \(\varrho_p\) and \(n_p\) are constant on the dense open subset on which all the functions \(c_p(r,r';D)\) are constant, and hence \(\varrho_p\) and \(n_p\) have generic values.
+	Since \(c_p(r,r')(x)=\dim K_p-\rk\delta_p(x)-\rk\delta_{p-1}(x)\) and the dimensions \(\dim K_p\) do not depend on \(x\), we obtain the first formula of (3).
+	The second follows from the first formula of (2) and the first formula of (3) by induction on \(p\), and the third from the second formula of (2) and the second formula of (3), since the terms \(\nu_p(-1,\cdot)\) and \(\nu_{p-1}(-1,\cdot)\) cancel.
+	The fourth follows from the third by summation, since \(\nu_p(i,i)=0\).
+	Since \(\nu_p\ge0\), (3) gives (4).
+\end{proof}
+
+Theorem~\ref{bars} determines the ranks of the differentials on all the pages \(\mathrm E^k\) with \(k\ge1\), but it gives no ideal of minors for these differentials.
+The following proposition gives necessary conditions for a differential on \(\mathrm E^k\) to be nonzero.
+
+\begin{proposition}\label{pages}
+	At a point \(x\in Z\), let \(k\ge1\), and suppose that the page \(\mathrm E^k\) has a nonzero differential from homological degree \(p+1\) to \(p\).
+	Then \(\eps\notin\Delta\setminus\Gamma\) and \(p+k+2\le D\le e\).
+\end{proposition}
+
+\begin{proof}
+	By \eqref{barcode}, there are \(0\le i<j\le e\) with \(j-i=k\) and \(n_p(i,j)\ne0\), and hence \(D\le e\) by Theorem~\ref{bars}~(1).
+	If \(\eps\in\Delta\setminus\Gamma\), then \(|G|_\Gamma=0\) for every \(G\in\Delta\setminus\Gamma\), and \(N_r=N\) for \(r\ge0\), and no pair has the indices \(0\le i<j\).
+	Hence \(\eps\notin\Delta\setminus\Gamma\).
+	Then \(|G|_\Gamma\ge1\) for every \(G\in\Delta\setminus\Gamma\), and hence \(N_0=0\), and a pair with indices \(i<j\) and \(j-i=k\) has \(i\ge1\) and \(j\ge k+1\).
+	We take a pair counted by \(n'_p(i,j)=n_p(i,j)\ne0\).
+	The member \(c'\) of this pair lies in \(K_{p+1}(\Theta(x);N_j)_D\) but not in \(K_{p+1}(\Theta(x);N_{j-1})_D\), and hence \((N_j/N_{j-1})_{(D-p-1)}\ne0\).
+	For every monomial of \(N_j\) outside \(N_{j-1}\), the support \(G\) satisfies \(|G|_\Gamma=j\), and the degree of the monomial is at least \(|G|\ge j\).
+	Hence \(D-p-1\ge j\ge k+1\).
+\end{proof}
+
+\section{Examples}\label{sec:example}
+In Example~\ref{example}, we illustrate the constructions and results of Sections~\ref{sec:link}--\ref{sec:special} for one exponent lattice of an example with \(d=3\).
+In Example~\ref{filtration}, we illustrate them for a filtration with two nonzero quotients.
+The computations of Examples~\ref{example} and~\ref{filtration} are checked by the scripts \texttt{example\_jump.py} and \texttt{example\_filtration.py}, respectively, and the sizes in Remark~\ref{sizes} are computed by \texttt{cost.py}.
+These scripts use \texttt{relative\_links.py} and \texttt{gkz\_tools.py}, and they are available, with a README file, at
+\begin{center}
+	\small\url{https://github.com/NAKANORyunosuke/GKZSeries-papers/tree/v1/koszul-column-variation/verification}.
+\end{center}
+The scripts use exact rational arithmetic and SymPy, and they check the main values of this section by assertions.
+They index the columns from \(0\) and print the indices from \(1\), and the README file gives the correspondence and the versions of Python and SymPy.
+Their test of membership in \(\N A+\Z A_F\) is a bounded search, and the complex \(\Gamma\) is determined by the argument in the text.
+
+\begin{example}\label{example}
+	Let \(A\) have the columns \(a_1=(1,2,3)\), \(a_2=(1,0,2)\), \(a_3=(1,3,1)\), \(a_4=(1,1,2)\) and \(a_5=(1,3,0)\).
+	We take \(\beta=(1,2,2)\) and \(w=(29,33,24,38,35)\).
+	Let \(I_A\subseteq\C[\partial_1,\ldots,\partial_5]\) be the toric ideal, and set \(\partial^u=\prod_j\partial_j^{u_j}\) for \(u\in\N^5\).
+	The kernel of \(\Z^5\to\Z^4\), \(u\mapsto(Au,w\cdot u)\), is spanned by \((35,29,-41,-61,38)\).
+	Hence, if two distinct monomials \(\partial^u\) and \(\partial^{u'}\) satisfy \(Au=Au'\) and \(w\cdot u=w\cdot u'\), then \(u-u'\) is a nonzero multiple of this vector, and one of the monomials is divisible by \(\partial_4^{61}\).
+	Since \(5a_4=a_1+3a_2+a_3\) and \(5w_4=190>152=w_1+3w_2+w_3\), such a monomial does not have the minimal weight among the monomials of its \(A\)-degree.
+	Hence each \(A\)-degree has a unique monomial \(\partial^{u_0}\) of minimal weight.
+	For every other monomial \(\partial^u\) of this \(A\)-degree, \(\operatorname{in}_w(\partial^u-\partial^{u_0})=\partial^u\).
+	Since the component of \(I_A\) of this \(A\)-degree consists of the combinations of the monomials with coefficient sum zero, the monomials of this \(A\)-degree other than \(\partial^{u_0}\) span the component of \(\operatorname{in}_w(I_A)\) of this \(A\)-degree.
+	Thus \(\operatorname{in}_w(I_A)\) is a monomial ideal.
+	The regular triangulation \(\Delta_w\) has the facets \(\{1,2,3\}\) and \(\{2,3,5\}\).
+	For the linear forms \(\varphi=\frac15(153,-13,6)\) and \(\varphi'=(55,-\frac{20}3,-11)\), the vectors \((w_j-\varphi(a_j))_j\) and \((w_j-\varphi'(a_j))_j\) are \((0,0,0,\frac{38}5,\frac{61}5)\) and \((\frac{61}3,0,0,\frac{35}3,0)\), respectively.
+	Hence \(\{1,2,3\}\) and \(\{2,3,5\}\) are faces of \(\Delta_w\).
+	By \(5a_4=a_1+3a_2+a_3\) and \(3a_1+5a_5=a_2+7a_3\), every nonnegative combination of the columns is a nonnegative combination of \(a_1,a_2,a_3\) or of \(a_2,a_3,a_5\).
+	Hence the cones over the two triples cover the cone over the columns of \(A\), there are no other facets, and \(\{4\}\) is not a face of \(\Delta_w\).
+	Let \(\Lambda\) be the exponent lattice of the integral vectors with the image \(\beta\) under \(A\), such as \((0,-1,0,2,0)\).
+	The lattice \(\Lambda\) has \(U=\eps\), \(V=[5]\), \(e=3\) and \(\Delta=\Delta_w\).
+
+	\emph{The complex \(\Gamma\).}
+	Let \(\bar a_j\in\Z^2\) be the vectors with \(a_j=(1,\bar a_j)\), and note that \(\beta=(1,(2,2))\).
+	Since \((2,2)\) is not one of the points \(\bar a_j\), we have \(\beta\notin\N A\).
+	Suppose that \(\beta+ka_1\) is a sum of \(k+1\) columns for some \(k\ge0\).
+	The second coordinates of the points \(\bar a_j\) are at most \(3\), with equality only for \(\bar a_1\), and the second coordinates of the \(k+1\) points sum to \(3k+2\).
+	Hence \(k\) of the points are \(\bar a_1\), and the remaining point has the second coordinate \(2\) and the first coordinate \(2\), which is impossible.
+	In the same way, the first coordinates of the points \(\bar a_j\) are at most \(3\), with equality only for \(\bar a_3\) and \(\bar a_5\).
+	Hence, if \(\beta+ka_5\) is a sum of \(k+1\) columns, then \(k\) of them are \(a_3\) or \(a_5\) and the remaining one is \(a_1\).
+	Then the second coordinates of the \(k+1\) points sum to at least \(3\), since the second coordinate of \(\bar a_1\) is \(3\), but their sum equals the second coordinate \(2\) of \((2,2)+k\bar a_5\), since the second coordinate of \(\bar a_5\) is \(0\).
+	Hence \(\beta\notin\N A+\Z a_1\) and \(\beta\notin\N A+\Z a_5\).
+	On the other hand, \(\beta+a_2=2a_4\) and \(\beta+a_3=a_1+a_5\), and hence \(\beta\in\N A+\Z a_2\) and \(\beta\in\N A+\Z a_3\).
+	Hence \(\Gamma=\{\eps,\{1\},\{5\}\}\).
+	By \cite[Lemma~2.2]{hg} for \(H=\{2\}\), we have \(s_2\in\cI\setminus\cJ\) for the monomial ideals \(\cI\) and \(\cJ\) of \cite[Section~2.2]{hg}, which are not ideals of minors.
+	Since \(\beta\notin\N A\), the component of degree zero of \(\cI/\cJ\) vanishes, and hence \(s_2\) has a nonzero class in the module \(H_0(As;\cI/\cJ)\) of \cite[Section~2.3]{hg}.
+	Hence \(\Lambda\) supports a nonzero solution by \cite[Proposition~2.5]{hg}.
+	The set \(\Delta\setminus\Gamma\) consists of the faces meeting \(\{2,3\}\), and \(|G|_\Gamma=1\) for all \(G\in\Delta\setminus\Gamma\).
+	Thus \(N_0=0\) and \(N_r=N\) for \(r\ge1\), and \(\Sigma_{-1}=\Sigma_0=\Delta\) and \(\Sigma_r=\Gamma\) for \(r\ge1\).
+	The quotient \(N_{r'}/N_r\) is \(N\) if \(r\in\{-1,0\}\) and \(r'\ge1\), with \((\Sigma,\Upsilon)=(\Delta,\Gamma)\), and it is zero otherwise.
+	We denote the summand for \(\Lambda\) in \eqref{cum} by \(P_\Lambda(X)\).
+	By \eqref{cum}, \(P_\Lambda(X)=\sum_{D=1}^3h_0(D)(X)\,t^{D-1}\).
+
+	\emph{The complexes \(Y_F\).}
+	For \(F=\{1\}\), the complex \(Y_F\) has the basis \(\epsilon_{12},\epsilon_{13}\) in degree \(1\) and \(\epsilon_{123}\) in degree \(2\), where \(\epsilon_{12}=\epsilon_{\{1,2\}}\).
+	We have \(d_Y\epsilon_{12}=\epsilon_3\wedge\epsilon_{12}=\epsilon_{123}\) and \(d_Y\epsilon_{13}=\epsilon_2\wedge\epsilon_{13}=-\epsilon_{123}\).
+	Hence \(H^1(Y_{\{1\}})\) is spanned by the class of \(\epsilon_{12}+\epsilon_{13}\).
+	In the same way, \(d_Y\epsilon_{25}=-\epsilon_{235}\) and \(d_Y\epsilon_{35}=\epsilon_{235}\), and \(H^1(Y_{\{5\}})\) is spanned by the class of \(\epsilon_{25}+\epsilon_{35}\).
+	For \(F=\eps\), the complex \(Y_\eps\) has the basis \(\epsilon_2,\epsilon_3\) in degree \(1\), \(\epsilon_{12},\epsilon_{13},\epsilon_{23},\epsilon_{25},\epsilon_{35}\) in degree \(2\) and \(\epsilon_{123},\epsilon_{235}\) in degree \(3\), and
+	\[
+		d_Y\epsilon_2=\epsilon_{12}-\epsilon_{23}-\epsilon_{25},\qquad
+		d_Y\epsilon_3=\epsilon_{13}+\epsilon_{23}-\epsilon_{35}.
+	\]
+	The map \(d_Y\) has rank \(2\) from degree \(2\) to degree \(3\), and hence \(H^2(Y_\eps)\) has dimension \(5-2-2=1\), and \(H^1(Y_\eps)=H^3(Y_\eps)=0\).
+	The classes of \(\epsilon_{12}+\epsilon_{13}\) and \(\epsilon_{25}+\epsilon_{35}\) in \(H^2(Y_\eps)\) are equal, since their difference is \(d_Y(\epsilon_2+\epsilon_3)\).
+	They are nonzero, since \(\epsilon_{12}+\epsilon_{13}\) is not a linear combination of \(d_Y\epsilon_2\) and \(d_Y\epsilon_3\).
+	We denote this class by \(\theta\).
+	A similar computation for the other faces shows that the nonzero spaces \(H^z(Y_F)\) are \(H^2(Y_\eps)\), \(H^1(Y_{\{1\}})\), \(H^1(Y_{\{5\}})\), \(H^1(Y_{\{2,3\}})\), \(H^0(Y_{\{1,2,3\}})\) and \(H^0(Y_{\{2,3,5\}})\), all of dimension one.
+	For \(F=\{2,3\}\), the space \(H^1(Y_F)\) is spanned by the class of \(\epsilon_{123}-\epsilon_{235}\), and for a facet \(F\), the space \(H^0(Y_F)\) is spanned by the class of \(\epsilon_F\).
+
+	\emph{The complexes \(\cC^D\) and the numbers of Corollary~\ref{counts}.}
+	Let \(X\in\cU\), which means that the columns \(x_1,x_2,x_3\) are linearly independent and so are \(x_2,x_3,x_5\).
+	We take \(R=\C\) and \(a'_v=x_v\in E=\C^3\).
+	The rank of \(\w^DE_F^\perp\) is \(\binom{3-|F|}D\).
+	Hence \(b_0=2\), \(b_1=3\) and \(b_2=1\) for \(D=0\), \(b_1=5\) and \(b_2=3\) for \(D=1\), \(b_1=2\) and \(b_2=3\) for \(D=2\), \(b_2=1\) for \(D=3\), and the other numbers \(b_z\) vanish.
+	For \(D=2\), the only nonzero differential is \(d^1:\cC^2_1\to\cC^2_2\), from \(H^1(Y_{\{1\}})\otimes\w^2E_{\{1\}}^\perp\oplus H^1(Y_{\{5\}})\otimes\w^2E_{\{5\}}^\perp\) to \(H^2(Y_\eps)\otimes\w^2E^*\).
+	For \(F=\{1\}\) and \(G=\eps\), the only chain in \eqref{transfer} has \(j=1\), and \eqref{partial} gives \(\partial_1(\epsilon_{12}+\epsilon_{13})=\epsilon_{12}+\epsilon_{13}\).
+	Hence \(\mathsf T^1_{\eps,\{1\}}\) and, in the same way, \(\mathsf T^1_{\eps,\{5\}}\) map the generators to \(\theta\), and
+	\[
+		d^1(\omega_1,\omega_5)=\theta\otimes(\omega_1+\omega_5)\qquad(\omega_v\in\w^2E_{\{v\}}^\perp).
+	\]
+	We set \(\omega_0=f_1^*\wedge f_2^*\wedge f_3^*\), where \(f_1,f_2,f_3\) form the standard basis of \(E=\C^3\).
+	The map \(E\to\w^2E^*\), \(a\mapsto\iota_a\omega_0\), is an isomorphism, and it maps \(x_v\) to a generator of \(\w^2E_{\{v\}}^\perp\), since \(\iota_{x_v}\iota_{x_v}\omega_0=0\).
+	We take the bases \(\iota_{x_1}\omega_0,\iota_{x_5}\omega_0\) of the source and \(\iota_{f_1}\omega_0,\iota_{f_2}\omega_0,\iota_{f_3}\omega_0\) of the target, tensored with the generators of the cohomology groups.
+	In these bases, \(d^1\) has the matrix \((x_1\ x_5)\), and its rank is \(2\) if \(x_1\) and \(x_5\) are linearly independent and \(1\) otherwise.
+	The numbers \((k_0,k_1,k_2)\) are \((0,2,1)\), \((0,2,3)\), \((0,2-\rk d^1,3)\) and \((0,0,1)\) for \(D=0,1,2,3\), respectively.
+	For \(D=2\), we have \(k_1=b_1-\rk d^1=2-\rk d^1\), and Corollary~\ref{counts} gives \(k_2=b_2=3\) and hence \(h_0(2)=k_2+k_1-b_1=3-\rk d^1\) and \(c_1(-1,3;2)=k_1=2-\rk d^1\).
+	For \(D=1\), we have \(K_1(\Theta;N)_1=N_{(0)}\otimes E^*=0\), and hence \(h_0(1)=\dim N_{(1)}=2\).
+	For \(D=3\), the complex \(\cC^3\) is \(H^2(Y_\eps)\otimes\w^3E^*\) in degree \(2\), and hence \(h_0(3)=0\) and \(c_1(-1,3;3)=1\).
+	Thus
+	\[
+		P_\Lambda(X)=2+\bigl(1+[x_1\parallel x_5]\bigr)t,
+	\]
+	where \([x_1\parallel x_5]\) is \(1\) if \(x_1\) and \(x_5\) are linearly dependent and \(0\) otherwise.
+	In particular, \(P_\Lambda(A)=2+t\).
+	At a matrix \(X\in\cU\) with \(x_5=2x_1\), we have \(\Delta_XP_\Lambda=t\), in accordance with Theorem~\ref{jump}~(2) for \(\nu_0(-1,3;2)=\nu_0(0,3;2)=1\).
+
+	\emph{The ideals of Theorem~\ref{scheme}.}
+	We take for \(R\) the coordinate ring of an affine open subset of \(\cU\), and we take \(E=R^3\) and \(a'_v=x_v\).
+	For \(D=2\) and \(p=0\), the Koszul differential \(\delta\) maps \(K_1=N_{(1)}\otimes E^*\) of rank \(6\) to \(K_0=N_{(2)}\) of rank \(7\), with the basis \(s_2^2,s_3^2,s_1s_2,s_1s_3,s_2s_3,s_2s_5,s_3s_5\) of \(N_{(2)}\), and the generic rank of \(\delta\) is \(\rho=7-1=6\).
+	The generic rank of \(d^1\) is \(2\), and by Theorem~\ref{link}~(1) and Lemma~\ref{minors}, \(\cI_i(\delta)=\cI_{i-4}(d^1)\) locally on \(\Spec R\), and hence on \(\Spec R\).
+	Hence \(\cJ_{0,1}(N,2)=\cI_6(\delta)\) is the ideal generated by the \(2\)-minors of \((x_1\ x_5)\), and \(\cJ_{0,j}(N,2)\) is the unit ideal for \(j\ge2\), since \(\cI_1(d^1)\) contains the entries of \(x_1\), which generate the unit ideal.
+	For \(D\le2\), the Koszul differentials other than this map \(\delta\) are zero, since \(N_{(0)}=0\).
+	For \(D=3\), the dimensions \(c_0(-1,3;3)=0\), \(c_1(-1,3;3)=1\) and \(c_2(-1,3;3)=c_3(-1,3;3)=0\) do not depend on \(X\), and hence the ranks of the Koszul differentials for \(D=3\) do not depend on \(X\).
+	Hence all the ideals \(\cJ_{p,j}(N,D)\) other than \(\cJ_{0,1}(N,2)\) are the unit ideal.
+
+	\emph{Orders along curves.}
+	We take \(R=\C[[u]]\).
+	Let \(x_1,\ldots,x_4\) be fixed with \(x_1,x_2,x_3\) linearly independent, let \(y\in\C^3\) be linearly independent of \(x_1\), and set \(x_5(u)=2x_1+u^ky\) for some \(k\ge1\).
+	Since \(x_1,x_2,x_3\) are linearly independent, the determinants of \((x_1\ x_2\ x_3)\) and \((x_2\ x_3\ x_5(u))\) are units of \(R\), and \eqref{split} holds over \(R\).
+	As in the paragraph on the ideals of Theorem~\ref{scheme}, \(\cJ_{0,1}(N,2)\) is generated by the \(2\)-minors of \((x_1\ x_5(u))\), which are \(u^k\) times the \(2\)-minors of \((x_1\ y)\), and \(\cJ_{0,2}(N,2)\) contains the entries of \(x_1\), and hence \(\cJ_{0,1}(N,2)=(u^k)\) and \(\cJ_{0,2}(N,2)=R\).
+	In Corollary~\ref{jets}, \(o_1=k\) and \(o_2=0\), and the torsion submodule of \(H_0(\Theta;N_R)_2\) is isomorphic to \(R/(u^k)\).
+	In Corollary~\ref{jets}~(2), the image of the reduction map has dimension \(2\) for \(m'\le k\) and \(1\) for \(m'>k\).
+	For \(x_1=(1,1,2)\), \(x_2=(1,2,1)\), \(x_3=(2,1,1)\), \(x_4=(1,1,1)\) and \(y=(1,-2,5)\), the script computes the \(6\)-minors of \(\delta\) over \(\C[u]\), and their greatest common divisor is \(u^k\) up to a nonzero constant for \(k=1,2\).
+
+	\emph{Proposition~\ref{order} at a point where the minimum is positive.}
+	Let \(X_1\) and \(X_0\) be the matrices with the columns \(x_1,x_2,x_3,x_4\) given before and with \(x_5=(2,3,4)\) and \(x_5=(2,2,4)=2x_1\), respectively.
+	All the entries of the columns are nonzero, and we use the standard basis, which satisfies \eqref{units} for \(R'=\C\) at both matrices.
+	For \(D=2\) and \(z=1\), the space \(\mathsf Z\) has dimension \(2\), and the graph \(\mathcal G\) has \(3\) left vertices, \(12\) right vertices and \(24\) edges.
+	The graph \(\mathcal G\) is connected, and hence \(m=24-15+1=10\) edges lie outside a spanning forest.
+	The script obtains \(\mu=0\) and \(\ell=4\) at both matrices, and the rank of \(\mathsf Q\) is \(4\) at \(X_1\) and \(3\) at \(X_0\).
+	Independently of \(\mathsf Q\), the script computes the coefficients of the polynomials \(\Pi_{S_2S_1}\) from the minors of \(\mathsf B\) and evaluates the elements \(\Pi_\tau\) needed to determine the minimum in Proposition~\ref{order}.
+	At \(X_1\), some \(\Pi_\tau\) with \(|\tau|=0\) is nonzero.
+	At \(X_0\), all the elements \(\Pi_\tau\) with \(|\tau|=0\) vanish, and some \(\Pi_\tau\) with \(S_2=\eps\) and \(|S_0|=1\) is nonzero.
+	Hence the number \(\ell-\rk\mathsf Q=\min_{S_2,S_1}\bigl(|S_2|+\ord_{(\lambda_1,\ldots,\lambda_m)}\Pi_{S_2S_1}\bigr)\) is \(0\) at \(X_1\) and \(1\) at \(X_0\), and the number \(k_1=\mu+\ell-\rk\mathsf Q\) is \(0\) and \(1\) at \(X_1\) and \(X_0\), respectively, in accordance with the rank of \(d^1\).
+
+	\emph{Dependence on the basis.}
+	At \(X_0\), we take instead the basis \(x_1,x_2,x_3\).
+	In this basis, the columns \(x_1,x_2,x_3,x_5\) have the coordinate vectors \((1,0,0)\), \((0,1,0)\), \((0,0,1)\) and \((2,0,0)\), and every right vertex of \(\mathcal G\) lies on at most one edge.
+	Hence \(\mathcal G\) is a forest, \(m=\ell=m_0=0\), and \(\mu=k_1=1\), but the standard basis gives \((\mu,\ell,m_0)=(0,4,1)\).
+\end{example}
+
+In Example~\ref{example}, if the columns of a matrix lie on an affine hyperplane off the origin and \(x_1\) and \(x_5\) are linearly dependent, then \(x_1=x_5\).
+Hence the columns of a matrix with \(x_5=2x_1\) do not lie on an affine hyperplane off the origin.
+Thus the example illustrates the function \(X\mapsto P(X)\) of Section~\ref{sec:matrices} with the fixed data, and we do not claim that the fixed data are the data of \cite[Section~1]{hg} for the matrices with \(x_5=2x_1\), at which \(\Delta_XP_\Lambda=t\).
+
+\begin{example}\label{filtration}
+	We choose the data of this example independently of a hypergeometric system.
+	We take \(V=[6]\) and \(e=4\).
+	Let \(\Delta\) be the simplicial complex with the facets \(\{1,2,4,5\}\), \(\{1,3,4,6\}\) and \(\{2,3,4,6\}\), and set \(\Gamma=\{\eps,\{1\},\{2\},\{3\}\}\).
+	We define the numbers \(|G|_\Gamma\), the module \(N=\C[\Delta,\Gamma]\), its submodules \(N_r\) and the simplicial complexes \(\Sigma_r\) as in Section~\ref{sec:data}.
+	The module \(N_r\) is generated by the monomials of \(N\) of degree at most \(r\), and a monomial of \(N\) with support \(G\) is divisible by such a monomial if and only if \(|G|_\Gamma\le r\).
+	Hence \(N_r\) has the basis of the monomials of \(N\) whose support \(G\) satisfies \(|G|_\Gamma\le r\), and Lemma~\ref{intervals} holds with the same proof, since \(|G|\le4\) for \(G\in\Delta\).
+	Let \(\cU'\subseteq\C^{4\times6}\) be the set of the matrices \(X=(x_1,\ldots,x_6)\) whose columns \(x_v\) with \(v\in F\) are linearly independent for every facet \(F\) of \(\Delta\).
+	The set \(\cU'\) is the complement of a hypersurface, and hence it is an affine variety.
+	For \(X\in\cU'\), we take \(R=\C\), \(E=\C^4\) and \(a'_v=x_v\), and we define the integers \(c_p(r,r';D)(X)\) by the formula of Section~\ref{sec:matrices}.
+	In the setting of Section~\ref{sec:special}, we take \(Z=\cU'\) with the coordinate ring \(R\), \(E=R^4\) and \(a'_v=x_v\), and Theorem~\ref{bars} and Proposition~\ref{pages} hold for \(N\) with the same proofs.
+	Let \(f_1,\ldots,f_4\) be the standard basis of \(\C^4\).
+
+	\emph{The filtration.}
+	The elements of \(\Delta\setminus\Gamma\) are the faces containing at least one of \(4\), \(5\) and \(6\), which satisfy \(|G|_\Gamma=1\), and the faces \(\{1,2\}\), \(\{1,3\}\) and \(\{2,3\}\), which satisfy \(|G|_\Gamma=2\).
+	Hence \(N_0=0\), \(N_2=N\), \(\Sigma_1=\Gamma\cup\{\{1,2\},\{1,3\},\{2,3\}\}\) and \(\Sigma_2=\Gamma\), and the nonzero quotients are \(N_1=\C[\Delta,\Sigma_1]\) and \(N/N_1=\C[\Sigma_1,\Gamma]\).
+	The complex \(\Delta\) is a cone with the apex \(4\), and \(\Sigma_1\) is the boundary of the triangle \(\{1,2,3\}\).
+	As in Example~\ref{example}, a direct computation from the complexes \(Y_F\) gives the following spaces \(H^z(Y_F)\).
+	For \(N_1\), the nonzero spaces \(H^z(Y_F)\) are \(H^3(Y_\eps)\), the spaces \(H^2(Y_{\{v\}})\) for \(1\le v\le4\), the spaces \(H^1(Y_F)\) for \(F=\{1,2\},\{1,3\},\{1,4\},\{2,3\},\{2,4\},\{3,4,6\}\), and the spaces \(H^0(Y_F)\) for the three facets \(F\), all of dimension one.
+	For instance, \(H^3(Y_\eps)\simeq\widetilde H^2(\Delta,\Sigma_1;\C)\simeq\widetilde H^1(\Sigma_1;\C)\) by Remark~\ref{links}, since \(\Delta\) is contractible.
+	For \(N/N_1\), the nonzero spaces \(H^z(Y_F)\) are \(H^2(Y_\eps)\) of dimension \(3\), \(H^1(Y_{\{v\}})\) of dimension \(2\) for \(1\le v\le3\), and \(H^0(Y_F)\) of dimension \(1\) for \(F=\{1,2\},\{1,3\},\{2,3\}\).
+	For \(N\), the nonzero spaces \(H^z(Y_F)\) are \(H^2(Y_\eps)\) of dimension \(2\) and the following spaces of dimension one: the spaces \(H^1(Y_{\{v\}})\) for \(1\le v\le3\), \(H^2(Y_{\{4\}})\), \(H^1(Y_F)\) for \(F=\{1,4\},\{2,4\},\{3,4,6\}\), and \(H^0(Y_F)\) for the three facets \(F\).
+	Table~\ref{counts2} lists the numbers \(c_p(r,r';D)\) at the matrices \(X\) in \(\cU'\) with \(\det(x_1\ x_2\ x_3\ x_4)\ne0\).
+	These numbers do not depend on \(X\) except for the following changes.
+	If \(\det(x_1\ x_2\ x_3\ x_4)=0\), then \(c_0(0,1;3)=c_1(0,1;3)=1\).
+	If moreover \(x_1,x_2,x_3\) are linearly dependent, then also \(c_0(0,1;2)=2\), \(c_0(0,2;2)=5\) and \(c_1(0,1;2)=c_1(0,2;2)=1\).
+	Since \(N_{-1}=N_0=0\), we have \(c_p(-1,r';D)=c_p(0,r';D)\).
+	For \(D\le1\), the Koszul complexes have no nonzero differentials, since \(N_{(0)}=0\), and for \(D=4\), only \(F=\eps\) contributes to \(\cC^4\) by Theorem~\ref{link}~(3), and the differentials of \(\cC^4\) are therefore zero.
+	Since \((N/N_1)_{(k)}=0\) for \(k\le1\), the Koszul complex of \(N/N_1\) in degree \(D\) is zero in the homological degrees \(p\ge D-1\).
+
+	\emph{The differential that changes rank for \(D=3\).}
+	By Theorem~\ref{link}~(3), the summand of \(F\) in \(\cC^3\) vanishes for \(|F|\ge2\).
+	For \(N_1\), the complex \(\cC^3\) consists of \(\cC^3_2=\bigoplus_{v=1}^4H^2(Y_{\{v\}})\otimes\w^3E_{\{v\}}^\perp\) and \(\cC^3_3=H^3(Y_\eps)\otimes\w^3E^*\), and the maps \(\mathsf T^2_{\eps,\{v\}}\) are given by chains of length one.
+	We show that these maps are isomorphisms for \(1\le v\le4\).
+	As in Example~\ref{example}, we set \(\epsilon_{ijk}=\epsilon_{\{i,j,k\}}\) and \(\epsilon_{ij}=\epsilon_{\{i,j\}}\).
+	To show that these maps are nonzero, we define a linear form \(\varkappa\) on \(Y_\eps^3\) by \(\varkappa(\sum_\sigma c_\sigma\epsilon_\sigma)=c_{\{1,2,4\}}-c_{\{1,3,4\}}+c_{\{2,3,4\}}\).
+	The space \(Y_\eps^2\) has the basis \(\epsilon_\sigma\) for the edges \(\sigma\in\cS=\Delta\setminus\Sigma_1\), and \(\{1,2\},\{1,3\},\{2,3\}\notin\cS\).
+	Hence \(\epsilon_{124}\), \(\epsilon_{134}\) and \(\epsilon_{234}\) occur only in
+	\begin{gather*}
+		d_Y\epsilon_{14}=-\epsilon_{124}-\epsilon_{134}+\epsilon_{145}+\epsilon_{146},\qquad
+		d_Y\epsilon_{24}=\epsilon_{124}-\epsilon_{234}+\epsilon_{245}+\epsilon_{246},\\
+		d_Y\epsilon_{34}=\epsilon_{134}+\epsilon_{234}+\epsilon_{346},
+	\end{gather*}
+	and \(\varkappa\) vanishes on \(d_YY_\eps^2\).
+	Since \(Y_{\{v\}}\) and \(Y_\eps\) have the same differential on the elements \(\epsilon_\sigma\) with \(v\in\sigma\), the form \(\varkappa\) also vanishes on \(d_YY_{\{v\}}^1\subseteq d_YY_\eps^2\).
+	For \(v=1,2,3,4\), we take the elements
+	\[
+		\epsilon_{124}+\epsilon_{125},\qquad
+		\epsilon_{124}+\epsilon_{125},\qquad
+		\epsilon_{134}+\epsilon_{136},\qquad
+		\epsilon_{124}-\epsilon_{145}
+	\]
+	of \(Y_{\{v\}}^2\), respectively.
+	They are cocycles, since \(Y_{\{v\}}^3\) is spanned by the elements \(\epsilon_F\) for the facets \(F\ni v\), and \(d_Y\epsilon_{124}=d_Y\epsilon_{145}=-\epsilon_{1245}\), \(d_Y\epsilon_{125}=\epsilon_{1245}\), \(d_Y\epsilon_{134}=-\epsilon_{1346}\) and \(d_Y\epsilon_{136}=\epsilon_{1346}\).
+	By \eqref{partial}, \(\partial_v\epsilon_\sigma=(-1)^{|\sigma|}\epsilon_\sigma\) on \(Y_{\{v\}}\), and hence \(\partial_vd_Y=-d_Y\partial_v\), and \(\partial_v\) maps cocycles to cocycles and coboundaries to coboundaries.
+	Thus \(\mathsf T^2_{\eps,\{v\}}=\pi_\eps\partial_v\varsigma_{\{v\}}\) is the map induced by \(\partial_v\) on cohomology, and \(\varkappa\) induces linear forms on \(H^2(Y_{\{v\}})\) and on \(H^3(Y_\eps)\).
+	The form \(\varkappa\) takes the values \(-1,-1,1,-1\) on the images of the four elements under \(\partial_v\), respectively, and hence the maps \(\mathsf T^2_{\eps,\{v\}}\) are nonzero.
+	The space \(H^3(Y_\eps)\) has dimension one, as shown in the paragraph on the filtration, and the spaces \(H^2(Y_{\{v\}})\) have dimension one by Remark~\ref{links}.
+	Suppose that \(v\le3\).
+	Then \(\lk_\Delta\{v\}\) consists of two simplices with a common face and their faces, and it is contractible.
+	Since \(\lk_{\Sigma_1}\{v\}\) consists of \(\eps\) and two vertices, the long exact sequence of the pair gives \(\widetilde H^1(\lk_\Delta\{v\},\lk_{\Sigma_1}\{v\};\C)\simeq\widetilde H^0(\lk_{\Sigma_1}\{v\};\C)\simeq\C\).
+	For \(v=4\), the link \(\lk_\Delta\{4\}\) is the union of the triangles \(\{1,2,5\}\), \(\{1,3,6\}\), \(\{2,3,6\}\) and their faces, which is homotopy equivalent to a circle, and \(\lk_{\Sigma_1}\{4\}\) has no faces.
+	Hence the maps \(\mathsf T^2_{\eps,\{v\}}\) are isomorphisms.
+	The script checks these cocycles and values.
+	As in Example~\ref{example}, the isomorphism \(E\to\w^3E^*\), \(a\mapsto\iota_a(f_1^*\wedge\cdots\wedge f_4^*)\), maps \(x_v\) to a generator of \(\w^3E_{\{v\}}^\perp\), and hence \(d^2\) has the matrix \((x_1\ x_2\ x_3\ x_4)\) in suitable bases.
+	The rank of \(d^2\) is \(3\) or \(4\), since \(x_1,x_2,x_4\) are linearly independent, and Corollary~\ref{counts} gives \(c_0(0,1;3)=c_1(0,1;3)=4-\rk d^2\).
+	Over the coordinate ring \(R\) of \(\cU'\), the Koszul differential \(\delta:K_1(\Theta;N_{1,R})_3\to K_0(\Theta;N_{1,R})_3\) has the generic rank \(34\), and \(d^2\) has the generic rank \(4\).
+	As in Example~\ref{example}, Theorem~\ref{link}~(1) and Lemma~\ref{minors} give \(\cI_i(\delta)=\cI_{i-30}(d^2)\), and hence \(\cJ_{0,1}(N_1,3)\) is generated by \(\det(x_1\ x_2\ x_3\ x_4)\), and \(\cJ_{0,j}(N_1,3)=R\) for \(j\ge2\), since the \(3\)-minors of \((x_1\ x_2\ x_4)\) have no common zero on \(\cU'\).
+	For \(N/N_1\) and \(N\), the Koszul differentials \(\delta_0\) in degree \(3\) are surjective at every \(X\in\cU'\).
+	For \(N/N_1\), this holds since \(\delta(s_vs_{v'}\otimes\omega)=\omega(x_v)s_v^2s_{v'}+\omega(x_{v'})s_vs_{v'}^2\) for \(1\le v<v'\le3\), and \(x_v\) and \(x_{v'}\) are linearly independent.
+	For \(N\), it holds since \(H^3(Y_\eps)=0\) and hence \(\cC^3_3=0\).
+	Since the complex \(\cC^3\) for \(N_1\) has no terms in degrees \(z\le1\), Corollary~\ref{counts} gives \(c_2(0,1;3)=0\).
+	Since \((N/N_1)_{(1)}=0\), the Koszul complex of \(N/N_1\) in degree \(3\) is zero in homological degree \(2\).
+	Hence the long exact homology sequence of \(0\to N_1\to N\to N/N_1\to0\) gives \(c_2(0,2;3)=0\).
+	The remaining numbers for \(D=3\) in Table~\ref{counts2} follow from these facts and from the constancy of the alternating sums of the numbers \(c_p\).
+
+	\emph{The spectral sequence.}
+	For \(D=3\), Theorem~\ref{bars}~(3) and \(\nu_0(1,1)=0\) give \(\Delta_Xn_0(1,2)=\nu_0(1,2)-\nu_0(0,2)+\nu_0(0,1)=4-\rk d^2\).
+	The generic value of \(n_0(1,2)\) is \(0\), since \(H_0(\Theta;N_1)_3=0\) if \(\det(x_1\ x_2\ x_3\ x_4)\ne0\).
+	Hence, if \(\det(x_1\ x_2\ x_3\ x_4)=0\), the differential on \(\mathrm E^1\) maps \(H_1(\Theta;N/N_1)_3\) of dimension \(6\) onto \(H_0(\Theta;N_1)_3\) of dimension \(1\), and it is zero otherwise.
+	This agrees with Proposition~\ref{pages} for \(p=0\), \(k=1\) and \(D=3\).
+	The script also checks the rank of this differential by the long exact homology sequence of \(0\to N_1\to N\to N/N_1\to0\).
+
+	\emph{The case \(D=2\).}
+	We show the changes of \(c_0\) and \(c_1\) for \(D=2\) stated in the paragraph on the filtration.
+	We have \(K_2(\Theta;N_1)_2=0\), and \(K_1(\Theta;N_1)_2\) consists of the elements \(\sum_{v=4}^6s_v\otimes\omega_v\) with \(\omega_v\in E^*\).
+	We compare the coefficients of the monomials of degree \(2\) in \(N_1\).
+	An element of \(K_1(\Theta;N_1)_2\) lies in the kernel \(H_1(\Theta;N_1)_2\) of \(\delta\) if and only if \(\omega_4\) vanishes on \(x_1,\ldots,x_4\), \(\omega_5\) on \(x_1,x_2,x_5\), \(\omega_6\) on \(x_1,x_2,x_3,x_6\), and \(\omega_4(x_5)+\omega_5(x_4)=\omega_4(x_6)+\omega_6(x_4)=0\).
+	Since \(x_1,x_2,x_4,x_5\) are linearly independent, \(\omega_5\) is determined by \(\omega_5(x_4)\).
+	Suppose that \(x_1,x_2,x_3\) are linearly independent.
+	If \(x_4\) is not in their span, then \(x_1,\ldots,x_4\) form a basis of \(\C^4\), and hence \(\omega_4=0\), \(\omega_5(x_4)=-\omega_4(x_5)=0\) and \(\omega_6(x_4)=-\omega_4(x_6)=0\).
+	In this case, \(\omega_5=0\) since it is determined by \(\omega_5(x_4)\), and \(\omega_6=0\) since it vanishes on the basis \(x_1,\ldots,x_4\).
+	If \(x_4\) is in the span of \(x_1,x_2,x_3\), then \(x_6\) is not, since \(x_1,x_3,x_4,x_6\) are linearly independent, and hence \(\omega_6=0\), \(\omega_4(x_6)=0\), \(\omega_4=0\) and \(\omega_5=0\).
+	Suppose that \(x_1,x_2,x_3\) are linearly dependent.
+	Then \(x_6\) is not in the span of \(x_1\) and \(x_2\), since \(x_2,x_3,x_6\) are linearly independent.
+	Hence \(\omega_4\) and \(\omega_6\) lie in the lines of the linear forms vanishing on \(x_1,x_2,x_4\) and on \(x_1,x_2,x_6\), respectively.
+	Since \(x_2,x_3,x_4,x_6\) are linearly independent, the nonzero forms in the second line do not vanish on \(x_4\), and hence \(\omega_5\) and \(\omega_6\) are determined by \(\omega_4\), and the kernel is a line.
+	Thus \(c_1(0,1;2)=1\) if \(x_1,x_2,x_3\) are linearly dependent and \(0\) otherwise.
+	The same holds for \(N\), since \(N_{(1)}=N_{1,(1)}\) and no element of \(\delta(N_{(1)}\otimes E^*)\) involves the monomials \(s_1s_2\), \(s_1s_3\), \(s_2s_3\) of \(N_{(2)}\) outside \(N_1\).
+	The numbers \(c_p(1,2;2)\) do not depend on \(X\), since \(N_{(1)}=N_{1,(1)}\) gives \(K_1(\Theta;N/N_1)_2=0\).
+	Since \(N_{(0)}=0\), the Koszul complexes in degree \(2\) have no terms in homological degree \(2\), and hence the alternating sums \(c_0-c_1\) for \(D=2\) do not depend on \(X\).
+	These facts give the changes of \(c_0\) and \(c_1\) for \(D=2\), and by Theorem~\ref{bars}~(3), \(\Delta_Xn_0(1,2)=\nu_0(1,2)-\nu_0(0,2)+\nu_0(0,1)=0-1+1=0\) for \(D=2\) at the matrices \(X\) with \(x_1,x_2,x_3\) linearly dependent, in accordance with Proposition~\ref{pages}.
+
+	\emph{Chains of length two.}
+	We show that, if \(x_1,x_2,x_3\) are linearly dependent, the chains of length two are needed for the rank of the differential \(d^1\) of \(\cC^1\) for \(N_1\).
+	We take \(D=1\) and \(X\in\cU'\).
+	For \(N_1\), the complex \(\cC^1\) consists of \(\cC^1_1=\bigoplus_FH^1(Y_F)\otimes E_F^\perp\), \(\cC^1_2=\bigoplus_{v=1}^4H^2(Y_{\{v\}})\otimes E_{\{v\}}^\perp\) and \(\cC^1_3=H^3(Y_\eps)\otimes E^*\), where \(F\) runs over \(\{1,2\},\{1,3\},\{1,4\},\{2,3\},\{2,4\},\{3,4,6\}\).
+	The spaces \(\cC^1_1\), \(\cC^1_2\) and \(\cC^1_3\) have dimensions \(11\), \(12\) and \(4\), respectively.
+	By Theorem~\ref{link}~(2), the complex \(\cC^1\) is exact in the degrees \(2\) and \(3\), and hence the \(12\times11\) matrix of \(d^1\) has rank \(12-4=8\).
+	Chains of length one give the blocks of \(d^1\) from the summands of the five edges, and chains of length two in \eqref{transfer} give the blocks from the summand of \(\{3,4,6\}\) to those of \(\{3\}\) and \(\{4\}\).
+	For the edges \(F=\{1,2\},\{1,3\},\{1,4\},\{2,3\},\{2,4\}\), we take the elements
+	\begin{gather*}
+		\theta_{12}=\epsilon_{124}+\epsilon_{125},\qquad
+		\theta_{13}=\epsilon_{134}+\epsilon_{136},\qquad
+		\theta_{14}=\epsilon_{124}-\epsilon_{145},\\
+		\theta_{23}=\epsilon_{234}+\epsilon_{236},\qquad
+		\theta_{24}=\epsilon_{124}+\epsilon_{245}
+	\end{gather*}
+	in \(Y_F^1\), respectively, which are cocycles by the values of \(d_Y\) in the case \(D=3\) and by \(d_Y\epsilon_{234}=-\epsilon_{2346}\), \(d_Y\epsilon_{236}=\epsilon_{2346}\) and \(d_Y\epsilon_{245}=\epsilon_{1245}\).
+	We identify \(H^2(Y_{\{v\}})\) with \(\C\) by the form \(\varkappa\) of the case \(D=3\).
+	For \(F=\{i,j\}\) with \(i<j\), \eqref{partial} gives \(\partial_j\epsilon_\sigma=\epsilon_\sigma\) and \(\partial_i\epsilon_\sigma=-\epsilon_\sigma\) for \(|\sigma|=3\).
+	As in the case \(D=3\), the maps \(\mathsf T^1_{\{i\},F}\) and \(\mathsf T^1_{\{j\},F}\) are induced by \(\partial_j\) and \(\partial_i\) on cohomology, and hence they map the class of \(\theta_F\) to \(\varkappa(\theta_F)\) and \(-\varkappa(\theta_F)\), respectively.
+	The numbers \(\varkappa(\theta_{12}),\varkappa(\theta_{13}),\varkappa(\theta_{14}),\varkappa(\theta_{23}),\varkappa(\theta_{24})\) are \(1,-1,1,1,1\), respectively, and hence the classes of \(\theta_F\) are nonzero and span the spaces \(H^1(Y_F)\), which have dimension one.
+	We use the bases given by the classes of \(\theta_F/\varkappa(\theta_F)\), and we restrict \(d^1\) to the summands of the five edges.
+	This restriction maps \((\omega_F)_F\) with \(\omega_F\in E_F^\perp\) to the element whose components at \(\{1\},\{2\},\{3\},\{4\}\) are
+	\[
+		\omega_{12}+\omega_{13}+\omega_{14},\qquad
+		-\omega_{12}+\omega_{23}+\omega_{24},\qquad
+		-\omega_{13}-\omega_{23},\qquad
+		-\omega_{14}-\omega_{24},
+	\]
+	respectively, where \(\omega_{ij}=\omega_{\{i,j\}}\).
+	The kernel of this map consists of the elements with \(\omega_{23}=-\omega_{13}\), \(\omega_{24}=-\omega_{14}\) and \(\omega_{12}=-\omega_{13}-\omega_{14}\), where \(\omega_{13}\) vanishes on \(x_1,x_2,x_3\) and \(\omega_{14}\) vanishes on \(x_1,x_2,x_4\).
+	Since \(x_1,x_2,x_4\) are linearly independent, the kernel has dimension \(4-\rk(x_1\ x_2\ x_3)+1\).
+	The source of this map has dimension \(10\), and hence this map has rank \(5+\rk(x_1\ x_2\ x_3)\).
+	Suppose that \(x_1,x_2,x_3\) are linearly dependent, as at the matrix with the columns \(f_1\), \(f_2\), \(f_1+f_2\), \(f_4\), \(f_1+f_2+f_3+f_4\) and \(f_1+2f_2+3f_3+4f_4\).
+	Then we obtain a matrix of rank \(7<8\) from the matrix of \(d^1\) by replacing the blocks from \(\{3,4,6\}\) with zero, and the chains of length two are needed for the rank of \(d^1\).
+	The blocks from \(\{3,4,6\}\) are \(\mathsf T^1_{\{v\},\{3,4,6\}}\otimes(E_{\{3,4,6\}}^\perp\hookrightarrow E_{\{v\}}^\perp)\) for \(v=3,4\), and the maps \(\mathsf T^1_{\{v\},\{3,4,6\}}\) do not depend on \(X\).
+	Hence at least one of these two maps is nonzero.
+	Since \(d^2d^1=0\) and \(d^2\) is injective on each summand of \(\cC^1_2\) by the case \(D=3\), both of them are nonzero.
+
+	\emph{The graph for \(D=3\) and \(z=2\).}
+	For \(N_1\), we illustrate Proposition~\ref{order} for the differential \(d^2\) of \(\cC^3\), which has rank \(3\) on the hypersurface \(\det(x_1\ x_2\ x_3\ x_4)=0\) and rank \(4\) elsewhere in \(\cU'\).
+	For \(N_1\), the space \(\mathsf Z=\ker\mathsf T^2\) has dimension \(3\), and \(n_v=1\) for \(1\le v\le4\) and \(n_v=0\) for \(v=5,6\).
+	For a basis in which all the entries \(\alpha_{iv}\) are nonzero, the graph \(\mathcal G\) has \(4\) left vertices, \(24\) right vertices and \(48\) edges, and the script finds \(m=21\), which shows that \(\mathcal G\) is connected.
+	Let \(X_2\) be the matrix with the columns \((1,1,1,3)\), \((2,3,3,2)\), \((1,2,4,4)\), \((3,4,3,1)\), \((1,3,4,3)\) and \((4,4,2,2)\), and let \(X_3\) be obtained from \(X_2\) by replacing \(x_4\) with \(x_1+x_2+x_3=(4,6,8,9)\).
+	With the standard basis, the script obtains \(\mu=0\) and \(\ell=9\) at both matrices, and the rank of the \(21\times9\) matrix \(\mathsf Q\) is \(9\) at \(X_2\) and \(8\) at \(X_3\).
+	Hence \(k_2=\mu+\ell-\rk\mathsf Q\) is \(0\) at \(X_2\) and \(1\) at \(X_3\), in accordance with the rank of \(d^2\).
+
+	\emph{Orders along curves.}
+	We take \(R=\C[[u]]\).
+	Let \(X(u)\) have the columns \(f_1\), \(f_2\), \(f_3\), \(f_1+f_2+f_3+u^kf_4\), \(f_1+f_2+f_3+f_4\) and \(f_1+2f_2+3f_3+4f_4\) for some \(k\ge1\).
+	At \(u=0\), the columns indexed by the three facets form submatrices of \(X(u)\) with determinants \(1\), \(-4\) and \(4\), respectively, and hence \eqref{split} holds over \(R\).
+	Since \(\det(x_1\ x_2\ x_3\ x_4(u))=u^k\), the argument for \(D=3\) gives \(\cJ_{0,1}(N_1,3)=(u^k)\) and \(\cJ_{0,2}(N_1,3)=R\).
+	In Corollary~\ref{jets}, \(o_1=k\) and \(o_j=0\) for \(2\le j\le\rho+1\), and \(H_0(\Theta;N_{1,R})_3\) is isomorphic to \(R/(u^k)\), since the rank of \(H_0(\Theta;N_{1,R})_3\) is \(0\).
+	The script checks that \(H_0(\Theta;N_{1,R})_3\otimes_RR/(u^{m'})\) has dimension \(\min(k,m')\) over \(\C\) for \(k=1,2\) and \(m'=1,2,3\).
+\end{example}
+
+\begin{table}[ht]
+	\centering
+	\small
+	\begin{tabular}{c|ccc}
+		\hline
+		\(D\) & \(N_1\)         & \(N/N_1\)       & \(N\)           \\
+		\hline
+		\(1\) & \((3,0)\)       & \((0,0)\)       & \((3,0)\)       \\
+		\(2\) & \((1,0,0)\)     & \((3,0,0)\)     & \((4,0,0)\)     \\
+		\(3\) & \((0,0,0,0)\)   & \((0,6,0,0)\)   & \((0,6,0,0)\)   \\
+		\(4\) & \((0,1,0,0,0)\) & \((0,0,3,0,0)\) & \((0,0,2,0,0)\) \\
+		\hline
+	\end{tabular}
+	\caption{The numbers \((c_0,\ldots,c_D)\) in Example~\ref{filtration} for \(N_1\), \(N/N_1\) and \(N\), at the matrices with \(\det(x_1\ x_2\ x_3\ x_4)\ne0\); all of them vanish for \(D=0\)}\label{counts2}
+\end{table}
+
+\begin{remark}\label{sizes}
+	Under the assumptions of Theorem~\ref{scheme}, let \(0\le p<D\le e\), and set \(z=D-p-1\).
+	The ideals \(\cJ_{p,j}(M,D)\) are defined by the minors of \(\delta\).
+	By Theorem~\ref{link} and Lemma~\ref{minors}, they are locally the ideals \(\cI_{\rho'-j+1}(d^z)\), where \(\rho'\) is the generic rank of \(d^z\), and they are obtained from \(\mathsf Q\) by Theorem~\ref{scheme}.
+	Over a field, the matrix of \(\delta\) has \(\dim M_{(D-p)}\binom ep\) rows and \(\dim M_{(D-p-1)}\binom e{p+1}\) columns, the matrix of \(d^z\) has \(b_{z+1}\) rows and \(b_z\) columns, and \(\mathsf Q\) has \(m\) rows and \(\ell\) columns.
+	For those bases used in the examples for which all the entries \(\alpha_{iv}\) are nonzero, these sizes are as follows.
+	In Example~\ref{example} for \(D=2\) and \(p=0\), they are \(7\times6\), \(3\times2\) and \(10\times4\).
+	In Example~\ref{filtration} for \(N_1\), \(D=3\) and \(p=0\), they are \(34\times52\), \(4\times4\) and \(21\times9\), and \(\cJ_{0,1}(N_1,3)\) is generated by the \(\binom{52}{34}\) maximal minors of \(\delta\), about \(4.3\times10^{13}\) in number, and also by the single maximal minor of \(d^2\).
+	Once the maps \(\mathsf T^z\) are computed, the matrix of \(d^z\) depends on \(X\) only through the matrices \(\jmath_{GF}\) of the inclusions in Section~\ref{sec:link}.
+	The complex \(\cC^D\) need not be smaller than \(\cK_D\).
+	For instance, if \(\Sigma\) consists of the subsets of \(\{1,2\}\) and \(\{1,3\}\), \(\Upsilon=\{\eps,\{1\},\{2\},\{3\}\}\), \(e=3\) and \(D=1\), then \(\cC^1_1\) has dimension \(8\), but \(\cK_1^1=M_{(1)}=0\).
+	For the bases with all the entries \(\alpha_{iv}\) nonzero, in both examples, \(\mathsf Q\) is larger than the matrix of \(d^z\).
+	What Theorem~\ref{scheme} adds is the form of the dependence on the columns: the entries of \(\mathsf Q\) are polynomials of degree at most one in the products \(\lambda_j\), and the row \(j\) of \(\mathsf Q\) involves only \(\lambda_j\).
+\end{remark}
+
+\section*{Acknowledgments}
+The author was supported by JST SPRING, Grant Number \mbox{JPMJSP2119}.
+The author used OpenAI Codex (GPT-6.3 Astra) and Anthropic Claude Code (Claude Opus 5.5) as discussion partners for mathematical arguments and as assistants in revising proofs and their presentation and in proofreading the manuscript.
+The author takes responsibility for the mathematics, computations and references.
+
+\begin{thebibliography}{99}
+	\raggedright
+	\bibitem{ab} Amelotte, S., and B. Briggs. ``Cohomology operations for moment-angle complexes and resolutions of Stanley--Reisner rings.'' \textit{Trans. Amer. Math. Soc. Ser. B} 11 (2024): 826--862. doi:10.1090/btran/181. arXiv:2304.08476v2. We cite the numbering of the arXiv version.
+	\bibitem{bp} Basu, S., and L. Parida. ``Spectral sequences, exact couples and persistent homology of filtrations.'' \textit{Expo. Math.} 35, no.~1 (2017): 119--132. arXiv:1308.0801v7.
+	\bibitem{bw} Budur, N., and B. Wang. ``Cohomology jump loci of differential graded Lie algebras.'' \textit{Compos. Math.} 151, no.~8 (2015): 1499--1528. arXiv:1309.2264v2.
+	\bibitem{cr} Crainic, M. ``On the perturbation lemma, and deformations.'' Preprint, 2004, arXiv:math/0403266v1.
+	\bibitem{er} Eagon, J.~A., and V. Reiner. ``Resolutions of Stanley--Reisner rings and Alexander duality.'' \textit{J. Pure Appl. Algebra} 130, no.~3 (1998): 265--275.
+	\bibitem{hg} Nakano, R. ``Logarithmic series solutions and rank jumps of homogeneous \(A\)-hypergeometric systems.'' Preprint, 2026, version of tag v1. \url{https://github.com/NAKANORyunosuke/GKZSeries-papers/tree/v1/logarithmic-series-rank-jumps}.
+	\bibitem{od} Oda, T. ``The algebraic de Rham theorem for toric varieties.'' \textit{Tohoku Math. J. (2)} 45, no.~2 (1993): 231--247.
+	\bibitem{rhrs} Romero, A., J. Heras, J. Rubio, and F. Sergeraert. ``Defining and computing persistent \(\Z\)-homology in the general case.'' Preprint, 2014, arXiv:1403.7086v2.
+	\bibitem{we} Weber, A. ``Weights in the cohomology of toric varieties.'' \textit{Cent. Eur. J. Math.} 2, no.~3 (2004): 478--492. arXiv:math/0301314v3. We cite the numbering of the arXiv version.
+	\bibitem{ya} Yanagawa, K. ``Stanley--Reisner rings, sheaves, and Poincar\'e--Verdier duality.'' \textit{Math. Res. Lett.} 10, no.~5 (2003): 635--650. arXiv:math/0301030v2. We cite the numbering of the arXiv version.
+	\bibitem{ya2} Yanagawa, K. ``Derived category of squarefree modules and local cohomology with monomial ideal support.'' \textit{J. Math. Soc. Japan} 56, no.~1 (2004): 289--308. arXiv:math/0303110v1. We cite the numbering of the arXiv version.
+\end{thebibliography}
+\end{document}
